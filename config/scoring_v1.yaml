@@ -21,7 +21,7 @@ frequency:
 
 severity:
   points_per_level: 25
-  max_records_per_insight: 100
+  max_records_per_insight: 25
   records_per_call: 25
 
 trend:

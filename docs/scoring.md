@@ -38,8 +38,15 @@ A share of 0.1% gives 0 and 20% gives 100.
 
 `S = 25 * mean(level)` over the labelled records.
 
-Up to 100 records per insight are labelled, chosen by a stable hash of the record ID.
-A level-4 label counts only after a second, separate model check confirms it.
+Up to 25 records per insight are labelled, chosen by a stable hash of the record ID.
+(This was 100. It was lowered on 24 December 2026, before the freeze, to stay inside the free
+limits of the model provider. A smaller sample makes S less precise and can miss a rare case.)
+
+On problem insights a level-4 label counts only after a second, separate model check confirms
+it. Unconfirmed, or if the check cannot run, the record counts as level 3.
+
+If the model cannot be reached, the order is: the same model at a second host; a saved answer;
+the record's star rating (never level 4); otherwise the record has no label.
 
 | Level | Problem | Positive insight |
 |---|---|---|
@@ -157,7 +164,8 @@ They are not learned from data.
 ## Known limits of this rule
 
 - Severity is a mean, so many mild reports lower it even when the severe ones remain.
-- Severity reads a sample of up to 100 records, so a very rare critical case can be missed.
+- Severity reads a sample of up to 25 records, so a very rare critical case can be missed.
+- Messages longer than 600 characters are cut before the model reads them.
 - The floor counts entities with confirmed level-4 labels. Both model checks can still be wrong.
 - Because clocks start at the first record, an outcome can be dated before the matching
   complaint. O is association, not cause.

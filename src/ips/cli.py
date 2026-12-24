@@ -5,6 +5,7 @@ ips data <name>       create or recreate a demo database
 ips score <name>      score a dataset from real SQL
 """
 import argparse
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -71,8 +72,19 @@ def show_run(outcome: Run) -> None:
     for item in outcome.scored:
         if item.evidence.problem:
             print(f"\n{item.insight.insight_id} could not be traced: {item.evidence.problem}")
-    if all(s.result.factors.severity is None for s in outcome.scored):
-        print("\nNo severity labels yet, so S is empty and every insight is under Verify first.")
+    print("\n" + severity_note(outcome))
+
+
+def severity_note(outcome: Run) -> str:
+    """Say where the severity labels came from, so nobody mistakes an estimate for a reading."""
+    names = {"live": "read by the model", "cached": "saved model answers",
+             "replayed": "replayed model answers", "rating": "estimated from star ratings",
+             "missing": "not read"}
+    totals: Counter = Counter()
+    for item in outcome.scored:
+        totals.update(item.severity.sources)
+    parts = [f"{count} {names[source]}" for source, count in totals.most_common()]
+    return "Severity of records: " + (", ".join(parts) or "none") + "."
 
 
 def show_sql(item: Scored) -> None:

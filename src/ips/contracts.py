@@ -9,8 +9,8 @@ Polarity = Literal["problem", "positive"]
 ClaimStatus = Literal["verified", "inaccurate", "uncheckable", "contradicted"]
 Lane = Literal["problem", "positive", "verify_first"]
 Band = Literal["Act now", "Plan", "Monitor", "Park"]
-Concept = Literal["record_id", "entity_id", "event_time", "text", "value", "outcome",
-                  "outcome_time", "rating"]
+Concept = Literal["record_id", "entity_id", "event_time", "text", "value", "value_time",
+                  "outcome", "outcome_time", "rating"]
 NAME = r"^[A-Za-z_][A-Za-z0-9_]*$"  # a plain table or column name, safe to put in SQL
 
 
@@ -76,6 +76,9 @@ class IndustryProfile(Strict):
     bad_outcome: str | None = None
     weights: Weights | None = None
     notice: str = ""  # shown with results, for example "synthetic data"
+    noun: str = "entities"     # what an entity is called, for example "customers"
+    value_label: str = "value"  # what the value column means, for example "monthly spend"
+    extra_tables: list[str] = []  # other tables that lineage may look into
 
     @model_validator(mode="after")
     def concepts_are_usable(self):
@@ -98,7 +101,7 @@ class IndustryProfile(Strict):
         return table, name
 
     def tables(self) -> set[str]:
-        return {self.column(concept)[0] for concept in self.concepts}
+        return {self.column(concept)[0] for concept in self.concepts} | set(self.extra_tables)
 
 
 # --- scoring ----------------------------------------------------------------

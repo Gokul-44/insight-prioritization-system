@@ -7,6 +7,7 @@ from statistics import mean, quantiles
 from ips.config import ScoringConfig, load_config
 from ips.contracts import ClaimStatus, Facts, IndustryProfile, Insight, Lineage
 from ips.lineage import matching_query
+from ips.severity import Record
 from ips.sql_guard import QueryRejected, run
 
 
@@ -18,6 +19,7 @@ class Evidence:
     query: str = ""
     params: dict = field(default_factory=dict)
     problem: str | None = None                      # why the insight could not be traced
+    affected_value: float | None = None             # total value of the matching entities
 
 
 def day(value) -> date:
@@ -34,11 +36,16 @@ class Source:
         table, record = profile.column("record_id")
         entity = profile.column("entity_id")[1]
         when = profile.column("event_time")[1]
-        rows = self._rows(f"SELECT {record}, {entity}, {when} FROM {table} "
+        text = profile.column("text")[1]
+        rating = profile.column("rating")[1] if profile.column("rating") else "NULL"
+        rows = self._rows(f"SELECT {record}, {entity}, {when}, {text}, {rating} FROM {table} "
                           f"WHERE {entity} IS NOT NULL AND {when} IS NOT NULL")
         if not rows:
             raise ValueError("the feedback table is empty")
-        rows = [(record_id, who, day(value)) for record_id, who, value in rows]
+        self.records = {row[0]: Record(row[0], row[1], str(row[3] or ""), row[4])
+                        for row in rows}
+        self.dates = {row[0]: day(row[2]) for row in rows}
+        rows = [(record_id, who, self.dates[record_id]) for record_id, who, *_ in rows]
         self.as_of = as_of or max(row[2] for row in rows)
         rows = [row for row in rows if row[2] <= self.as_of]
         if not rows:
@@ -65,13 +72,21 @@ class Source:
     def _capped_values(self) -> dict:
         """Total value per entity, with the largest capped so one cannot dominate."""
         column = self.profile.column("value")
+        self.totals: dict = {}
         if column is None:
             return {}
         table, value = column
         entity = self.profile.column("entity_id")[1]
-        totals = self._rows(f"SELECT {entity}, SUM({value}) FROM {table} GROUP BY {entity}")
+        where, params = "", {}
+        dated = self.profile.column("value_time")
+        if dated:  # only what had happened by the scoring date
+            where = f" WHERE {dated[1]} < :after"
+            params = {"after": (self.as_of + timedelta(days=1)).isoformat()}
+        totals = self._rows(
+            f"SELECT {entity}, SUM({value}) FROM {table}{where} GROUP BY {entity}", params)
         values = {who: total for who, total in totals
                   if who in self.first_seen and total is not None}
+        self.totals = dict(values)
         if len(values) < 2:
             return values
         cap = quantiles(values.values(), n=100, method="inclusive")[
@@ -131,7 +146,9 @@ class Source:
             claim_status=claim_status,
             lineage_found=found,
         )
-        return Evidence(facts, record_ids, query, params if query else {}, problem)
+        theirs = [self.totals[who] for who in matched if who in self.totals]
+        return Evidence(facts, record_ids, query, params if query else {}, problem,
+                        sum(theirs) if theirs else None)
 
     def _value_ratio(self, matched: set) -> float | None:
         theirs = [self.values[who] for who in matched if who in self.values]

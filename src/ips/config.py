@@ -105,5 +105,42 @@ class ScoringConfig(Strict):
     ranges: Ranges
 
 
+class Rubric(Strict):
+    version: str
+    problem: dict[int, str]
+    positive: dict[int, str]
+    rating_proxy: dict[str, dict[int, int]]
+
+
+class Provider(Strict):
+    name: str
+    url: str
+    key_env: str
+    extra: dict
+
+
+class LLMConfig(Strict):
+    model: str
+    prompt_version: str
+    temperature: float
+    seed: int
+    reasoning_effort: str
+    max_completion_tokens: int
+    max_chars_per_record: int
+    timeout_seconds: float
+    max_retries: int
+    longest_wait_seconds: float
+    price_per_million_tokens: dict[str, float]
+    providers: list[Provider]
+
+
+def load_rubric(path: Path = CONFIG_DIR / "rubric.yaml") -> Rubric:
+    return Rubric(**yaml.safe_load(path.read_text(encoding="utf-8")))
+
+
+def load_llm_config(path: Path = CONFIG_DIR / "llm.yaml") -> LLMConfig:
+    return LLMConfig(**yaml.safe_load(path.read_text(encoding="utf-8")))
+
+
 def load_config(path: Path = CONFIG_DIR / "scoring_v1.yaml") -> ScoringConfig:
     return ScoringConfig(**yaml.safe_load(path.read_text(encoding="utf-8")))

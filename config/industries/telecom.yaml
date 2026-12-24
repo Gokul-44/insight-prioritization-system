@@ -1,5 +1,7 @@
 name: telecom
 currency: INR
+noun: customers
+value_label: monthly spend
 notice: Synthetic data made for this demo. Not real customers or results.
 concepts:  # concept: table.column
   record_id: interactions.interaction_id

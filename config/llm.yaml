@@ -1,0 +1,24 @@
+# The model does language work only. It must be open-weight.
+model: openai/gpt-oss-120b   # open weights, Apache 2.0 licence
+prompt_version: p1
+temperature: 0               # does not guarantee identical answers
+seed: 2026
+reasoning_effort: low
+max_completion_tokens: 2000
+max_chars_per_record: 600    # longer messages are cut, to stay inside token limits
+timeout_seconds: 60
+max_retries: 3
+longest_wait_seconds: 65     # a longer wait means a daily limit: stop asking
+price_per_million_tokens:    # Groq list price read on 24 Dec 2026; the free tier charges nothing
+  input: 0.33
+  output: 0.71
+providers:                   # tried in this order; one without a key is skipped
+  - name: groq
+    url: https://api.groq.com/openai/v1/chat/completions
+    key_env: GROQ_API_KEY
+    extra: {}
+  - name: openrouter
+    url: https://openrouter.ai/api/v1/chat/completions
+    key_env: OPENROUTER_API_KEY
+    extra:                   # pinned to one host, so answers come from one place
+      provider: {order: [deepinfra], allow_fallbacks: false}
