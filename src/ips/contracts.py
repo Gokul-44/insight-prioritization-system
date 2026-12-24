@@ -89,7 +89,7 @@ class Facts(Strict):
     baseline_matched: int = Field(ge=0)        # k0
     baseline_total: int = Field(ge=0)          # n0
     history_days: int = Field(ge=0)
-    value_ratio: float | None = Field(None, ge=0)               # r
+    value_ratio: float | None = None                            # r, may be negative
     outcome_rate_matched: float | None = Field(None, ge=0, le=1)  # pa
     outcome_rate_other: float | None = Field(None, ge=0, le=1)    # pu
     claim_status: ClaimStatus
@@ -98,6 +98,7 @@ class Facts(Strict):
     @model_validator(mode="after")
     def parts_fit_inside_wholes(self):
         for part, whole in (("matched_entities", "total_entities"),
+                            ("critical_entities", "matched_entities"),
                             ("recent_matched", "recent_total"),
                             ("baseline_matched", "baseline_total")):
             if getattr(self, part) > getattr(self, whole):

@@ -31,6 +31,7 @@ def test_insight_rejects_bad_input(bad):
 
 @pytest.mark.parametrize("bad", [
     {"matched_entities": 101},
+    {"critical_entities": 11},
     {"recent_matched": 51},
     {"baseline_matched": 91},
     {"mean_level": 4.5},

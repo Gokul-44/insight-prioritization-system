@@ -114,7 +114,9 @@ Bands : >=65 Act now | 45-64 Plan | 30-44 Monitor | <30 Park
 - Score range: 200 seeded resamples of entities; the 10th to 90th percentile is shown.
   Neighbours that swap order in more than 25% of resamples are "too close to call".
 - Scores are absolute. Adding an insight never changes another score, only ranks and
-  duplicate groups. Adding data can shift scores slightly because `N` changes.
+  duplicate groups. Adding data can change other scores: frequency shifts a little because
+  `N` changes, and trend can move a lot, because it measures an insight's **share** of all
+  feedback. A surge in one topic lowers the trend of the others.
 
 The weights are a **business judgement**: consequence (S + I) 60%, spread (F + T) 40%.
 They are not learned from data.
@@ -126,6 +128,8 @@ They are not learned from data.
 | `k = 0` | F = 0 |
 | `N = 0` | F is missing |
 | No labelled records | S is missing |
+| Which records are labelled | Matching records inside the 84 days |
+| Mean value of all entities is 0 or less | V is missing, because `r` has no meaning |
 | History | Days from the earliest feedback record to `as_of`; needs at least 56 |
 | A window with no records at all | T is missing |
 | Shrunk value ratio of 0 or less | V = 0 |
@@ -134,6 +138,12 @@ They are not learned from data.
 | Contradicted claim **and** 3+ level-4 entities | Score is at least 70 and the insight stays in its normal lane, with the claim flagged |
 | "Within 2 for small counts" | Applies to entity counts only, and never when the true count is 0 |
 | Missing severity in a rank tie | Sorts last |
+
+## Known limits of this rule
+
+- Severity is a mean, so many mild reports lower it even when the severe ones remain.
+- Severity reads a sample of up to 100 records, so a very rare critical case can be missed.
+- The floor counts entities with level-4 labels, so wrong labels can trigger it.
 
 ## Worked cases
 

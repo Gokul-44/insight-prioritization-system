@@ -116,6 +116,14 @@ def test_trend_missing(cfg, changes):
     assert score(base_facts(**changes), cfg).factors.trend is None
 
 
+def test_trend_needs_exactly_8_weeks_of_history(cfg):
+    assert score(base_facts(history_days=56), cfg).factors.trend is not None
+
+
+def test_value_at_or_below_nothing_scores_zero(cfg):
+    assert score(base_facts(value_ratio=-5.0), cfg).value_score == 0
+
+
 def test_outcome_gap_skipped_for_small_groups(cfg):
     assert score(base_facts(matched_entities=29), cfg).outcome_score is None
     assert score(base_facts(matched_entities=30), cfg).outcome_score is not None
@@ -124,7 +132,8 @@ def test_outcome_gap_skipped_for_small_groups(cfg):
 def test_positive_insight_reverses_the_outcome_gap(cfg):
     facts = base_facts(polarity="positive", outcome_rate_matched=0.02,
                        outcome_rate_other=0.12)
-    assert score(facts, cfg).outcome_score > 0
+    # gap 0.10 minus one standard error 0.0112, out of a full gap of 0.20
+    assert score(facts, cfg).outcome_score == approx(44.4)
     assert score(facts, cfg).lane == "positive"
 
 
@@ -212,6 +221,17 @@ def test_rank_is_per_lane_with_stable_ties(cfg):
         "v": score(base_facts(claim_status="contradicted"), cfg),
     }
     assert rank(results) == {"a": 1, "b": 2, "p": 1, "v": 1}
+
+
+def test_equal_scores_rank_by_severity_with_missing_last(cfg):
+    result = score(base_facts(), cfg)
+
+    def with_severity(value):
+        factors = result.factors.model_copy(update={"severity": value})
+        return result.model_copy(update={"factors": factors})
+
+    tied = {"a": with_severity(10.0), "b": with_severity(90.0), "c": with_severity(None)}
+    assert rank(tied) == {"b": 1, "a": 2, "c": 3}
 
 
 def test_adding_an_insight_leaves_other_scores_unchanged(examples, cfg):
