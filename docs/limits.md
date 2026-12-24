@@ -26,9 +26,15 @@
 
 ## Choices made after the first data existed
 
-Two changes were made before the freeze but after the first small telecom set: the sample
-per insight went from 100 to 25 messages to fit free model limits, and star ratings were
-added as a stand-in when no model is available. No weight or anchor changed.
+Some rules changed before the freeze but after the first data existed. The main changes:
+
+- the sample per insight went from 100 to 25 messages, to fit free model limits;
+- star ratings were added as a stand-in when no model is available;
+- praise is now rated by how much it matters to the writer, not by how serious it is;
+- the wording of level 4 and of its second check was narrowed.
+
+The other fixes from the fairness review are listed in `docs/reviews.md`. No weight or anchor
+changed.
 
 ## Without a model
 
@@ -48,12 +54,16 @@ act. Data without ratings goes to "Check before acting".
   complaint text in its database. Older text is in its official Narratives Archive.
 - The official site refuses automated downloads, so a person downloads the files and
   `data/generators/complaints.py` loads them.
+- The evaluation method asks for at least 30 public complaints among the 100 messages a
+  person labels. That is possible only after the complaints are loaded. A sheet without them
+  departs from the method, and the result must say so.
 
 ## Severity and the safety minimum (measured, 25 December 2026)
 
 - A second open-weight model did not give the same top 3 on any of the four data sets. It
   shared 2 of 3 on one and 1 of 3 on the other three.
-- The main model often rates one level higher than the second.
+- Of 1,041 messages rated by both, the two agreed on 563. The main model was higher on 305
+  and lower on 173.
 - The safety minimum is fragile. It needs three confirmed level-4 cases, and similar safety
   messages did not always get the same level. A rare real safety problem can miss it, and a
   problem that is not about safety can receive it. Each case needs a person's check.

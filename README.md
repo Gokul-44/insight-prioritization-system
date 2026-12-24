@@ -3,9 +3,11 @@
 Gives every customer-feedback insight a 0-100 priority score, ranks them, and ties each
 score to the data behind it.
 
-A database query or a fixed formula produces every number. An open-weight language model
-does language work only: it rates how bad a message is, reads claims written in prose,
-proposes column mappings and suggests an owner. It never produces a score.
+Database queries work out the counts and a fixed formula works out the score. An open-weight
+language model does language work only: it rates how bad each message is (0 to 4), reads
+numbers claimed in a written summary, proposes column mappings and suggests an owner and
+next step. Its ratings and the claims it reads are inputs to the score; it never writes a
+score.
 
 ## Run it
 
@@ -24,9 +26,9 @@ needed: saved model answers are included. To have new messages read by the model
 | Screen | What it shows |
 |---|---|
 | Home | What to act on first, why, who owns it and the next step |
-| Why this score | Stated against found numbers, the four factors, the messages, the exact query |
+| Why this score | Stated against found numbers, the four factors, the messages, the query that picks the records |
 | Live lab | Add complaints or an insight, or try other weights, and see what moves |
-| Time machine | Past weeks re-scored with only what was known then, against counting |
+| Time machine | Past weeks re-scored from the messages dated up to each week, against counting |
 | Run records | What each run read, how long it took, and every model call |
 | New data | Point it at another database: proposed mapping, checks, a person confirms |
 | Trust report | What has been measured, what failed, and the limits |
@@ -83,6 +85,8 @@ free daily limit first.
 - A difference in outcomes shows that two things go together, not that one causes the other.
 - A wrong but consistent lineage filter still needs a person to notice it.
 - Severity reads a sample of up to 25 messages for each insight.
+- A second open-weight model did not give the same top 3 on any data set, and the safety
+  minimum depends on how the model rates each message. Safety cases need a person's check.
 
 More in [docs/limits.md](docs/limits.md). Likely questions and short answers are in
 [docs/questions.md](docs/questions.md), and a 10-minute demo in

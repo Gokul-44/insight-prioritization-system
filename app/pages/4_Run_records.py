@@ -10,8 +10,8 @@ name = common.pick_dataset()
 common.load(name)
 
 st.title("Run records")
-st.caption("One record is kept for each scoring run, in data/runs/. No keys and no message "
-           "text are stored.")
+st.caption("A record is kept when a screen or `uv run ips score` reads and scores a data "
+           "set, in data/runs/. No keys and no message text are stored.")
 records = read_records(pipeline.RUNS, 30)
 if not records:
     st.info("No run has been recorded yet.")

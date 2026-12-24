@@ -17,6 +17,10 @@ every `tier:`.
 
 ## 2. Message severity (`severity_labels.csv`)
 
+**First** load the public complaints, if you can get them (see `README.md`), then make the
+sheet again with `uv run python eval/labelling.py`, so that 30 of the 100 are complaints.
+A sheet with any level already filled in is not replaced.
+
 Open it in Excel or Notepad. Write 0, 1, 2, 3 or 4 in the `your_level` column, then save it
 as CSV. The `kind` column says which scale to use.
 

@@ -57,5 +57,5 @@ for lane, heading in common.LANES.items():
             for item in items[5:]:
                 card(item, repeats.get(item.insight.insight_id, []))
 
-st.caption("Priority runs from 0 to 100. It is worked out from the data by a fixed rule, "
-           "not by an AI model.")
+st.caption("Priority runs from 0 to 100, worked out by a fixed formula. An AI model reads how "
+           "bad each message is and the numbers written in a summary; it never writes a score.")

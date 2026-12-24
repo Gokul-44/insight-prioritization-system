@@ -51,7 +51,9 @@ def headline(summary: dict) -> list[dict]:
     else:
         kappa = agreement["weighted_kappa_quadratic"]
         rows.append(_row("Severity labels right?", "Weighted kappa at least 0.70",
-                         f"{kappa:.2f} on {agreement['labelled']} messages",
+                         f"{kappa:.2f} on {agreement['labelled']} messages, "
+                         f"{agreement.get('public_complaints', 0)} of them public complaints "
+                         "(the method asks for at least 30)",
                          "met" if kappa >= 0.70 else "not met"))
 
     seconds = _each(datasets, "second_model")
@@ -99,7 +101,8 @@ def headline(summary: dict) -> list[dict]:
     early = _each(datasets, "early")
     if early:
         text = "; ".join(f"{n}: IPS {e['ips_top3_from'] or 'never'}, counting "
-                         f"{e['frequency_top3_from'] or 'never'}" for n, e in early.items())
+                         f"{e['frequency_top3_from'] or 'never'} (star-rating estimates "
+                         f"{e.get('share_from_star_ratings', 0):.0%})" for n, e in early.items())
         rows.append(_row("Flags earlier?", "Report only", text, "reported"))
     else:
         rows.append(_missing("Flags earlier?", "Report only", "no saved runs"))

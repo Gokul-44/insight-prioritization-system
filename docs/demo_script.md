@@ -8,9 +8,12 @@
 1. `uv run ips data telecom`, then `uv run ips demo`.
 2. Open every screen once for `telecom` and `realestate`, so nothing loads for the first
    time while people watch.
-3. Run `uv run python eval/run.py estimate`. The last line shows how many model requests
+3. Confirm each column mapping yourself: "New data", choose the database, check every line,
+   tick the box, type your name, "Confirm and save". Until then the screen says the mapping
+   was not checked by a person.
+4. Run `uv run python eval/run.py estimate`. The last line shows how many model requests
    are available. Keep at least 20.
-4. Record the backup video (steps at the end).
+5. Record the backup video (steps at the end).
 
 ## Just before
 
@@ -25,12 +28,12 @@
 | 0:00 | Home | Nothing yet | "An insight engine finds more than anyone can act on. Counting complaints picks the loudest, not the most important." |
 | 1:00 | Home | Point at the first two cards | "eSIM failures are rising among higher-paying customers. Overheating routers affect a handful, but it is a safety matter, so it is near the top." |
 | 2:00 | Home | Open "3 more" to show the app colours card, then scroll to "Check before acting" | "The most complaints is not the highest priority. This other one claims a doubling the data does not show, so it is held back." |
-| 3:00 | Why this score | Open eSIM. Show stated against found, the four factors, the messages, the query, the picture | "Every number comes from a database query you can copy. The model only rates how bad each message is." |
-| 5:00 | PowerShell, then Home | `uv run ips add telecom TEL-06 --count 60`, then reload the page | "One customer had reported roaming packs failing. I added sixty more from outside the app. It moved from Monitor to Plan and into the top five." |
+| 3:00 | Why this score | Open eSIM. Show stated against found, the four factors, the messages, the query, the picture | "The counts come from database queries. This one picks the records, and you can copy it. The model rates how bad each message is, and a fixed formula makes the score." |
+| 5:00 | PowerShell, then Home | `uv run ips add telecom TEL-06 --count 60`, then click "Home" in the sidebar | "One customer had reported roaming packs failing. I added sixty more from outside the app. It moved from Monitor to Plan and into the top five." |
 | 6:30 | Live lab | "What if: weights", move "How bad it is", press "Try these weights" | "The weights are a business judgement. You can see what changes if you disagree." |
-| 7:00 | Time machine | Pick "eSIM activation is failing" | "This re-scores past weeks using only what was known then, against simple counting." |
-| 8:00 | Sidebar: `realestate` | Home, then "New data", choose `realestate`, "Propose a mapping" (uses one model request) | "A new industry: the columns are proposed, checked and confirmed. The scoring code did not change." |
-| 9:00 | Trust report | Read two met and two not-measured rows | "Here is what is proven, what failed and what is not measured yet." |
+| 7:00 | Time machine | Pick "eSIM activation is failing" | "This re-scores past weeks from the messages dated up to each week, against simple counting. Older weeks lean on star ratings." |
+| 8:00 | Sidebar: `realestate` | Home, then "New data", choose `realestate`, "Propose a mapping" (uses one model request) | "A new industry: the columns are proposed and checked, and a person confirms them. The scoring code did not change." |
+| 9:00 | Trust report | Read the one "met" row, the two "not met" rows and one "not measured" row | "Here is what is proven, what failed and what is not measured yet." |
 
 Afterwards: `uv run ips data telecom`.
 

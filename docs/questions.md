@@ -5,8 +5,9 @@ Numbers marked *measured* come from saved runs in `eval/results/`.
 ## The idea
 
 **Why not just ask a language model to rank the insights?**
-It cannot show where a number came from, and its answer can change. Here the model only
-rates message severity; the database and a fixed rule do the rest. A model-only baseline is
+It cannot show where a number came from, and its answer can change. Here the model's
+part in a score is to rate how bad each message is, and to read numbers written in a summary;
+the database and a fixed formula do the rest. A model-only baseline is
 saved for comparison, but which one ranks better is *not measured* until a person has written
 the correct priorities.
 
@@ -31,6 +32,11 @@ no false alarms. The one missed was 15% off, inside the 20% tolerance set before
 **How do you stop a rare safety problem being buried by volume?**
 Three or more customers with a confirmed safety-level message lift it to at least 70.
 
+**Why is an insight with a wrong number still near the top?**
+The safety minimum wins over the penalty for a wrong claim: if the records are real and three
+or more customers have confirmed safety cases, it stays high, and the screen still says the
+claim does not match.
+
 **Are the severity labels right?**
 *Not measured* until a person has labelled the 100-message sheet.
 
@@ -47,13 +53,14 @@ little. The five-run repeat test is in the Trust report; if it says partial or n
 it has not been completed.
 
 **What if the lineage filter is wrong?**
-If it matches nothing, or listed records are missing, the insight is held back. A filter
-that is wrong but consistent still needs a person to notice it.
+If it matches nothing, or every listed record is missing, the insight is held back. If only
+some are missing, confidence is lowered. A filter that is wrong but consistent still needs a
+person to notice it.
 
 **Did you tune the rules to the data?**
 The rules were frozen with the git tag `scoring-v1` before the real estate data was made.
-Two changes were made before the freeze, after the first small data set; both are listed in
-`docs/limits.md`.
+Some rules changed before the freeze, after the first data existed. They are listed in
+`docs/limits.md` and `docs/reviews.md`. No weight or anchor changed.
 
 ## Working on other data
 
@@ -77,7 +84,8 @@ acting". The screen says which happened.
 
 **Can a customer message trick the model?**
 Messages are sent as data with an instruction never to follow them, the reply must match a
-fixed shape, and the worst it can do is change one severity label. It cannot set a score.
+fixed shape. A hostile message could still sway severity labels, including others sent in
+the same request. It cannot write a score.
 
 **Can a query damage the database?**
 Only one read-only SELECT over known tables is accepted, with row and time limits.

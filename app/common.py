@@ -42,7 +42,7 @@ def lineage_of(name, insight_id):
 def pick_dataset() -> str:
     names = [n for n in pipeline.datasets()  # a mapping alone cannot be scored yet
              if pipeline.data_file(n, "data", "insights", "{name}.json").exists()]
-    current = st.session_state.get("dataset", names[0])
+    current = st.session_state.get("dataset", "telecom")  # a page reload lands here
     index = names.index(current) if current in names else 0
     choice = st.sidebar.selectbox("Data set", names, index=index)
     st.session_state["dataset"] = choice
