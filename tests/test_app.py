@@ -59,3 +59,33 @@ def test_live_lab_adds_complaints_and_shows_the_change(tmp_path, monkeypatch):
 def test_time_machine_and_run_records_open():
     open_screen("pages/3_Time_machine.py", dataset="telecom")
     open_screen("pages/4_Run_records.py", dataset="telecom")
+
+
+def test_new_data_is_saved_only_after_a_person_confirms(tmp_path, monkeypatch):
+    import sqlite3
+
+    from ips import pipeline
+
+    (tmp_path / "data").mkdir()
+    connection = sqlite3.connect(tmp_path / "data" / "lib.db")
+    connection.execute("CREATE TABLE notes (note_id INTEGER PRIMARY KEY, member_id INTEGER, "
+                       "noted_on TEXT, note TEXT)")
+    connection.executemany("INSERT INTO notes VALUES (?,?,?,?)", [
+        (n, n % 7, "2026-11-02", f"The reading room was cold on visit {n}")
+        for n in range(1, 41)])
+    connection.commit()
+    connection.close()
+    monkeypatch.setattr(pipeline, "ROOT", tmp_path)
+    saved = tmp_path / "config" / "industries" / "lib.yaml"
+
+    screen = open_screen("pages/5_New_data.py")
+    next(b for b in screen.button if b.label == "Propose a mapping").click().run()
+    assert not screen.exception, screen.exception
+    confirm = next(b for b in screen.button if b.label == "Confirm and save")
+    assert confirm.disabled and not saved.exists()
+    screen.checkbox[0].check()
+    next(t for t in screen.text_input if t.label == "Your name").input("A Person")
+    screen.run()
+    next(b for b in screen.button if b.label == "Confirm and save").click().run()
+    assert not screen.exception, screen.exception
+    assert saved.read_text(encoding="utf-8").startswith("# Mapping confirmed by: A Person")
