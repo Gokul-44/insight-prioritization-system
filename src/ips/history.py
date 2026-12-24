@@ -40,7 +40,7 @@ def history(name: str, db: Path | None = None, weeks: int = 14) -> list[dict]:
                 cfg.severity.max_records_per_insight)
             facts = Facts(**{**evidence.facts.model_dump(), "mean_level": severity.mean_level,
                              "critical_entities": severity.critical_entities})
-            found.append({"week": week, "insight_id": insight.insight_id,
+            found.append({"week": week, "insight_id": insight.insight_id, "sources": severity.sources,
                           "title": insight.title, "score": round(score(facts, cfg).score, 1),
                           "affected": facts.matched_entities})
         for key, column in (("score", "position"), ("affected", "position_by_count")):
