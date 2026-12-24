@@ -150,6 +150,7 @@ class Factors(Strict):
 
 
 class ScoreResult(Strict):
+    polarity: Polarity
     factors: Factors
     value_score: float | None
     outcome_score: float | None

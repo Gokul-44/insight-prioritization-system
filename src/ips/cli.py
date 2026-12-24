@@ -6,6 +6,7 @@ ips score <name>      score a dataset from real SQL
 ips demo              create the databases if needed and open the app
 """
 import argparse
+import json
 import subprocess
 import sys
 from collections import Counter
@@ -17,7 +18,7 @@ import yaml
 from ips.config import CONFIG_DIR, load_config
 from ips.contracts import Facts, ScoreResult
 from ips.pipeline import (ROOT, Run, Scored, build_database, data_file, datasets, db_file,
-                          run)
+                          outputs, run)
 from ips.score import rank, score
 
 LANES = {"problem": "Problems", "positive": "Protect and grow", "verify_first": "Verify first"}
@@ -76,6 +77,16 @@ def show_run(outcome: Run) -> None:
     for item in outcome.scored:
         if item.evidence.problem:
             print(f"\n{item.insight.insight_id} could not be traced: {item.evidence.problem}")
+    for item in outcome.scored:
+        notes = []
+        if item.duplicate_of:
+            notes.append(f"same records as {item.duplicate_of}")
+        if item.claims.status in ("contradicted", "inaccurate"):
+            notes.append(f"claim {item.claims.status}")
+        if item.close_to:
+            notes.append(f"too close to call against {item.close_to}")
+        if notes:
+            print(f"{item.insight.insight_id}: {'; '.join(notes)}")
     print("\n" + severity_note(outcome))
 
 
@@ -128,6 +139,8 @@ def main(argv: list[str] | None = None) -> None:
     scoring.add_argument("--db", type=Path, help="use another database file")
     scoring.add_argument("--as-of", type=date.fromisoformat, help="score as of YYYY-MM-DD")
     scoring.add_argument("--sql", metavar="INSIGHT_ID", help="show the query behind one insight")
+    scoring.add_argument("--json", type=Path, metavar="FILE", help="also write the results as JSON")
+    scoring.add_argument("--fresh", action="store_true", help="ignore saved model answers")
     args = parser.parse_args(argv)
 
     if args.command == "examples":
@@ -140,7 +153,10 @@ def main(argv: list[str] | None = None) -> None:
         if args.command == "data":
             print(f"Wrote {build_database(args.name)}")
             return
-        outcome = run(args.name, args.db, args.as_of)
+        outcome = run(args.name, args.db, args.as_of, fresh=args.fresh)
+        if args.json:
+            items = [o.model_dump() for o in outputs(outcome)]
+            args.json.write_text(json.dumps(items, indent=2), encoding="utf-8")
     except (ValueError, OSError) as error:
         parser.exit(1, f"ips: {error}\n")
     if not args.sql:

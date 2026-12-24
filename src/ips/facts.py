@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from statistics import mean, quantiles
 
+from ips.claims import Actuals
 from ips.config import ScoringConfig, load_config
 from ips.contracts import ClaimStatus, Facts, IndustryProfile, Insight, Lineage
 from ips.lineage import matching_query
@@ -20,6 +21,9 @@ class Evidence:
     params: dict = field(default_factory=dict)
     problem: str | None = None                      # why the insight could not be traced
     affected_value: float | None = None             # total value of the matching entities
+    matched: frozenset = frozenset()                # matching entities, then by window
+    recent: frozenset = frozenset()
+    baseline: frozenset = frozenset()
 
 
 def day(value) -> date:
@@ -46,6 +50,7 @@ class Source:
                         for row in rows}
         self.dates = {row[0]: day(row[2]) for row in rows}
         rows = [(record_id, who, self.dates[record_id]) for record_id, who, *_ in rows]
+        self.rows = rows
         self.as_of = as_of or max(row[2] for row in rows)
         rows = [row for row in rows if row[2] <= self.as_of]
         if not rows:
@@ -148,7 +153,39 @@ class Source:
         )
         theirs = [self.totals[who] for who in matched if who in self.totals]
         return Evidence(facts, record_ids, query, params if query else {}, problem,
-                        sum(theirs) if theirs else None)
+                        sum(theirs) if theirs else None, frozenset(matched), frozenset(recent),
+                        frozenset(baseline))
+
+    def claim_actuals(self, lineage: Lineage) -> Actuals | None:
+        """What the data says over the insight's own date range. None: cannot be checked."""
+        window = lineage.window
+        if window.end > self.as_of:
+            return None  # the period it talks about is not over yet
+        windows = self.cfg.windows
+        recent_start = window.end - timedelta(days=windows.recent_days - 1)
+        base_start = recent_start - timedelta(days=windows.baseline_days)
+        try:
+            query = matching_query(lineage, self.profile)
+            rows = self._rows(query, {
+                "start": min(window.start, base_start).isoformat(),
+                "after": (window.end + timedelta(days=1)).isoformat()})
+        except QueryRejected:
+            return None
+
+        def people(found, first: date, last: date) -> set:
+            return {who for _, who, seen in found if who is not None and first <= day(seen) <= last}
+
+        matched = people(rows, window.start, window.end)
+        everyone = people(self.rows, window.start, window.end)
+        growth = None
+        earliest = min(seen for *_, seen in self.rows)
+        k1 = len(people(rows, recent_start, window.end))
+        n1 = len(people(self.rows, recent_start, window.end))
+        k0 = len(people(rows, base_start, recent_start - timedelta(days=1)))
+        n0 = len(people(self.rows, base_start, recent_start - timedelta(days=1)))
+        if earliest <= base_start and k0 and n0 and n1:
+            growth = (k1 / n1) / (k0 / n0)
+        return Actuals(len(matched), len(matched) / len(everyone) if everyone else None, growth)
 
     def _value_ratio(self, matched: set) -> float | None:
         theirs = [self.values[who] for who in matched if who in self.values]

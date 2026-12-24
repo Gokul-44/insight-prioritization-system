@@ -13,12 +13,17 @@ if note := common.estimate_note(outcome):
     st.caption(note)
 
 
-def card(item) -> None:
+def card(item, repeats) -> None:
     result = item.result
     with st.container(border=True):
         left, right = st.columns([4, 1])
         left.markdown(f"**{item.rank}. {item.insight.title}**")
         left.write(item.reason)
+        if repeats:
+            left.caption("Also reported as: " + "; ".join(r.insight.title for r in repeats))
+        if item.close_to:
+            below = outcome.get(item.close_to).insight.title
+            left.caption(f"Too close to call against: {below}")
         facts = []
         if item.evidence.affected_value is not None:
             facts.append(f"{common.money(item.evidence.affected_value, profile.currency)} "
@@ -36,16 +41,23 @@ def card(item) -> None:
 
 
 for lane, heading in common.LANES.items():
-    items = sorted((s for s in outcome.scored if s.result.lane == lane), key=lambda s: s.rank)
+    in_lane = [s for s in outcome.scored if s.result.lane == lane]
+    repeats = {}  # lead id -> duplicates in the same lane, shown on the lead's card
+    for s in in_lane:
+        if s.duplicate_of and outcome.get(s.duplicate_of).result.lane == lane:
+            repeats.setdefault(s.duplicate_of, []).append(s)
+    hidden = {s.insight.insight_id for group in repeats.values() for s in group}
+    items = sorted((s for s in in_lane if s.insight.insight_id not in hidden),
+                   key=lambda s: s.rank)
     if not items:
         continue
     st.subheader(heading)
     for item in items[:5]:
-        card(item)
+        card(item, repeats.get(item.insight.insight_id, []))
     if len(items) > 5:
         with st.expander(f"{len(items) - 5} more"):
             for item in items[5:]:
-                card(item)
+                card(item, repeats.get(item.insight.insight_id, []))
 
 st.caption("Priority runs from 0 to 100. It is worked out from the data by a fixed rule, "
            "not by an AI model.")

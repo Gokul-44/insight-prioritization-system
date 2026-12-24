@@ -30,6 +30,34 @@ a.metric("Priority", f"{result.score:.1f}")
 b.metric("Band", result.band)
 c.metric("Position", f"{item.rank} in {common.LANES[result.lane]}")
 st.write(item.reason)
+if item.score_range:
+    low, high = item.score_range
+    st.caption(f"Likely range {low:.0f} to {high:.0f}: the same data resampled 200 times.")
+if item.close_to:
+    st.caption(f"Too close to call against: {outcome.get(item.close_to).insight.title}.")
+if item.duplicate_of:
+    st.info(f"Built on mostly the same records as {item.duplicate_of} "
+            f"({outcome.get(item.duplicate_of).insight.title}), so it shares that position.")
+for other in item.related:
+    st.caption(f"Shares some records with: {outcome.get(other).insight.title}.")
+
+st.header("Stated against found")
+if not item.claims.rows:
+    st.write("This insight states no numbers to check.")
+else:
+    names = {"distinct_entities": f"{noun.capitalize()} affected", "share": "Share of everyone",
+             "growth_ratio": "Growth (times as much)"}
+
+    def shown(metric, value):
+        if value is None:
+            return "cannot be checked"
+        return f"{value:.1%}" if metric == "share" else f"{value:,.4g}"
+
+    st.table({"Claim": [names[r.metric] for r in item.claims.rows],
+              "Stated": [shown(r.metric, r.claimed) for r in item.claims.rows],
+              "Found": [shown(r.metric, r.actual) for r in item.claims.rows],
+              "Verdict": [r.status for r in item.claims.rows]})
+    st.caption("Checked over the period the insight itself refers to.")
 
 st.header("How the score is built")
 weights = outcome.cfg.weights.model_dump()

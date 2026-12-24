@@ -3,20 +3,24 @@ import json
 import os
 import re
 import runpy
-from dataclasses import dataclass, replace
-from datetime import date
+from dataclasses import dataclass, field, replace
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import yaml
 
+from ips.claims import Checked, check, extract_claims
 from ips.config import ScoringConfig, load_config, load_llm_config, load_rubric
-from ips.contracts import NAME, Facts, IndustryProfile, Insight, Lineage, ScoreResult
+from ips.contracts import (NAME, Evidence as OutputEvidence, Facts, IndustryProfile, Insight,
+                           Lineage, Output, ScoreResult)
+from ips.dedupe import group
 from ips.explain import reason, suggest_actions
 from ips.facts import Evidence, Source
 from ips.lineage import load as load_lineage
 from ips.llm import Client, read_env
+from ips.ranges import Sample, bootstrap
 from ips.score import rank, score
-from ips.severity import Labeler, LabelStore, Severity, summarise
+from ips.severity import Labeler, LabelStore, Severity, digest, summarise
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "data" / "cache" / "llm.jsonl"
@@ -32,6 +36,11 @@ class Scored:
     rank: int
     reason: str
     action: dict | None = None  # {"owner": ..., "action": ...}
+    claims: Checked = Checked("uncheckable")
+    duplicate_of: str | None = None
+    related: tuple[str, ...] = ()
+    score_range: tuple[float, float] | None = None
+    close_to: str | None = None  # the next one down, when their order is too close to call
 
 
 @dataclass(frozen=True)
@@ -40,6 +49,7 @@ class Run:
     profile: IndustryProfile
     scored: list[Scored]
     cfg: ScoringConfig
+    run_id: str = field(default="", compare=False)
 
     def get(self, insight_id: str) -> Scored:
         return next(s for s in self.scored if s.insight.insight_id == insight_id)
@@ -107,7 +117,7 @@ def with_profile_weights(cfg: ScoringConfig, profile: IndustryProfile) -> Scorin
 def run(name: str, db: Path | None = None, as_of: date | None = None,
         labeler: Labeler | None = None, read_all: tuple[str, ...] = (),
         cfg: ScoringConfig | None = None, inputs: tuple | None = None,
-        fresh: bool = False) -> Run:
+        fresh: bool = False, ranges: bool = True) -> Run:
     """Score every insight of a dataset.
 
     read_all names insights whose records should all be read, not just a sample. cfg and
@@ -121,11 +131,15 @@ def run(name: str, db: Path | None = None, as_of: date | None = None,
     insights, lineage = inputs or load_inputs(name)
     labeler = labeler or default_labeler(fresh)
     source = Source(db, profile, as_of, cfg)
+    extracted = extract_claims(insights, labeler)
 
-    evidence, severity, results = {}, {}, {}
+    evidence, severity, results, claims = {}, {}, {}, {}
     for insight in insights:
         key = insight.insight_id
-        found = source.facts_for(insight, lineage.get(key))
+        line = lineage.get(key)
+        claims[key] = check(insight.claims or extracted.get(key, []),
+                            source.claim_actuals(line) if line else None, cfg.claim_check)
+        found = source.facts_for(insight, line, claims[key].status)
         severity[key] = summarise(
             [source.records[record_id] for record_id in found.record_ids], insight.polarity,
             labeler, None if key in read_all else cfg.severity.max_records_per_insight)
@@ -135,12 +149,66 @@ def run(name: str, db: Path | None = None, as_of: date | None = None,
         evidence[key] = replace(found, facts=facts)
         results[key] = score(facts, cfg)
 
-    ranks = rank(results)
+    groups = group(results, {k: set(e.record_ids) for k, e in evidence.items()}, cfg)
+    ranks = rank(results, groups.duplicate_of)
+    spread, close_to = {}, {}
+    if ranges and source.first_seen:
+        found_ranges = bootstrap(
+            entities=set(source.first_seen), recent=source.recent, baseline=source.baseline,
+            history_days=source.history_days, values=source.values, bad=source.bad,
+            samples={i.insight_id: _sample(i, evidence[i.insight_id], severity[i.insight_id],
+                                           source) for i in insights},
+            cfg=cfg, duplicate_of=groups.duplicate_of)
+        spread, close_to = found_ranges.ranges, dict(found_ranges.too_close)
+
     actions = suggest_actions(insights, labeler)
     scored = [
         Scored(i, evidence[key], severity[key], results[key], ranks[key],
                reason(results[key], evidence[key].facts.matched_entities, profile.noun,
                       untraceable=evidence[key].facts.lineage_found == 0),
-               actions.get(key))
+               actions.get(key), claims[key], groups.duplicate_of.get(key),
+               tuple(groups.related.get(key, ())), spread.get(key), close_to.get(key))
         for i in insights for key in [i.insight_id]]
-    return Run(source.as_of, profile, scored, cfg)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%f")
+    return Run(source.as_of, profile, scored, cfg, f"{name}-{stamp}")
+
+
+def _sample(insight: Insight, evidence: Evidence, severity: Severity, source: Source) -> Sample:
+    levels: dict = {}
+    critical = set()
+    for record_id, label in severity.labels.items():
+        if label.level is None:
+            continue
+        who = source.records[record_id].entity
+        levels.setdefault(who, []).append(label.level)
+        if label.level == source.cfg.floor.critical_level and insight.polarity == "problem":
+            critical.add(who)
+    return Sample(insight.polarity, evidence.matched, evidence.recent, evidence.baseline,
+                  levels, critical, evidence.facts.claim_status, evidence.facts.lineage_found)
+
+
+def outputs(outcome: Run) -> list[Output]:
+    """The documented output shape, ready to be written as JSON."""
+    version = f"{outcome.cfg.version}/{digest(outcome.profile.model_dump_json())[:8]}"
+    made = []
+    for s in outcome.scored:
+        facts = s.evidence.facts
+        counts = {"matched_entities": facts.matched_entities,
+                  "total_entities": facts.total_entities,
+                  "matched_records": len(s.evidence.record_ids),
+                  "records_read": s.severity.read,
+                  "critical_entities": facts.critical_entities}
+        sql_ids = [digest(s.evidence.query, s.evidence.params)[:12]] if s.evidence.query else []
+        made.append(Output(
+            insight_id=s.insight.insight_id, score=round(s.result.score, 1), rank=s.rank,
+            lane=s.result.lane, band=s.result.band, factors=s.result.factors,
+            base=s.result.base, confidence=s.result.confidence,
+            claim_status=s.result.claim_status,
+            score_low=round(s.score_range[0], 1) if s.score_range else None,
+            score_high=round(s.score_range[1], 1) if s.score_range else None,
+            evidence=OutputEvidence(counts=counts, sql_ids=sql_ids,
+                                    sample_ids=list(s.severity.labels)),
+            duplicate_of=s.duplicate_of, reason=s.reason,
+            suggested_action=s.action["action"] if s.action else None,
+            run_id=outcome.run_id, profile_version=version))
+    return made

@@ -115,24 +115,35 @@ def score(facts: Facts, cfg: ScoringConfig) -> ScoreResult:
     unchecked = capped or factors.severity is None
 
     return ScoreResult(
-        factors=factors, value_score=value, outcome_score=outcome,
+        polarity=facts.polarity, factors=factors, value_score=value, outcome_score=outcome,
         base=base, confidence=confidence, score=final, band=band(final, cfg),
         lane="verify_first" if unchecked else facts.polarity,
         claim_status=facts.claim_status, capped=capped, floored=floored,
     )
 
 
-def rank(results: dict[str, ScoreResult]) -> dict[str, int]:
-    """Rank inside each lane: by score, then severity, then ID."""
-    def order(insight_id: str):
+def ordered(results: dict[str, ScoreResult]) -> list[str]:
+    """IDs from first to last: by score, then severity (missing last), then ID."""
+    def key(insight_id: str):
         result = results[insight_id]
         severity_value = result.factors.severity
         return (-result.score, -(-1 if severity_value is None else severity_value), insight_id)
 
+    return sorted(results, key=key)
+
+
+def rank(results: dict[str, ScoreResult],
+         duplicate_of: dict[str, str] | None = None) -> dict[str, int]:
+    """Rank inside each lane. A duplicate shares its lead's rank and takes no place."""
+    duplicate_of = duplicate_of or {}
     ranks: dict[str, int] = {}
     seen: dict[str, int] = {}
-    for insight_id in sorted(results, key=order):
+    for insight_id in ordered(results):
         lane = results[insight_id].lane
+        lead = duplicate_of.get(insight_id)
+        if lead and results[lead].lane == lane:
+            ranks[insight_id] = ranks[lead]
+            continue
         seen[lane] = seen.get(lane, 0) + 1
         ranks[insight_id] = seen[lane]
     return ranks

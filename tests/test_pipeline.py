@@ -5,7 +5,7 @@ import sqlite3
 import pytest
 
 from ips.cli import main
-from ips.contracts import Weights
+from ips.contracts import Output, Weights
 from ips.pipeline import ROOT, load_profile, run, with_profile_weights
 
 NAME = "telecom"
@@ -101,3 +101,15 @@ def test_profile_can_set_its_own_weights(cfg):
 def test_unknown_dataset_name_is_refused():
     with pytest.raises(ValueError):
         run("../secrets")
+
+
+def test_output_follows_the_contract(db, tmp_path):
+    import json
+
+    main(["score", NAME, "--db", str(db), "--json", str(tmp_path / "out.json")])
+    items = json.loads((tmp_path / "out.json").read_text(encoding="utf-8"))
+    assert len(items) == 7
+    for item in items:
+        Output(**item)
+        assert item["score_low"] <= item["score_high"]
+        assert item["evidence"]["sql_ids"] and item["run_id"].startswith(NAME)
