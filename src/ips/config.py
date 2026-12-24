@@ -3,6 +3,8 @@ from pathlib import Path
 
 import yaml
 
+from pydantic import Field
+
 from ips.contracts import Strict, Weights
 
 CONFIG_DIR = Path(__file__).resolve().parents[2] / "config"
@@ -33,7 +35,7 @@ class Trend(Strict):
 class Value(Strict):
     shrink_k: float
     full_at_ratio: float
-    cap_percentile: float
+    cap_percentile: int = Field(ge=1, le=99)
 
 
 class OutcomeGap(Strict):

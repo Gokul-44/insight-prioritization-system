@@ -3,7 +3,11 @@ name = "ips"
 version = "0.1.0"
 description = "Insight Prioritization System"
 requires-python = ">=3.12,<3.13"
-dependencies = ["pydantic>=2.7", "pyyaml>=6"]
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6",
+    "sqlglot>=25",
+]
 
 [project.scripts]
 ips = "ips.cli:main"

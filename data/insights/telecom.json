@@ -1,0 +1,16 @@
+[
+  {"insight_id": "TEL-01", "title": "eSIM activation is failing", "polarity": "problem",
+   "summary": "Customers switching to eSIM report that activation fails and they lose service."},
+  {"insight_id": "TEL-02", "title": "Bills show double charges", "polarity": "problem",
+   "summary": "Customers report being charged twice or for things they did not ask for."},
+  {"insight_id": "TEL-03", "title": "New app colours are disliked", "polarity": "problem",
+   "summary": "Customers comment unfavourably on the new colour theme of the app."},
+  {"insight_id": "TEL-04", "title": "Routers are overheating", "polarity": "problem",
+   "summary": "Some customers report routers getting dangerously hot."},
+  {"insight_id": "TEL-05", "title": "5G speed is winning praise", "polarity": "positive",
+   "summary": "Customers on 5G plans praise speed and call quality."},
+  {"insight_id": "TEL-06", "title": "Roaming packs fail abroad", "polarity": "problem",
+   "summary": "Roaming packs do not activate for some travellers."},
+  {"insight_id": "TEL-07", "title": "Calls are dropping", "polarity": "problem",
+   "summary": "Customers report calls cutting off mid-conversation."}
+]

@@ -1,10 +1,18 @@
-"""Command line. `ips examples` scores the illustrative cases."""
+"""Command line.
+
+ips examples          score the illustrative cases
+ips data <name>       create or recreate a demo database
+ips score <name>      score a dataset from real SQL
+"""
 import argparse
+from datetime import date
+from pathlib import Path
 
 import yaml
 
 from ips.config import CONFIG_DIR, load_config
-from ips.contracts import Facts
+from ips.contracts import Facts, ScoreResult
+from ips.pipeline import Run, Scored, build_database, run
 from ips.score import rank, score
 
 LANES = {"problem": "Problems", "positive": "Protect and grow", "verify_first": "Verify first"}
@@ -14,33 +22,37 @@ def number(x: float | None) -> str:
     return "  -  " if x is None else f"{x:5.1f}"
 
 
-def show_examples() -> None:
-    cfg = load_config()
-    data = yaml.safe_load((CONFIG_DIR / "examples.yaml").read_text(encoding="utf-8"))
-    titles = {i["id"]: i["title"] for i in data["insights"]}
-    facts = {i["id"]: Facts(**i["facts"]) for i in data["insights"]}
-    results = {key: score(value, cfg) for key, value in facts.items()}
-    ranks = rank(results)
-    by_count = sorted(facts, key=lambda key: -facts[key].matched_entities)
-
-    print("Illustrative inputs typed by hand. These are not measured data.")
-    print("F frequency, S severity, T trend, I impact, C confidence, all from "
-          f"scoring {cfg.version}.")
+def print_table(rows: list[tuple[str, int, ScoreResult, int]]) -> None:
+    """One table per lane. Each row is (title, matching entities, result, rank)."""
+    by_count = [title for title, *_ in sorted(rows, key=lambda row: -row[1])]
     for lane, heading in LANES.items():
-        keys = sorted((k for k in results if results[k].lane == lane), key=ranks.get)
-        if not keys:
+        in_lane = sorted((row for row in rows if row[2].lane == lane), key=lambda row: row[3])
+        if not in_lane:
             continue
         print(f"\n{heading}")
         print(f"{'Rank':>4}  {'By count':>8}  {'Insight':28} {'Matches':>7} "
               f"{'F':>5} {'S':>5} {'T':>5} {'I':>5} {'C':>4} {'Score':>5}  Band")
-        for key in keys:
-            r = results[key]
-            f = r.factors
-            note = "  (critical floor)" if r.floored else ""
-            print(f"{ranks[key]:>4}  {by_count.index(key) + 1:>8}  {titles[key]:28} "
-                  f"{facts[key].matched_entities:>7} {number(f.frequency)} "
-                  f"{number(f.severity)} {number(f.trend)} {number(f.impact)} "
-                  f"{r.confidence:4.2f} {r.score:5.1f}  {r.band}{note}")
+        for title, matches, result, place in in_lane:
+            f = result.factors
+            note = "  (critical floor)" if result.floored else ""
+            print(f"{place:>4}  {by_count.index(title) + 1:>8}  {title:28} {matches:>7} "
+                  f"{number(f.frequency)} {number(f.severity)} {number(f.trend)} "
+                  f"{number(f.impact)} {result.confidence:4.2f} {result.score:5.1f}  "
+                  f"{result.band}{note}")
+
+
+def show_examples() -> None:
+    cfg = load_config()
+    data = yaml.safe_load((CONFIG_DIR / "examples.yaml").read_text(encoding="utf-8"))
+    facts = {i["id"]: Facts(**i["facts"]) for i in data["insights"]}
+    results = {key: score(value, cfg) for key, value in facts.items()}
+    ranks = rank(results)
+
+    print("Illustrative inputs typed by hand. These are not measured data.")
+    print("F frequency, S severity, T trend, I impact, C confidence, all from "
+          f"scoring {cfg.version}.")
+    print_table([(i["title"], facts[i["id"]].matched_entities, results[i["id"]], ranks[i["id"]])
+                 for i in data["insights"]])
 
     what_if = data["what_if"]
     before = results[what_if["of"]]
@@ -50,12 +62,65 @@ def show_examples() -> None:
           f"-> {after.score:.1f} ({after.band})")
 
 
+def show_run(outcome: Run) -> None:
+    if outcome.profile.notice:
+        print(outcome.profile.notice)
+    print(f"Scored as of {outcome.as_of}. Matches = entities matching in the last 84 days.")
+    print_table([(s.insight.title, s.evidence.facts.matched_entities, s.result, s.rank)
+                 for s in outcome.scored])
+    for item in outcome.scored:
+        if item.evidence.problem:
+            print(f"\n{item.insight.insight_id} could not be traced: {item.evidence.problem}")
+    if all(s.result.factors.severity is None for s in outcome.scored):
+        print("\nNo severity labels yet, so S is empty and every insight is under Verify first.")
+
+
+def show_sql(item: Scored) -> None:
+    evidence = item.evidence
+    print(f"{item.insight.insight_id}  {item.insight.title}")
+    if evidence.problem:
+        print(f"Could not be traced: {evidence.problem}")
+        return
+    print(f"\n{evidence.query}\n")
+    print("Parameters: " + ", ".join(f":{k} = {v}" for k, v in evidence.params.items()))
+    print(f"Matching records: {len(evidence.record_ids)} "
+          f"(first: {', '.join(map(str, evidence.record_ids[:5]))})")
+    facts = evidence.facts
+    print(f"Matching entities: {facts.matched_entities} of {facts.total_entities}")
+    print(f"Recent 28 days: {facts.recent_matched} of {facts.recent_total}. "
+          f"56 days before: {facts.baseline_matched} of {facts.baseline_total}.")
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="ips", description="Insight Prioritization System")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("examples", help="score the illustrative cases")
-    parser.parse_args(argv)
-    show_examples()
+    make = commands.add_parser("data", help="create or recreate a demo database")
+    make.add_argument("name")
+    scoring = commands.add_parser("score", help="score a dataset from real SQL")
+    scoring.add_argument("name")
+    scoring.add_argument("--db", type=Path, help="use another database file")
+    scoring.add_argument("--as-of", type=date.fromisoformat, help="score as of YYYY-MM-DD")
+    scoring.add_argument("--sql", metavar="INSIGHT_ID", help="show the query behind one insight")
+    args = parser.parse_args(argv)
+
+    if args.command == "examples":
+        show_examples()
+        return
+    try:
+        if args.command == "data":
+            print(f"Wrote {build_database(args.name)}")
+            return
+        outcome = run(args.name, args.db, args.as_of)
+    except (ValueError, OSError) as error:
+        parser.exit(1, f"ips: {error}\n")
+    if not args.sql:
+        show_run(outcome)
+        return
+    found = [s for s in outcome.scored if s.insight.insight_id == args.sql]
+    if not found:
+        parser.exit(1, f"ips: no insight {args.sql}\n")
+    show_sql(found[0])
 
 
 if __name__ == "__main__":

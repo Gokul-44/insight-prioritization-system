@@ -1,0 +1,145 @@
+"""Facts: the numbers scoring needs, all read from the database with guarded SQL."""
+from dataclasses import dataclass, field
+from datetime import date, timedelta
+from pathlib import Path
+from statistics import mean, quantiles
+
+from ips.config import ScoringConfig, load_config
+from ips.contracts import ClaimStatus, Facts, IndustryProfile, Insight, Lineage
+from ips.lineage import matching_query
+from ips.sql_guard import QueryRejected, run
+
+
+@dataclass(frozen=True)
+class Evidence:
+    """The facts for one insight, plus what they were computed from."""
+    facts: Facts
+    record_ids: list = field(default_factory=list)  # matching records in the window
+    query: str = ""
+    params: dict = field(default_factory=dict)
+    problem: str | None = None                      # why the insight could not be traced
+
+
+def day(value) -> date:
+    return date.fromisoformat(str(value)[:10])
+
+
+class Source:
+    """One database seen as of one date. Shared data is read once, then reused."""
+
+    def __init__(self, db_path: Path, profile: IndustryProfile, as_of: date | None = None,
+                 cfg: ScoringConfig | None = None):
+        self.db_path, self.profile = Path(db_path), profile
+        self.cfg = cfg or load_config()
+        table, record = profile.column("record_id")
+        entity = profile.column("entity_id")[1]
+        when = profile.column("event_time")[1]
+        rows = self._rows(f"SELECT {record}, {entity}, {when} FROM {table} "
+                          f"WHERE {entity} IS NOT NULL AND {when} IS NOT NULL")
+        if not rows:
+            raise ValueError("the feedback table is empty")
+        rows = [(record_id, who, day(value)) for record_id, who, value in rows]
+        self.as_of = as_of or max(row[2] for row in rows)
+        rows = [row for row in rows if row[2] <= self.as_of]
+        if not rows:
+            raise ValueError(f"no feedback on or before {self.as_of}")
+
+        windows = self.cfg.windows
+        self.recent_start = self.as_of - timedelta(days=windows.recent_days - 1)
+        self.start = self.recent_start - timedelta(days=windows.baseline_days)
+        self.all_ids = {str(row[0]) for row in rows}
+        self.history_days = (self.as_of - min(row[2] for row in rows)).days
+        self.first_seen: dict = {}  # entity -> first feedback inside the window
+        for _, who, when_seen in rows:
+            if when_seen >= self.start:
+                self.first_seen[who] = min(when_seen, self.first_seen.get(who, when_seen))
+        self.recent = {who for _, who, seen in rows if seen >= self.recent_start}
+        self.baseline = {who for _, who, seen in rows
+                         if self.start <= seen < self.recent_start}
+        self.values = self._capped_values()
+        self.bad = self._bad_outcomes()
+
+    def _rows(self, sql: str, params: dict | None = None) -> list[tuple]:
+        return run(self.db_path, sql, params, tables=self.profile.tables())
+
+    def _capped_values(self) -> dict:
+        """Total value per entity, with the largest capped so one cannot dominate."""
+        column = self.profile.column("value")
+        if column is None:
+            return {}
+        table, value = column
+        entity = self.profile.column("entity_id")[1]
+        totals = self._rows(f"SELECT {entity}, SUM({value}) FROM {table} GROUP BY {entity}")
+        values = {who: total for who, total in totals
+                  if who in self.first_seen and total is not None}
+        if len(values) < 2:
+            return values
+        cap = quantiles(values.values(), n=100, method="inclusive")[
+            self.cfg.value.cap_percentile - 1]
+        return {who: min(total, cap) for who, total in values.items()}
+
+    def _bad_outcomes(self) -> set | None:
+        """Entities with a bad outcome after their first feedback. None: no outcome data."""
+        outcome, when = self.profile.column("outcome"), self.profile.column("outcome_time")
+        if outcome is None or when is None or self.profile.bad_outcome is None:
+            return None
+        entity = self.profile.column("entity_id")[1]
+        rows = self._rows(
+            f"SELECT {entity}, {when[1]} FROM {outcome[0]} "
+            f"WHERE {outcome[1]} = :bad AND {when[1]} IS NOT NULL",
+            {"bad": self.profile.bad_outcome})
+        return {who for who, value in rows
+                if who in self.first_seen
+                and self.first_seen[who] <= day(value) <= self.as_of}
+
+    def facts_for(self, insight: Insight, lineage: Lineage | None,
+                  claim_status: ClaimStatus = "uncheckable") -> Evidence:
+        params = {"start": self.start.isoformat(),
+                  "after": (self.as_of + timedelta(days=1)).isoformat()}
+        query, rows, problem, found = "", [], None, 0.0
+        if lineage is None:
+            problem = "no lineage given"
+        else:
+            try:
+                query = matching_query(lineage, self.profile)
+                rows = self._rows(query, params)
+                found = 1.0
+            except QueryRejected as error:
+                problem = str(error)
+        if problem is None and lineage.record_ids:
+            listed = {str(record_id) for record_id in lineage.record_ids}
+            found = len(listed & self.all_ids) / len(listed)
+
+        record_ids = sorted({record_id for record_id, who, _ in rows if who is not None})
+        matched = {who for _, who, _ in rows if who in self.first_seen}
+        recent = {who for _, who, seen in rows if who is not None
+                  and day(seen) >= self.recent_start}
+        baseline = {who for _, who, seen in rows if who is not None
+                    and day(seen) < self.recent_start}
+        others = set(self.first_seen) - matched
+
+        facts = Facts(
+            polarity=insight.polarity,
+            total_entities=len(self.first_seen),
+            matched_entities=len(matched),
+            recent_matched=len(recent), recent_total=len(self.recent),
+            baseline_matched=len(baseline), baseline_total=len(self.baseline),
+            history_days=self.history_days,
+            value_ratio=self._value_ratio(matched),
+            outcome_rate_matched=self._bad_rate(matched),
+            outcome_rate_other=self._bad_rate(others),
+            claim_status=claim_status,
+            lineage_found=found,
+        )
+        return Evidence(facts, record_ids, query, params if query else {}, problem)
+
+    def _value_ratio(self, matched: set) -> float | None:
+        theirs = [self.values[who] for who in matched if who in self.values]
+        if not theirs or mean(self.values.values()) <= 0:
+            return None
+        return mean(theirs) / mean(self.values.values())
+
+    def _bad_rate(self, group: set) -> float | None:
+        if self.bad is None or not group:
+            return None
+        return len(group & self.bad) / len(group)

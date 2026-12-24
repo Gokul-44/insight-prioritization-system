@@ -1,4 +1,5 @@
 """Data contracts: the shape of everything that goes into IPS and comes out of it."""
+import re
 from datetime import date
 from typing import Literal
 
@@ -8,8 +9,9 @@ Polarity = Literal["problem", "positive"]
 ClaimStatus = Literal["verified", "inaccurate", "uncheckable", "contradicted"]
 Lane = Literal["problem", "positive", "verify_first"]
 Band = Literal["Act now", "Plan", "Monitor", "Park"]
-Concept = Literal["entity_id", "event_time", "text", "value", "outcome",
+Concept = Literal["record_id", "entity_id", "event_time", "text", "value", "outcome",
                   "outcome_time", "rating"]
+NAME = r"^[A-Za-z_][A-Za-z0-9_]*$"  # a plain table or column name, safe to put in SQL
 
 
 class Strict(BaseModel):
@@ -33,7 +35,7 @@ class Insight(Strict):
 
 
 class Join(Strict):
-    table: str
+    table: str = Field(pattern=NAME)
     on: str
 
 
@@ -51,7 +53,7 @@ class Window(Strict):
 class Lineage(Strict):
     """Where an insight came from: the table, filter and period behind it."""
     insight_id: str
-    source_table: str
+    source_table: str = Field(pattern=NAME)
     filter: str
     joins: list[Join] = []
     window: Window
@@ -73,6 +75,30 @@ class IndustryProfile(Strict):
     concepts: dict[Concept, str]  # concept -> "table.column"
     bad_outcome: str | None = None
     weights: Weights | None = None
+    notice: str = ""  # shown with results, for example "synthetic data"
+
+    @model_validator(mode="after")
+    def concepts_are_usable(self):
+        for concept, column in self.concepts.items():
+            table, _, name = column.partition(".")
+            if not (re.match(NAME, table) and re.match(NAME, name)):
+                raise ValueError(f"{concept} must be written as table.column")
+        missing = {"record_id", "entity_id", "event_time", "text"} - set(self.concepts)
+        if missing:
+            raise ValueError(f"missing concepts: {sorted(missing)}")
+        if len({self.column(c)[0] for c in ("record_id", "event_time", "text")}) != 1:
+            raise ValueError("record_id, event_time and text must be in the same table")
+        return self
+
+    def column(self, concept: Concept) -> tuple[str, str] | None:
+        """(table, column) for a concept, or None when this data does not have it."""
+        if concept not in self.concepts:
+            return None
+        table, _, name = self.concepts[concept].partition(".")
+        return table, name
+
+    def tables(self) -> set[str]:
+        return {self.column(concept)[0] for concept in self.concepts}
 
 
 # --- scoring ----------------------------------------------------------------

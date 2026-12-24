@@ -1,0 +1,13 @@
+name: telecom
+currency: INR
+notice: Synthetic data made for this demo. Not real customers or results.
+concepts:  # concept: table.column
+  record_id: interactions.interaction_id
+  event_time: interactions.created_on
+  text: interactions.text
+  rating: interactions.rating
+  entity_id: customers.customer_id
+  value: customers.monthly_value
+  outcome: customers.status
+  outcome_time: customers.churned_on
+bad_outcome: churned
