@@ -24,15 +24,13 @@ def card(item, repeats) -> None:
         if item.close_to:
             below = outcome.get(item.close_to).insight.title
             left.caption(f"Too close to call against: {below}")
-        facts = []
-        if item.evidence.affected_value is not None:
-            facts.append(f"{common.money(item.evidence.affected_value, profile.currency)} "
-                         f"{profile.value_label} affected")
         if item.action:
-            facts.append(f"Owner: {item.action['owner']}. Next: {item.action['action']}")
+            left.markdown(f"**{item.action['owner']}:** {item.action['action']}")
         else:
-            facts.append("Owner not assigned yet")
-        left.caption("  \n".join(facts))
+            left.caption("Owner not assigned yet")
+        if item.evidence.affected_value is not None:
+            left.caption(f"{common.money(item.evidence.affected_value, profile.currency)} "
+                         f"{profile.value_label} affected")
         right.markdown(f"## {result.score:.0f}")
         right.badge(result.band, color=common.BAND_COLOURS[result.band])
         if right.button("Why?", key=f"why-{item.insight.insight_id}"):

@@ -28,3 +28,6 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.uv]
+compile-bytecode = true   # compile libraries once at install, so the first start is faster

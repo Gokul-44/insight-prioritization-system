@@ -8,8 +8,9 @@ from ips.trust import headline
 
 ROLES = {"build": "used while building", "unseen": "made after the rules were frozen",
          "public": "real public complaints"}
-ICONS = {"met": "✅ met", "not met": "❌ not met", "partial": "◐ partial",
-         "reported": "• reported", "not measured": "— not measured"}
+# non-breaking spaces keep each status on one line
+ICONS = {"met": "✅\u00a0met", "not met": "❌\u00a0not\u00a0met", "partial": "◐\u00a0partial",
+         "reported": "•\u00a0reported", "not measured": "—\u00a0not\u00a0measured"}
 
 st.set_page_config(page_title="Trust report", layout="wide")
 st.title("Trust report")
