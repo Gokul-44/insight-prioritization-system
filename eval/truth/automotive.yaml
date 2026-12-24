@@ -1,62 +1,150 @@
-# Your judgement of the correct priority, written BEFORE looking at any score.
-# tier: 1 = act now, 2 = plan, 3 = monitor, 4 = park. Fill every tier yourself.
-
-- insight_id: AUT-01
-  title: "The centre screen keeps freezing"
-  planted_as: "growing fast among high-value entities"
-  tier:
-
-- insight_id: AUT-02
-  title: "Service appointments take too long"
-  planted_as: "large and steady (service waiting)"
-  tier:
-
-- insight_id: AUT-03
-  title: "Cup holders are too small"
-  planted_as: "very frequent but trivial"
-  tier:
-
-- insight_id: AUT-04
-  title: "Brakes losing pressure"
-  planted_as: "rare but safety-critical"
-  tier:
-
-- insight_id: AUT-05
-  title: "Fuel economy delights owners"
-  planted_as: "praise (positive)"
-  tier:
+# Write your own judgement of each item BEFORE you look at any score.
+# tier:  1 = must be dealt with first    2 = plan for it
+#        3 = keep an eye on it           4 = can be left
+# Fill every "tier:" line. Items are in mixed-up order. Do not open the key folder yet.
 
 - insight_id: AUT-06
-  title: "Sunroof rattles"
-  planted_as: "tiny sample"
-  tier:
-
-- insight_id: AUT-07
-  title: "Paint chips easily"
-  planted_as: "declining"
-  tier:
-
-- insight_id: AUT-08
-  title: "Batteries drain overnight"
-  planted_as: "states a count that is about 1.5x too high"
-  tier:
-
-- insight_id: AUT-09
-  title: "Air conditioning fails across the range"
-  planted_as: "states a count the data contradicts"
+  title: Sunroof rattles
+  summary: Some owners hear rattling from the sunroof.
+  affected: 2 vehicles in 12 weeks, 0 of them in the last 4 weeks
+  worth: their average in vehicle sales is 1.7 times the average of all vehicles
+  outcome: 0% of them lapsed afterwards, against 4% of the others
+  some_messages:
+  - Sunroof rattles on rough roads.
+  - Dear support, Sunroof rattles on rough roads. Thanks.
   tier:
 
 - insight_id: AUT-10
-  title: "Owners are angry about the display"
-  planted_as: "duplicate of insight 01"
+  title: Owners are angry about the display
+  summary: Low-rating comments about the screen and camera display.
+  affected: 167 vehicles in 12 weeks, 114 of them in the last 4 weeks
+  worth: their average in vehicle sales is 1.4 times the average of all vehicles
+  outcome: 6% of them lapsed afterwards, against 4% of the others
+  some_messages:
+  - Hello team, Brilliant, the display froze again right at the junction
+  - 'Again: Touchscreen not responding'
+  - 'Again: Since the last update the whole system locks up adily. I have been with you for three years.'
+  tier:
+
+- insight_id: AUT-03
+  title: Cup holders are too small
+  summary: Owners find the cup holders small or awkward.
+  affected: 502 vehicles in 12 weeks, 218 of them in the last 4 weeks
+  worth: their average in vehicle sales is 0.9 times the average of all vehicles
+  outcome: 4% of them lapsed afterwards, against 4% of the others
+  some_messages:
+  - My coffee mug does not fit. Please help.
+  - 'Again: Wish theh older was deeper. Nobody has replied yet. Please help.'
+  - Would be nice to have one more cup holder in the back. A friend told me the same happened to them
+  tier:
+
+- insight_id: AUT-01
+  title: The centre screen keeps freezing
+  summary: Owners report the infotainment screen freezing or going black.
+  affected: 222 vehicles in 12 weeks, 155 of them in the last 4 weeks
+  worth: their average in vehicle sales is 1.5 times the average of all vehicles
+  outcome: 7% of them lapsed afterwards, against 4% of the others
+  some_messages:
+  - Honestly, Infotainment goes black and needs a restart
+  - Hello team, Since the last update the whole system locks up daily
+  - Hello team, Reverse camera picture hangs on the display. Please help.
+  tier:
+
+- insight_id: AUT-07
+  title: Paint chips easily
+  summary: Owners report chips and peeling paint.
+  affected: 162 vehicles in 12 weeks, 25 of them in the last 4 weeks
+  worth: their average in vehicle sales is 0.9 times the average of all vehicles
+  outcome: 4% of them lapsed afterwards, against 4% of the others
+  some_messages:
+  - Hi, The paint near the wheel arch is peeling. My family relies on this
+  - Honestly, A car wash took paint off the door edge. My family relies on this. Also, how do I pair a
+    second phone.
+  - Small stones leave marks in the paint
+  tier:
+
+- insight_id: AUT-05
+  title: Fuel economy delights owners
+  summary: Owners praise lower running costs.
+  affected: 252 vehicles in 12 weeks, 95 of them in the last 4 weeks
+  worth: their average in vehicle sales is 1.0 times the average of all vehicles
+  outcome: 2% of them lapsed afterwards, against 4% of the others
+  some_messages:
+  - Hi, Great efficiency
+  - Hoenstly, Great efficiency!!
+  - Dear support, Mileage on the motorway is superb. Also, when is my next service due.
+  tier:
+
+- insight_id: AUT-04
+  title: Brakes losing pressure
+  summary: A few owners report brakes that did not respond.
+  affected: 7 vehicles in 12 weeks, 4 of them in the last 4 weeks
+  worth: their average in vehicle sales is 1.2 times the average of all vehicles
+  outcome: 14% of them lapsed afterwards, against 4% of the others
+  some_messages:
+  - Hi, Brake warning came on and the car would not slow properly. Please help.
+  - Dear support, Nearly hit a cyclist because the brakes did not bite!!
+  - Honestly, Lost braking pressure on the highway, this could have killed us.
   tier:
 
 - insight_id: AUT-11
-  title: "Warranty parts are delayed"
-  planted_as: "medium problem, claim only in prose"
+  title: Warranty parts are delayed
+  summary: About 140 vehicles with warranty claims are waiting for parts.
+  affected: 137 vehicles in 12 weeks, 57 of them in the last 4 weeks
+  worth: their average in vehicle sales is 1.0 times the average of all vehicles
+  outcome: 5% of them lapsed afterwards, against 4% of the others
+  some_messages:
+  - Dear support, No date for the replacement part
+  - 'Again: Car has been off the road for a month waiting for a part. I was not expecting this. Please
+    help.'
+  - Still waiting for the warranty part to arrive. Please help.
+  tier:
+
+- insight_id: AUT-08
+  title: Batteries drain overnight
+  summary: Cars fail to start after standing.
+  affected: 184 vehicles in 12 weeks, 77 of them in the last 4 weeks
+  worth: their average in vehicle sales is 1.0 times the average of all vehicles
+  outcome: 8% of them lapsed afterwards, against 4% of the others
+  some_messages:
+  - Honestly, Dead battery maed me miss a flight
+  - FYI Car will not start after the weekend. My family relies on this
+  - FYI Car will not start after the weekend. Writing in the evening after work. Also, when is my next
+    service due pls check
+  tier:
+
+- insight_id: AUT-02
+  title: Service appointments take too long
+  summary: Owners wait weeks for a slot and lose whole days.
+  affected: 376 vehicles in 12 weeks, 162 of them in the last 4 weeks
+  worth: their average in vehicle sales is 1.0 times the average of all vehicles
+  outcome: 7% of them lapsed afterwards, against 4% of the others
+  some_messages:
+  - Dear support, Dropped the car at nine and got it back after closing
+  - Hello team, Dropped the car at nine and got it back after closing.
+  - Dear support, Service centre keeps postponing my appointment. Please help.
+  tier:
+
+- insight_id: AUT-09
+  title: Air conditioning fails across the range
+  summary: A large number of owners report weak cooling.
+  affected: 137 vehicles in 12 weeks, 55 of them in the last 4 weeks
+  worth: their average in vehicle sales is 0.9 times the average of all vehicles
+  outcome: 2% of them lapsed afterwards, against 4% of the others
+  some_messages:
+  - FYI The air conditioning barely cools
+  - Honestly,T he air conditioning barely cools.
+  - Honestly, Splendid, a heater that also calls itself AC pls check
   tier:
 
 - insight_id: AUT-12
-  title: "Seats are praised for comfort"
-  planted_as: "praise (positive)"
+  title: Seats are praised for comfort
+  summary: Owners praise comfort on long drives.
+  affected: 173 vehicles in 12 weeks, 59 of them in the last 4 weeks
+  worth: their average in vehicle sales is 1.0 times the average of all vehicles
+  outcome: 2% of them lapsed afterwards, against 4% of the others
+  some_messages:
+  - Dear support, My back no longer hurts after a long drive. Please call me back
+  - Honestly, My back no longer hurts after a long drive pls check
+  - Hi, Lovely supportive seats. My family relies on this!!
   tier:

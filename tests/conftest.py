@@ -32,3 +32,16 @@ def offline(monkeypatch, tmp_path):
 
     monkeypatch.setattr(pipeline, "default_labeler", labeler)
     monkeypatch.setattr(pipeline, "RUNS", tmp_path / "runs")
+
+
+@pytest.fixture(scope="session", autouse=True)
+def real_databases_are_left_alone():
+    """A test once added rows to the demo database. It must not happen again."""
+    def state():
+        return {p.name: p.read_bytes() for p in (ROOT / "data").glob("*.db")}
+
+    before = state()
+    yield
+    after = state()
+    changed = [name for name in before if after.get(name) != before[name]]
+    assert not changed, f"tests changed: {changed}"

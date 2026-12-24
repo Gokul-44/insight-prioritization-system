@@ -6,10 +6,11 @@ import random
 import sqlite3
 from pathlib import Path
 
+from ips import pipeline
 from ips.contracts import Insight, Lineage, Window
 from ips.facts import Source
 from ips.lineage import matching_query
-from ips.pipeline import Run, db_file, load_inputs, load_profile
+from ips.pipeline import Run
 
 
 def add_feedback(name: str, insight_id: str, count: int, db: Path | None = None,
@@ -19,9 +20,9 @@ def add_feedback(name: str, insight_id: str, count: int, db: Path | None = None,
     Each new row copies the insight's latest record, with a new entity, today's data date and,
     if given, your own words. Returns how many rows were added.
     """
-    db = Path(db) if db else db_file(name)
-    profile = load_profile(name)
-    lineage = load_inputs(name)[1].get(insight_id)
+    db = Path(db) if db else pipeline.db_file(name)
+    profile = pipeline.load_profile(name)
+    lineage = pipeline.load_inputs(name)[1].get(insight_id)
     if lineage is None:
         raise ValueError(f"no lineage for {insight_id}")
     source = Source(db, profile)
@@ -34,10 +35,13 @@ def add_feedback(name: str, insight_id: str, count: int, db: Path | None = None,
     table, record = profile.column("record_id")
     who = profile.column("entity_id")[1]
     entity_table = profile.column("entity_id")[0]
-    taken = {row[1] for row in matching}
-    free = sorted(row[0] for row in source._rows(f"SELECT {who} FROM {entity_table}")
-                  if row[0] not in taken)
-    chosen = random.Random(len(source.records)).sample(free, max(0, min(count, len(free))))
+    own_entity = who == record  # each message is its own entity, as with public complaints
+    if not own_entity:
+        taken = {row[1] for row in matching}
+        free = sorted(row[0] for row in source._rows(f"SELECT {who} FROM {entity_table}")
+                      if row[0] not in taken)
+        count = max(0, min(count, len(free)))
+        chosen = random.Random(len(source.records)).sample(free, count)
 
     connection = sqlite3.connect(db)
     try:
@@ -45,10 +49,10 @@ def add_feedback(name: str, insight_id: str, count: int, db: Path | None = None,
         cursor = connection.execute(f"SELECT * FROM {table} WHERE {record} = ?", (latest,))
         columns = [description[0] for description in cursor.description]
         template = dict(zip(columns, cursor.fetchone()))
-        next_id = connection.execute(f"SELECT MAX({record}) FROM {table}").fetchone()[0]
+        ids = _new_ids(connection, table, record, max(0, count))
         rows = []
-        for offset, entity in enumerate(chosen, 1):
-            row = {**template, record: next_id + offset, who: entity,
+        for new_id, entity in zip(ids, ids if own_entity else chosen):
+            row = {**template, record: new_id, who: entity,
                    profile.column("event_time")[1]: source.as_of.isoformat()}
             if text:
                 row[profile.column("text")[1]] = text
@@ -61,11 +65,21 @@ def add_feedback(name: str, insight_id: str, count: int, db: Path | None = None,
     return len(rows)
 
 
+def _new_ids(connection, table: str, column: str, count: int) -> list:
+    """IDs not yet in use: the next numbers, or "added-N" when the IDs are text."""
+    largest = connection.execute(f"SELECT MAX({column}) FROM {table}").fetchone()[0]
+    if isinstance(largest, int):
+        return [largest + n for n in range(1, count + 1)]
+    used = connection.execute(
+        f"SELECT COUNT(*) FROM {table} WHERE {column} LIKE 'added-%'").fetchone()[0]
+    return [f"added-{used + n:06d}" for n in range(1, count + 1)]
+
+
 def new_insight(name: str, insight_id: str, title: str, polarity: str, condition: str,
                 db: Path | None = None) -> tuple[Insight, Lineage]:
     """An insight typed into the live lab. Its condition goes through the SQL guard."""
-    db = Path(db) if db else db_file(name)
-    profile = load_profile(name)
+    db = Path(db) if db else pipeline.db_file(name)
+    profile = pipeline.load_profile(name)
     source = Source(db, profile)
     insight = Insight(insight_id=insight_id, title=title.strip() or insight_id,
                       summary=title.strip() or insight_id, polarity=polarity)

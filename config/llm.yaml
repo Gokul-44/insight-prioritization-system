@@ -1,6 +1,6 @@
 # The model does language work only. It must be open-weight.
 model: openai/gpt-oss-120b   # open weights, Apache 2.0 licence
-prompt_version: p1
+prompt_version: p2
 temperature: 0               # does not guarantee identical answers
 seed: 2026
 reasoning_effort: low

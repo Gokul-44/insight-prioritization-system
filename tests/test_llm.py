@@ -93,3 +93,18 @@ def test_durations_and_env_file(tmp_path):
     env.write_text("# note\nGROQ_API_KEY= abc \nEMPTY=\n", encoding="utf-8")
     assert read_env(env, {}) == {"GROQ_API_KEY": "abc"}
     assert read_env(env, {"GROQ_API_KEY": "outer"}) == {"GROQ_API_KEY": "outer"}
+
+
+def test_server_and_network_errors_are_tried_again(tmp_path):
+    waits = []
+    made = client(tmp_path, (503, {}, "busy"), reply(), waits=waits)
+    ask(made)
+    assert waits == [2]
+
+
+def test_a_server_error_that_does_not_go_away_is_reported(tmp_path):
+    waits = []
+    failures = [(500, {}, "down")] * 4
+    with pytest.raises(LLMError, match="500"):
+        ask(client(tmp_path, *failures, waits=waits))
+    assert waits == [2, 4, 8]

@@ -92,6 +92,23 @@ def test_a_wrong_mapping_is_caught(library, concept, column, about):
     assert not usable(checks(library, profile))
 
 
+def test_dates_without_dashes_are_refused(library):
+    connection = sqlite3.connect(library)
+    connection.execute("UPDATE notes SET noted_on = replace(noted_on, '-', '')")
+    connection.commit()
+    connection.close()
+    proposal = guess(inspect(library))
+    profile = profile_from(proposal)
+    profile["concepts"]["event_time"] = "notes.noted_on"
+    assert "event_time" in [r.name for r in checks(library, profile) if not r.passed]
+
+
+def test_an_outcome_needs_a_bad_value(library):
+    profile = profile_from(guess(inspect(library)))
+    profile["bad_outcome"] = None
+    assert not usable(checks(library, profile))
+
+
 def test_a_column_name_cannot_smuggle_sql(library):
     profile = profile_from(guess(inspect(library)))
     profile["concepts"]["text"] = "notes.note FROM notes; DROP TABLE members --"

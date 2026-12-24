@@ -102,7 +102,8 @@ def extract_claims(insights: list[Insight], labeler: Labeler) -> dict[str, list[
     """For insights without stated claims, ask the model and keep only written numbers."""
     wanted = {i.insight_id: f"{i.title}. {i.summary}" for i in insights
               if not i.claims and re.search(r"\d|doubled|tripled|halved", i.summary.lower())}
-    ids = {key: digest(text, labeler.cfg.prompt_version) for key, text in wanted.items()}
+    ids = {key: digest(text, labeler.cfg.prompt_version, EXTRACT_PROMPT)
+           for key, text in wanted.items()}
     if not ids:
         return {}
     found = labeler.ask_each("claims", {ids[k]: wanted[k] for k in ids}, EXTRACT_PROMPT,

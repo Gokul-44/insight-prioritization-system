@@ -49,11 +49,14 @@ def test_live_lab_adds_complaints_and_shows_the_change(tmp_path, monkeypatch):
     copy = tmp_path / "telecom.db"
     shutil.copy(pipeline.db_file("telecom"), copy)
     monkeypatch.setattr(pipeline, "db_file", lambda name: copy)
+    real = pipeline.ROOT / "data" / "telecom.db"
+    untouched = real.read_bytes()
     screen = open_screen("pages/2_Live_lab.py", dataset="telecom")
     next(b for b in screen.button if b.label == "Add complaints").click().run()
     assert not screen.exception, screen.exception
     assert any("Added 60" in s.value for s in screen.success)
     assert len(screen.dataframe) >= 1
+    assert real.read_bytes() == untouched and copy.read_bytes() != untouched
 
 
 def test_time_machine_and_run_records_open():

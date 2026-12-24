@@ -78,6 +78,8 @@ def _connect(path: Path):
 
 
 def _is_date(value) -> bool:
+    if not re.match(r"\d{4}-\d{2}-\d{2}", str(value)):  # queries compare dates as text
+        return False
     try:
         date.fromisoformat(str(value)[:10])
     except ValueError:
@@ -282,10 +284,13 @@ def checks(path: Path, profile: dict) -> list[Check]:
             add("value_time", stamps and all(map(_is_date, stamps)), "dates of the value rows")
         if made.column("outcome") and made.column("outcome_time"):
             table, column = made.column("outcome")
-            count = one(f"SELECT COUNT(*) FROM {table} WHERE {column} = ?",
-                        made.bad_outcome)[0]
-            add("outcome", count > 0,
-                f"{count} rows have the outcome {made.bad_outcome!r}", required=False)
+            if made.bad_outcome is None:
+                add("outcome", False, "say which value means a bad outcome, or unmap it")
+            else:
+                count = one(f"SELECT COUNT(*) FROM {table} WHERE {column} = ?",
+                            made.bad_outcome)[0]
+                add("outcome", count > 0,
+                    f"{count} rows have the outcome {made.bad_outcome!r}", required=False)
             stamps = values(*made.column("outcome_time"))
             add("outcome_time", all(map(_is_date, stamps)), f"{len(stamps)} outcome dates")
     return results

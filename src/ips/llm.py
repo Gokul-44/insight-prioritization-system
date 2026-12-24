@@ -17,6 +17,10 @@ LOW_TOKENS = 2500  # pause before the next call when fewer than this remain in t
 class LLMError(Exception):
     """The model could not give a usable answer. The caller falls back."""
 
+    def __init__(self, message: str, bad_reply: bool = False):
+        super().__init__(message)
+        self.bad_reply = bad_reply  # this request failed; a smaller one may work
+
 
 @dataclass(frozen=True)
 class Call:
@@ -101,7 +105,10 @@ class Client:
                     provider.url, headers, payload, self.cfg.timeout_seconds)
             except (OSError, TimeoutError) as error:
                 self._log(purpose, Call(name, self.cfg.model), f"network: {error}")
-                raise LLMError(f"network error: {error}") from error
+                if attempt == self.cfg.max_retries:
+                    raise LLMError(f"network error: {error}") from error
+                self.pause[name] = 2 ** (attempt + 1)
+                continue
             latency = int((time.monotonic() - started) * 1000)
             if status == 429:
                 wait = seconds(answered.get("retry-after", "")) or 10.0
@@ -114,9 +121,12 @@ class Client:
             if status != 200:
                 self._log(purpose, Call(name, self.cfg.model, latency_ms=latency),
                           f"HTTP {status}: {body[:200]}")
+                if status >= 500 and attempt < self.cfg.max_retries:
+                    self.pause[name] = 2 ** (attempt + 1)
+                    continue
                 if status in (401, 403):
                     self.stopped.add(name)
-                raise LLMError(f"{name}: HTTP {status}")
+                raise LLMError(f"{name}: HTTP {status}", bad_reply=status == 400)
             return self._read(name, purpose, answered, body, latency)
         raise LLMError(f"{name}: no answer")
 
@@ -127,7 +137,7 @@ class Client:
             usage = answer.get("usage", {})
         except (ValueError, KeyError, IndexError, TypeError) as error:
             self._log(purpose, Call(name, self.cfg.model, latency_ms=latency), "unreadable answer")
-            raise LLMError(f"{name}: unreadable answer") from error
+            raise LLMError(f"{name}: unreadable answer", bad_reply=True) from error
         sent, got = usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)
         price = self.cfg.price_per_million_tokens
         call = Call(name, self.cfg.model, str(answer.get("id", "")),

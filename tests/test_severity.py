@@ -3,6 +3,7 @@ import pytest
 
 from fake_llm import FakeClient
 from ips.config import load_llm_config, load_rubric
+from ips.llm import LLMError
 from ips.severity import Labeler, LabelStore, Record, sample, summarise
 
 
@@ -113,8 +114,65 @@ def test_a_wrong_answer_from_the_model_is_not_used(make):
     class Short(FakeClient):
         def ask(self, *args):
             data, call = super().ask(*args)
-            data["labels"] = data["labels"][:1]
+            data["labels"] = [{**row, "n": row["n"] + 100} for row in data["labels"]]
             return data, call
 
     found = summarise(records("slow", "stuck", rating=2), "problem", make(Short()), limit=25)
     assert found.sources == {"rating": 2}
+
+
+class Refuses(FakeClient):
+    """Cannot answer more than `most` messages at once."""
+
+    def __init__(self, most):
+        super().__init__()
+        self.most = most
+
+    def ask(self, provider, purpose, system, user, schema):
+        data, call = super().ask(provider, purpose, system, user, schema)
+        if len(data["labels"]) > self.most:
+            raise LLMError("unreadable answer", bad_reply=True)
+        return data, call
+
+
+def test_a_batch_the_model_cannot_answer_is_split_once(make):
+    texts = [f"slow {n}" for n in range(10)]
+    found = summarise(records(*texts), "problem", make(Refuses(5)), limit=25)
+    assert found.sources == {"live": 10} and found.mean_level == 2
+
+
+def test_splitting_stops_after_one_step(make):
+    model = Refuses(1)
+    found = summarise(records(*[f"slow {n}" for n in range(10)]), "problem", make(model),
+                      limit=25)
+    assert found.sources == {"missing": 10} and len(model.asked) == 3
+
+
+def test_another_models_answers_are_never_replayed(make, tmp_path):
+    summarise(records("slow"), "problem", make(FakeClient()), limit=25)
+    cfg = load_llm_config().model_copy(update={"model": "another/model"})
+    other = Labeler(FakeClient(fail=("groq",)), LabelStore(tmp_path / "labels.jsonl"),
+                    load_rubric(), cfg, fresh=True)
+    assert summarise(records("slow"), "problem", other, limit=25).sources == {"missing": 1}
+
+
+def test_editing_the_rubric_text_drops_saved_answers(make, tmp_path):
+    first = FakeClient()
+    summarise(records("slow"), "problem", make(first), limit=25)
+    rubric = load_rubric()
+    changed = rubric.model_copy(update={"problem": {**rubric.problem, 0: "Looks only"}})
+    second = FakeClient()
+    summarise(records("slow"), "problem", Labeler(second, LabelStore(tmp_path / "labels.jsonl"),
+                                                  changed, load_llm_config()), limit=25)
+    assert len(second.asked) == 1
+
+
+def test_praise_is_not_rated_for_seriousness(make):
+    class Listens(FakeClient):
+        def ask(self, provider, purpose, system, user, schema):
+            self.system = system
+            return super().ask(provider, purpose, system, user, schema)
+
+    model = Listens()
+    summarise(records("lovely"), "positive", make(model), limit=25)
+    assert "serious" not in model.system and "matters" in model.system

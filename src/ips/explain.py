@@ -28,8 +28,8 @@ def reason(result: ScoreResult, matched: int, noun: str, *, untraceable: bool = 
     if result.value_score is not None and result.value_score >= 60:
         parts.append(f"higher-value {noun}")
     if result.outcome_score is not None and result.outcome_score >= 60:
-        parts.append("they leave more often than others" if result.lane != "positive"
-                     else "they stay more often than others")
+        parts.append("bad outcomes are more common for them" if result.lane != "positive"
+                     else "bad outcomes are less common for them")
     if result.floored:
         parts.append("safety reports put it at the top tier")
     if result.claim_status == "contradicted":
@@ -53,7 +53,8 @@ _PLAN = {"type": "object", "additionalProperties": False, "required": ["owner", 
 
 def suggest_actions(insights, labeler: Labeler) -> dict[str, dict]:
     """{insight_id: {"owner": ..., "action": ...}} for those the model could answer."""
-    ids = {i.insight_id: digest(i.title, i.summary, i.polarity, labeler.cfg.prompt_version)
+    ids = {i.insight_id: digest(i.title, i.summary, i.polarity, labeler.cfg.prompt_version,
+                                ACTION_PROMPT)
            for i in insights}
     texts = {ids[i.insight_id]: f"({i.polarity}) {i.title}. {i.summary}" for i in insights}
     found = labeler.ask_each("action", texts, ACTION_PROMPT, "plans", "plan", _PLAN)

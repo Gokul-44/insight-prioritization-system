@@ -73,15 +73,24 @@ def test_each_run_leaves_a_record(db):
     assert "key" not in json.dumps(record).lower()
 
 
-def test_past_weeks_use_only_what_was_known_then(db):
+def test_past_weeks_use_only_what_was_known_then(db, tmp_path):
     from datetime import date
 
-    past = scores(db, as_of=date(2026, 9, 6))
-    assert past.as_of == date(2026, 9, 6)
-    for item in past.scored:
-        assert item.claims.status == "uncheckable"  # its period had not happened yet
-        for record_id in item.evidence.record_ids[:5]:
-            assert item.severity.read <= len(item.evidence.record_ids)
+    then = date(2026, 11, 15)
+    cut = tmp_path / "cut.db"
+    cut.write_bytes(db.read_bytes())
+    connection = sqlite3.connect(cut)
+    connection.execute("DELETE FROM interactions WHERE created_on > ?", (then.isoformat(),))
+    connection.execute("UPDATE customers SET status = 'active', churned_on = NULL "
+                       "WHERE churned_on > ?", (then.isoformat(),))
+    connection.commit()
+    connection.close()
+
+    def seen(path):
+        return [(s.insight.insight_id, s.evidence.facts, s.result.score)
+                for s in scores(path, as_of=then).scored]
+
+    assert seen(db) == seen(cut)
 
 
 def test_adding_an_insight_leaves_other_scores_unchanged(db):
@@ -119,3 +128,27 @@ def test_history_shows_each_week_as_it_looked_then(db):
     assert sorted(r["position_by_count"] for r in last) == list(range(1, len(last) + 1))
     top = min(last, key=lambda r: r["position_by_count"])
     assert top["affected"] == max(r["affected"] for r in last)
+
+
+def test_adding_complaints_works_with_text_ids_and_no_entity_table(tmp_path, monkeypatch):
+    from ips.contracts import IndustryProfile, Lineage
+
+    path = tmp_path / "text.db"
+    connection = sqlite3.connect(path)
+    connection.execute("CREATE TABLE notes (ref TEXT PRIMARY KEY, noted_on TEXT, note TEXT, "
+                       "topic TEXT)")
+    connection.executemany("INSERT INTO notes VALUES (?,?,?,?)", [
+        (f"A-{n}", "2026-11-02", f"cold room {n}", "heat") for n in range(1, 21)])
+    connection.commit()
+    connection.close()
+    profile = IndustryProfile(name="text", currency="USD", concepts={
+        "record_id": "notes.ref", "entity_id": "notes.ref", "event_time": "notes.noted_on",
+        "text": "notes.note"})
+    line = Lineage(insight_id="X-1", source_table="notes", filter="topic = 'heat'",
+                   window={"start": "2026-09-01", "end": "2026-11-02"}, generated_by="test")
+    monkeypatch.setattr(pipeline, "load_profile", lambda name: profile)
+    monkeypatch.setattr(pipeline, "load_inputs", lambda name: ([], {"X-1": line}))
+    assert add_feedback("text", "X-1", 5, db=path) == 5
+    connection = sqlite3.connect(path)
+    assert connection.execute("SELECT count(DISTINCT ref) FROM notes").fetchone()[0] == 25
+    connection.close()

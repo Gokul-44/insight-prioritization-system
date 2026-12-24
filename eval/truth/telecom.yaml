@@ -1,62 +1,149 @@
-# Your judgement of the correct priority, written BEFORE looking at any score.
-# tier: 1 = act now, 2 = plan, 3 = monitor, 4 = park. Fill every tier yourself.
-
-- insight_id: TEL-01
-  title: "eSIM activation is failing"
-  planted_as: "growing fast among high-value entities"
-  tier:
+# Write your own judgement of each item BEFORE you look at any score.
+# tier:  1 = must be dealt with first    2 = plan for it
+#        3 = keep an eye on it           4 = can be left
+# Fill every "tier:" line. Items are in mixed-up order. Do not open the key folder yet.
 
 - insight_id: TEL-02
-  title: "Bills show double charges"
-  planted_as: "large and steady"
+  title: Bills show double charges
+  summary: Customers report being charged twice or for things they did not ask for.
+  affected: 432 customers in 12 weeks, 199 of them in the last 4 weeks
+  worth: their average monthly spend is 1.0 times the average of all customers
+  outcome: 6% of them churned afterwards, against 3% of the others
+  some_messages:
+  - I was charged twice for this month ...
+  - Honestly, My bill shows the same pack two times. Nobody has replied yet pls check
+  - FYI Billing amount does not match my plan.
   tier:
 
 - insight_id: TEL-03
-  title: "New app colours are disliked"
-  planted_as: "very frequent but trivial"
-  tier:
-
-- insight_id: TEL-04
-  title: "Routers are overheating"
-  planted_as: "rare but safety-critical"
-  tier:
-
-- insight_id: TEL-05
-  title: "5G speed is winning praise"
-  planted_as: "praise (positive)"
+  title: New app colours are disliked
+  summary: Customers comment unfavourably on the new colour theme of the app.
+  affected: 618 customers in 12 weeks, 252 of them in the last 4 weeks
+  worth: their average monthly spend is 0.8 times the average of all customers
+  outcome: 3% of them churned afterwards, against 4% of the others
+  some_messages:
+  - Honestly, I do not like the new colour of the app. Please help.
+  - 'Again: New app colours are a bit much. Also, when does my current pack expire. Please help.'
+  - Hello team, I do not like the new colour of the app.
   tier:
 
 - insight_id: TEL-06
-  title: "Roaming packs fail abroad"
-  planted_as: "tiny sample"
-  tier:
-
-- insight_id: TEL-07
-  title: "Calls are dropping"
-  planted_as: "declining"
-  tier:
-
-- insight_id: TEL-08
-  title: "Recharge failures have doubled"
-  planted_as: "states a doubling the data contradicts"
-  tier:
-
-- insight_id: TEL-09
-  title: "Store waiting times are long"
-  planted_as: "states a count that is about 1.5x too high"
-  tier:
-
-- insight_id: TEL-10
-  title: "Customers demand refunds for wrong charges"
-  planted_as: "duplicate of insight 02"
-  tier:
-
-- insight_id: TEL-11
-  title: "Indoor coverage is weak"
-  planted_as: "medium problem, claim only in prose"
+  title: Roaming packs fail abroad
+  summary: Roaming packs do not activate for some travellers.
+  affected: 1 customers in 12 weeks, 1 of them in the last 4 weeks
+  worth: their average monthly spend is 1.8 times the average of all customers
+  outcome: 0% of them churned afterwards, against 4% of the others
+  some_messages:
+  - FYI Landed overseas and the roaming pack was not working. Also, what is th efair usage limit on my
+    plan!!
+  - Hi, Landed overseas and the roaimng pack was not working. Please help.
   tier:
 
 - insight_id: TEL-12
-  title: "Store and helpline staff are praised"
-  planted_as: "praise (positive)"
+  title: Store and helpline staff are praised
+  summary: Customers thank staff for quick, patient help.
+  affected: 146 customers in 12 weeks, 56 of them in the last 4 weeks
+  worth: their average monthly spend is 1.0 times the average of all customers
+  outcome: 1% of them churned afterwards, against 4% of the others
+  some_messages:
+  - Very helpful technician, fixed it the same day. Please help.
+  - 'Again: Your helpline person was patienta nd clear. Please help.'
+  - Good service at the counter
+  tier:
+
+- insight_id: TEL-10
+  title: Customers demand refunds for wrong charges
+  summary: Angry customers ask for money back after incorrect billing.
+  affected: 355 customers in 12 weeks, 149 of them in the last 4 weeks
+  worth: their average monthly spend is 1.0 times the average of all customers
+  outcome: 6% of them churned afterwards, against 3% of the others
+  some_messages:
+  - Hello team, Money taken twice. This has been going on since last week pls check
+  - FYI Billing amount does not match my plan. Please call me back.
+  - Honestly, My bill shows the same pack two times. Please help.
+  tier:
+
+- insight_id: TEL-11
+  title: Indoor coverage is weak
+  summary: About 240 customers cannot get a usable signal indoors.
+  affected: 241 customers in 12 weeks, 105 of them in the last 4 weeks
+  worth: their average monthly spend is 0.9 times the average of all customers
+  outcome: 3% of them churned afterwards, against 4% of the others
+  some_messages:
+  - FYI One bar in the bedroom, none in the kitchen. This has been going on since last week. Also, do
+    you have an annual prepaid option.
+  - 'Again: One bar in the bedroom, noen in the kitchen. Thanks.'
+  - Hi, Coverage indoors is very weak since the new building came up. Thanks.
+  tier:
+
+- insight_id: TEL-08
+  title: Recharge failures have doubled
+  summary: Prepaid recharges that fail have doubled in the last month.
+  affected: 143 customers in 12 weeks, 23 of them in the last 4 weeks
+  worth: their average monthly spend is 0.9 times the average of all customers
+  outcome: 4% of them churned afterwards, against 4% of the others
+  some_messages:
+  - 'Again: Payment went through yet the pack is not active'
+  - Payment went through yet the pack is not active
+  - FYI Paymnet went through yet the pack is not active. My family relies on this pls check
+  tier:
+
+- insight_id: TEL-04
+  title: Routers are overheating
+  summary: Some customers report routers getting dangerously hot.
+  affected: 6 customers in 12 weeks, 1 of them in the last 4 weeks
+  worth: their average monthly spend is 0.9 times the average of all customers
+  outcome: 17% of them churned afterwards, against 4% of the others
+  some_messages:
+  - Smell of burning plastic from the router last night. Thanks.
+  - 'Again: My child nearly burnt a hand on your router.'
+  - FYI My child nearly burnt a hand on your router. My family relies on this!!
+  tier:
+
+- insight_id: TEL-05
+  title: 5G speed is winning praise
+  summary: Customers on 5G plans praise speed and call quality.
+  affected: 337 customers in 12 weeks, 123 of them in the last 4 weeks
+  worth: their average monthly spend is 1.2 times the average of all customers
+  outcome: 1% of them churned afterwards, against 4% of the others
+  some_messages:
+  - I can finally work from my village without drops, thank you
+  - FYI I can finally work from my village without drops, thank you!!
+  - Dear support, I can finally work from my village without drops, thank you. Nobody has replied yet
+  tier:
+
+- insight_id: TEL-07
+  title: Calls are dropping
+  summary: Customers report calls cutting off mid-conversation.
+  affected: 203 customers in 12 weeks, 35 of them in the last 4 weeks
+  worth: their average monthly spend is 0.9 times the average of all customers
+  outcome: 4% of them churned afterwards, against 4% of the others
+  some_messages:
+  - FYI I have to redial three times to finish one call
+  - Calls drop in the middle of a sentence. Writing in the evening after work.
+  - Hi, Call drop again ...
+  tier:
+
+- insight_id: TEL-01
+  title: eSIM activation is failing
+  summary: Customers switching to eSIM report that activation fails.
+  affected: 293 customers in 12 weeks, 215 of them in the last 4 weeks
+  worth: their average monthly spend is 1.4 times the average of all customers
+  outcome: 9% of them churned afterwards, against 3% of the others
+  some_messages:
+  - FYI eSIM QR code fails every time, I have no network. I have been with you for three years
+  - Honestly, Great, the eSIM RQ code expired before it ever worked!!
+  - Hello team, After moving to eSIM I cannot receive the bank codes I need to log in anywhere.
+  tier:
+
+- insight_id: TEL-09
+  title: Store waiting times are long
+  summary: Customers complain about queues at stores.
+  affected: 169 customers in 12 weeks, 73 of them in the last 4 weeks
+  worth: their average monthly spend is 0.9 times the average of all customers
+  outcome: 2% of them churned afterwards, against 4% of the others
+  some_messages:
+  - Hello team, Too much waiting at your outlet. My family relies on this!!
+  - Dear support, Long queue and only one counter open
+  - Dear support, Too much waiting at your outlet. Please help.
   tier:

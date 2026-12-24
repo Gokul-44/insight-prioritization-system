@@ -1,62 +1,147 @@
-# Your judgement of the correct priority, written BEFORE looking at any score.
-# tier: 1 = act now, 2 = plan, 3 = monitor, 4 = park. Fill every tier yourself.
+# Write your own judgement of each item BEFORE you look at any score.
+# tier:  1 = must be dealt with first    2 = plan for it
+#        3 = keep an eye on it           4 = can be left
+# Fill every "tier:" line. Items are in mixed-up order. Do not open the key folder yet.
 
-- insight_id: RET-01
-  title: "Checkout is failing in the app"
-  planted_as: "growing fast among high-value entities"
-  tier:
-
-- insight_id: RET-02
-  title: "Deliveries are arriving late"
-  planted_as: "large and steady"
+- insight_id: RET-09
+  title: Refund delays have tripled
+  summary: Complaints about slow refunds have tripled in a month.
+  affected: 177 shoppers in 12 weeks, 73 of them in the last 4 weeks
+  worth: their average in orders to date is 1.0 times the average of all shoppers
+  outcome: 10% of them lapsed afterwards, against 4% of the others
+  some_messages:
+  - Dear support, Return was accepted but no refund yet
+  - Honestly, Return was accepted but no refund yet
+  - How long does a refund take, honestly
   tier:
 
 - insight_id: RET-03
-  title: "The new packaging is seen as dull"
-  planted_as: "very frequent but trivial"
-  tier:
-
-- insight_id: RET-04
-  title: "Kettles are sparking"
-  planted_as: "rare but safety-critical"
-  tier:
-
-- insight_id: RET-05
-  title: "Product quality wins repeat buyers"
-  planted_as: "praise (positive)"
+  title: The new packaging is seen as dull
+  summary: Shoppers comment that packaging looks plain.
+  affected: 592 shoppers in 12 weeks, 222 of them in the last 4 weeks
+  worth: their average in orders to date is 0.8 times the average of all shoppers
+  outcome: 2% of them lapsed afterwards, against 5% of the others
+  some_messages:
+  - FYI The new packaging looks rather plain pls check
+  - Honestly, Packaging is dull but fine. Thanks.
+  - Hello team, Such thirlling brown cardboard!!
   tier:
 
 - insight_id: RET-06
-  title: "Gift card balances vanish"
-  planted_as: "tiny sample"
-  tier:
-
-- insight_id: RET-07
-  title: "Size chart is misleading"
-  planted_as: "declining"
-  tier:
-
-- insight_id: RET-08
-  title: "Items arrive damaged"
-  planted_as: "states a count that is about 1.5x too high"
-  tier:
-
-- insight_id: RET-09
-  title: "Refund delays have tripled"
-  planted_as: "states a tripling the data contradicts"
-  tier:
-
-- insight_id: RET-10
-  title: "Late deliveries are upsetting shoppers"
-  planted_as: "duplicate of insight 02"
-  tier:
-
-- insight_id: RET-11
-  title: "Wrong items are being shipped"
-  planted_as: "medium problem, claim only in prose"
+  title: Gift card balances vanish
+  summary: Some shoppers report missing gift card balances.
+  affected: 2 shoppers in 12 weeks, 0 of them in the last 4 weeks
+  worth: their average in orders to date is 1.6 times the average of all shoppers
+  outcome: 0% of them lapsed afterwards, against 5% of the others
+  some_messages:
+  - Gift card shows zero although unused. My family relies on this
+  - Hi, The voucher code says already redeemed!!
   tier:
 
 - insight_id: RET-12
-  title: "Couriers are praised"
-  planted_as: "praise (positive)"
+  title: Couriers are praised
+  summary: Shoppers praise friendly, careful delivery.
+  affected: 169 shoppers in 12 weeks, 50 of them in the last 4 weeks
+  worth: their average in orders to date is 0.9 times the average of all shoppers
+  outcome: 2% of them lapsed afterwards, against 5% of the others
+  some_messages:
+  - Delivered early with a smile. Nobody has replied yet. Thanks.
+  - Delivered early with a smile
+  - Hello team, Driver waitde for me and helped carry it in.
+  tier:
+
+- insight_id: RET-04
+  title: Kettles are sparking
+  summary: A few shoppers report sparks, smoke or shocks from a kettle.
+  affected: 9 shoppers in 12 weeks, 5 of them in the last 4 weeks
+  worth: their average in orders to date is 1.0 times the average of all shoppers
+  outcome: 11% of them lapsed afterwards, against 5% of the others
+  some_messages:
+  - Sparks flew when my daughter switched the kettle on. My family relies on this pls check
+  - FYI The kettle sparked and started smoking on the counter ...
+  - FYI Sparks flew when my daughter switched the kettle on
+  tier:
+
+- insight_id: RET-10
+  title: Late deliveries are upsetting shoppers
+  summary: Low ratings that mention delivery timing.
+  affected: 381 shoppers in 12 weeks, 134 of them in the last 4 weeks
+  worth: their average in orders to date is 0.9 times the average of all shoppers
+  outcome: 6% of them lapsed afterwards, against 5% of the others
+  some_messages:
+  - My parcel arrived fived ays late. Thanks.
+  - Hi, Late again
+  - Order still not here and the party was yesterday. A friend told me the same happened to them. Thanks.
+  tier:
+
+- insight_id: RET-01
+  title: Checkout is failing in the app
+  summary: Shoppers cannot complete payment in the app.
+  affected: 316 shoppers in 12 weeks, 227 of them in the last 4 weeks
+  worth: their average in orders to date is 1.6 times the average of all shoppers
+  outcome: 13% of them lapsed afterwards, against 4% of the others
+  some_messages:
+  - 'Again: Wonderful, the pay button does absolutely nothing ...'
+  - Wonderful, the pay button does absolutely nothing. Please help.
+  - Hi, Wonderful, the pay button does absolutely nothing
+  tier:
+
+- insight_id: RET-08
+  title: Items arrive damaged
+  summary: Shoppers receive cracked, dented or broken goods.
+  affected: 194 shoppers in 12 weeks, 68 of them in the last 4 weeks
+  worth: their average in orders to date is 0.9 times the average of all shoppers
+  outcome: 5% of them lapsed afterwards, against 5% of the others
+  some_messages:
+  - Dear support, Item arrived cracked ...
+  - The box was crushed and the lamp inside broken. This has been going on since last week. Thanks.
+  - Honestly, Item arrived cracked. Please help.
+  tier:
+
+- insight_id: RET-07
+  title: Size chart is misleading
+  summary: Shoppers say clothes do not fit as the chart suggests.
+  affected: 149 shoppers in 12 weeks, 22 of them in the last 4 weeks
+  worth: their average in orders to date is 1.0 times the average of all shoppers
+  outcome: 2% of them lapsed afterwards, against 5% of the others
+  some_messages:
+  - FYI Ordered by the guide and it did not fit ...
+  - The size chart is wrong, a medium fits like a small
+  - Sizing is all over the place.
+  tier:
+
+- insight_id: RET-05
+  title: Product quality wins repeat buyers
+  summary: Shoppers praise build quality.
+  affected: 320 shoppers in 12 weeks, 122 of them in the last 4 weeks
+  worth: their average in orders to date is 1.1 times the average of all shoppers
+  outcome: 1% of them lapsed afterwards, against 5% of the others
+  some_messages:
+  - Been using it daily and it looks like new. This has been going on since last week.
+  - You have a customer for life. Also, how do I track my order pls check
+  - Hello team, Solid product, I ordered two more as gifts. I already raised a ticket pls check
+  tier:
+
+- insight_id: RET-11
+  title: Wrong items are being shipped
+  summary: About 160 shoppers who returned a wrong item have complained.
+  affected: 156 shoppers in 12 weeks, 55 of them in the last 4 weeks
+  worth: their average in orders to date is 0.9 times the average of all shoppers
+  outcome: 6% of them lapsed afterwards, against 5% of the others
+  some_messages:
+  - Received someone else's order!!
+  - Hello team, I was sent the wrong colour. Please call me back
+  - 'Again: Received someone else''s order!!'
+  tier:
+
+- insight_id: RET-02
+  title: Deliveries are arriving late
+  summary: Shoppers report late and rescheduled deliveries.
+  affected: 495 shoppers in 12 weeks, 178 of them in the last 4 weeks
+  worth: their average in orders to date is 0.9 times the average of all shoppers
+  outcome: 6% of them lapsed afterwards, against 4% of the others
+  some_messages:
+  - The tracking says delivered but it came two days later.
+  - Late again pls check
+  - Hi, Late again. Thanks.
   tier:

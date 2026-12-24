@@ -1,0 +1,13 @@
+# What was planted. Read only after your tiers are written.
+AUT-01: growing fast among high-value entities
+AUT-02: large and steady (service waiting)
+AUT-03: very frequent but trivial
+AUT-04: rare but safety-critical
+AUT-05: praise (positive)
+AUT-06: tiny sample
+AUT-07: declining
+AUT-08: states a count that is about 1.5x too high
+AUT-09: states a count the data contradicts
+AUT-10: duplicate of insight 01
+AUT-11: medium problem, claim only in prose
+AUT-12: praise (positive)

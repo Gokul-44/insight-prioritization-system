@@ -54,7 +54,7 @@ with insight_tab:
     polarity = st.radio("Kind", ["problem", "positive"], horizontal=True)
     table = outcome.profile.column("record_id")[0]
     condition = st.text_input(f"Which rows of `{table}` it is about (a condition)",
-                              "category = 'general'")
+                              placeholder="for example: rating <= 2")
     st.caption("Only a single true-or-false condition is accepted. It cannot change anything.")
     if st.button("Score it"):
         try:
