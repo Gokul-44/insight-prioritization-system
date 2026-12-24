@@ -12,6 +12,7 @@ from pathlib import Path
 from ips.config import LLMConfig
 
 LOW_TOKENS = 2500  # pause before the next call when fewer than this remain in the minute
+LIMIT_HEADERS = ("limit_requests", "remaining_requests", "limit_tokens", "remaining_tokens")
 
 
 class LLMError(Exception):
@@ -50,6 +51,17 @@ def seconds(text: str) -> float:
     units = {"h": 3600, "m": 60, "s": 1, "ms": 0.001, "": 1}
     return sum(float(amount) * units[unit]
                for amount, unit in re.findall(r"([\d.]+)(ms|h|m|s|)", text or ""))
+
+
+def limits(headers: dict) -> dict:
+    """What the provider says is allowed and left, from its response headers."""
+    found = {name: headers.get("x-ratelimit-" + name.replace("_", "-")) for name in LIMIT_HEADERS}
+    return {name: value for name, value in found.items() if value is not None}
+
+
+def no_account_ids(text: str) -> str:
+    """Error messages name the account. Saved logs and results must not."""
+    return re.sub(r"org_\w+", "org_[hidden]", text)
 
 
 def http_post(url: str, headers: dict, payload: dict, timeout: float):
@@ -112,7 +124,8 @@ class Client:
             latency = int((time.monotonic() - started) * 1000)
             if status == 429:
                 wait = seconds(answered.get("retry-after", "")) or 10.0
-                self._log(purpose, Call(name, self.cfg.model), f"429, wait {wait:.0f}s")
+                self._log(purpose, Call(name, self.cfg.model),
+                          f"429, wait {wait:.0f}s: {no_account_ids(body)[:300]}", answered)
                 if wait > self.cfg.longest_wait_seconds or attempt == self.cfg.max_retries:
                     self.stopped.add(name)
                     raise LLMError(f"{name}: rate limit reached")
@@ -120,7 +133,7 @@ class Client:
                 continue
             if status != 200:
                 self._log(purpose, Call(name, self.cfg.model, latency_ms=latency),
-                          f"HTTP {status}: {body[:200]}")
+                          f"HTTP {status}: {no_account_ids(body)[:200]}", answered)
                 if status >= 500 and attempt < self.cfg.max_retries:
                     self.pause[name] = 2 ** (attempt + 1)
                     continue
@@ -143,16 +156,18 @@ class Client:
         call = Call(name, self.cfg.model, str(answer.get("id", "")),
                     str(answer.get("system_fingerprint", "")), sent, got, latency,
                     (sent * price["input"] + got * price["output"]) / 1e6)
-        self._log(purpose, call, "")
+        self._log(purpose, call, "", headers)
         remaining = headers.get("x-ratelimit-remaining-tokens")
         if remaining is not None and float(remaining) < LOW_TOKENS:
             reset = seconds(headers.get("x-ratelimit-reset-tokens", ""))
             self.pause[name] = min(reset, self.cfg.longest_wait_seconds)
         return data, call
 
-    def _log(self, purpose: str, call: Call, error: str) -> None:
+    def _log(self, purpose: str, call: Call, error: str, headers: dict | None = None) -> None:
         line = {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "purpose": purpose, "error": error, **asdict(call)}
+        if found := limits(headers or {}):
+            line["limits"] = found
         self.calls.append(line)
         if self.log_path is None:
             return

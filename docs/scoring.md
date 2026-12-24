@@ -54,7 +54,7 @@ the record's star rating (never level 4); otherwise the record has no label.
 | 1 | Annoyance | Pleasant |
 | 2 | Extra effort or workaround | Saves clear effort |
 | 3 | Core need blocked or money lost | Main reason to stay or buy |
-| 4 | Safety, legal or irreversible harm | Life-changing or strong advocacy |
+| 4 | Injury or danger, legal action or arrest, or a loss that cannot be undone | Life-changing or strong advocacy |
 
 ### Trend (T): is it growing
 

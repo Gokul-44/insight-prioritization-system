@@ -108,3 +108,22 @@ def test_a_server_error_that_does_not_go_away_is_reported(tmp_path):
     with pytest.raises(LLMError, match="500"):
         ask(client(tmp_path, *failures, waits=waits))
     assert waits == [2, 4, 8]
+
+
+def test_call_log_records_the_limits_the_provider_reports(tmp_path):
+    limits = {"x-ratelimit-limit-requests": "1000", "x-ratelimit-remaining-requests": "999",
+              "x-ratelimit-limit-tokens": "8000", "x-ratelimit-remaining-tokens": "6800"}
+    made = client(tmp_path, reply(headers=limits))
+    ask(made)
+    assert made.calls[-1]["limits"] == {"limit_requests": "1000", "remaining_requests": "999",
+                                        "limit_tokens": "8000", "remaining_tokens": "6800"}
+
+
+def test_a_rate_limit_message_is_kept_without_the_account_id(tmp_path):
+    body = json.dumps({"error": {"message": "Rate limit reached in organization `org_abc123XYZ` "
+                                            "on tokens per day (TPD): Limit 200000"}})
+    made = client(tmp_path, (429, {"retry-after": "3600"}, body))
+    with pytest.raises(LLMError):
+        ask(made)
+    assert "tokens per day (TPD): Limit 200000" in made.calls[-1]["error"]
+    assert "org_abc123XYZ" not in (tmp_path / "calls.jsonl").read_text(encoding="utf-8")

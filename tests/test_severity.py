@@ -4,7 +4,7 @@ import pytest
 from fake_llm import FakeClient
 from ips.config import load_llm_config, load_rubric
 from ips.llm import LLMError
-from ips.severity import Labeler, LabelStore, Record, sample, summarise
+from ips.severity import CONFIRM_PROMPT, Labeler, LabelStore, Record, sample, summarise
 
 
 def records(*texts, rating=None):
@@ -176,3 +176,10 @@ def test_praise_is_not_rated_for_seriousness(make):
     model = Listens()
     summarise(records("lovely"), "positive", make(model), limit=25)
     assert "serious" not in model.system and "matters" in model.system
+
+
+def test_level_4_needs_harm_or_action_not_just_a_mention_of_law():
+    assert load_rubric().problem[4] == (
+        "Injury or danger, legal action or arrest, or a loss that cannot be undone")
+    assert ("Mentioning a law, threatening to sue or a money dispute alone does not count."
+            in CONFIRM_PROMPT)
