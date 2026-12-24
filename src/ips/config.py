@@ -1,0 +1,107 @@
+"""Loads the scoring numbers from config/scoring_v1.yaml."""
+from pathlib import Path
+
+import yaml
+
+from ips.contracts import Strict, Weights
+
+CONFIG_DIR = Path(__file__).resolve().parents[2] / "config"
+
+
+class Windows(Strict):
+    recent_days: int
+    baseline_days: int
+    min_history_days: int
+
+
+class Frequency(Strict):
+    zero_at_share: float
+    full_at_share: float
+
+
+class Severity(Strict):
+    points_per_level: float
+    max_records_per_insight: int
+    records_per_call: int
+
+
+class Trend(Strict):
+    min_matched_records: int
+    full_at_ratio: float
+
+
+class Value(Strict):
+    shrink_k: float
+    full_at_ratio: float
+    cap_percentile: float
+
+
+class OutcomeGap(Strict):
+    full_at_gap: float
+    min_matched_entities: int
+
+
+class Confidence(Strict):
+    verified: float
+    inaccurate: float
+    uncheckable: float
+    contradicted: float
+    base_share: float
+
+
+class ClaimCheck(Strict):
+    verified_within: float
+    small_count_within: int
+    inaccurate_up_to_ratio: float
+
+
+class Cap(Strict):
+    max_score: float
+
+
+class Floor(Strict):
+    min_score: float
+    min_critical_entities: int
+    critical_level: int
+
+
+class Bands(Strict):
+    act_now: float
+    plan: float
+    monitor: float
+
+
+class Duplicates(Strict):
+    same_jaccard: float
+    related_jaccard: float
+
+
+class Ranges(Strict):
+    resamples: int
+    low_percentile: float
+    high_percentile: float
+    too_close_swap_share: float
+    seed: int
+
+
+class ScoringConfig(Strict):
+    version: str
+    weights: Weights
+    windows: Windows
+    cautious_z: float
+    frequency: Frequency
+    severity: Severity
+    trend: Trend
+    value: Value
+    outcome_gap: OutcomeGap
+    confidence: Confidence
+    claim_check: ClaimCheck
+    cap: Cap
+    floor: Floor
+    bands: Bands
+    duplicates: Duplicates
+    ranges: Ranges
+
+
+def load_config(path: Path = CONFIG_DIR / "scoring_v1.yaml") -> ScoringConfig:
+    return ScoringConfig(**yaml.safe_load(path.read_text(encoding="utf-8")))

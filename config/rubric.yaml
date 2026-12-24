@@ -1,0 +1,17 @@
+# Severity rubric v1. The same for every industry.
+# Frozen at the scoring-v1 tag.
+version: v1
+
+problem:
+  0: Cosmetic
+  1: Annoyance
+  2: Extra effort or workaround
+  3: Core need blocked or money lost
+  4: Safety, legal or irreversible harm
+
+positive:
+  0: Trivial praise
+  1: Pleasant
+  2: Saves clear effort
+  3: Main reason to stay or buy
+  4: Life-changing or strong advocacy

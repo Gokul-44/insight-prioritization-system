@@ -1,0 +1,78 @@
+# Illustrative inputs typed by hand to show how scoring behaves. Not measured data.
+common: &common
+  total_entities: 4000
+  recent_total: 1500
+  baseline_total: 2900
+  history_days: 182
+
+insights:
+  - id: EX-1
+    title: eSIM activation failures
+    facts:
+      <<: *common
+      matched_entities: 180
+      mean_level: 2.6
+      recent_matched: 110
+      baseline_matched: 90
+      value_ratio: 1.6
+      outcome_rate_matched: 0.14
+      outcome_rate_other: 0.06
+      claim_status: verified
+
+  - id: EX-2
+    title: Phone overheating
+    facts:
+      <<: *common
+      matched_entities: 6
+      mean_level: 4.0
+      critical_entities: 3
+      recent_matched: 3
+      baseline_matched: 3
+      value_ratio: 1.0
+      claim_status: verified
+
+  - id: EX-3
+    title: Billing confusion
+    facts:
+      <<: *common
+      matched_entities: 480
+      mean_level: 2.0
+      recent_matched: 165
+      baseline_matched: 325
+      value_ratio: 1.0
+      outcome_rate_matched: 0.09
+      outcome_rate_other: 0.06
+      claim_status: verified
+
+  - id: EX-4
+    title: App colour complaints
+    facts:
+      <<: *common
+      matched_entities: 720
+      mean_level: 0.5
+      recent_matched: 250
+      baseline_matched: 490
+      value_ratio: 0.9
+      outcome_rate_matched: 0.065
+      outcome_rate_other: 0.06
+      claim_status: verified
+
+  - id: EX-5
+    title: Claim its data contradicts
+    facts:
+      <<: *common
+      matched_entities: 14
+      mean_level: 1.8
+      recent_matched: 5
+      baseline_matched: 9
+      value_ratio: 1.0
+      claim_status: contradicted
+
+what_if:
+  of: EX-1
+  label: 60 more customers report eSIM failures
+  facts:
+    total_entities: 4060
+    matched_entities: 240
+    recent_matched: 170
+    recent_total: 1560

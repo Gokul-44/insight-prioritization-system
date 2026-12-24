@@ -1,0 +1,74 @@
+# Scoring v1 numbers. The rule is explained in docs/scoring.md.
+# Frozen at the scoring-v1 tag: do not tune these to improve results.
+version: v1
+
+weights:            # a business judgement, not learned
+  severity: 0.30
+  impact: 0.30
+  frequency: 0.20
+  trend: 0.20
+
+windows:
+  recent_days: 28
+  baseline_days: 56
+  min_history_days: 56
+
+cautious_z: 1.0     # standard errors
+
+frequency:
+  zero_at_share: 0.001
+  full_at_share: 0.20
+
+severity:
+  points_per_level: 25
+  max_records_per_insight: 100
+  records_per_call: 25
+
+trend:
+  min_matched_records: 10
+  full_at_ratio: 3.0
+
+value:
+  shrink_k: 30
+  full_at_ratio: 4.0
+  cap_percentile: 99
+
+outcome_gap:
+  full_at_gap: 0.20
+  min_matched_entities: 30
+
+confidence:
+  verified: 1.0
+  inaccurate: 0.8
+  uncheckable: 0.7
+  contradicted: 0.2
+  base_share: 0.6   # Score = Base * (base_share + (1 - base_share) * C)
+
+claim_check:
+  verified_within: 0.20
+  small_count_within: 2
+  inaccurate_up_to_ratio: 2.0
+
+cap:
+  max_score: 25
+
+floor:
+  min_score: 70
+  min_critical_entities: 3
+  critical_level: 4
+
+bands:
+  act_now: 65
+  plan: 45
+  monitor: 30
+
+duplicates:
+  same_jaccard: 0.6
+  related_jaccard: 0.3
+
+ranges:
+  resamples: 200
+  low_percentile: 10
+  high_percentile: 90
+  too_close_swap_share: 0.25
+  seed: 2026
