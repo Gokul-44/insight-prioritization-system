@@ -18,7 +18,7 @@ def stamp(path) -> tuple:
 
 @st.cache_resource(max_entries=64, show_spinner="Reading the data…")
 def _cached(name, as_of, read_all, stamps):
-    return pipeline.run(name, as_of=as_of, read_all=read_all)
+    return pipeline.run(name, as_of=as_of, read_all=read_all, record=True)
 
 
 def load(name, as_of=None) -> pipeline.Run:
@@ -58,7 +58,8 @@ def estimate_note(outcome: pipeline.Run) -> str:
     for item in outcome.scored:
         used.update(item.severity.sources)
     if "rating" in used:
-        return "How bad some items are has been estimated from star ratings, not read."
+        return ("How bad some items are has been estimated from star ratings, not read, so "
+                "a rare safety problem cannot be singled out yet.")
     if "missing" in used:
         return "How bad some items are has not been read yet."
     return ""

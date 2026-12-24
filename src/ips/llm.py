@@ -66,6 +66,7 @@ class Client:
         self.transport, self.sleep = transport, sleep
         self.stopped: set[str] = set()  # providers that hit a long limit or refused the key
         self.pause: dict[str, float] = {}
+        self.calls: list[dict] = []  # every attempt made by this client
 
     def providers(self) -> list[str]:
         return [p.name for p in self.cfg.providers
@@ -140,10 +141,11 @@ class Client:
         return data, call
 
     def _log(self, purpose: str, call: Call, error: str) -> None:
-        if self.log_path is None:
-            return
         line = {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "purpose": purpose, "error": error, **asdict(call)}
+        self.calls.append(line)
+        if self.log_path is None:
+            return
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         with self.log_path.open("a", encoding="utf-8") as log:
             log.write(json.dumps(line) + "\n")

@@ -3,6 +3,8 @@ import json
 import os
 import re
 import runpy
+import time
+from collections import Counter
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -21,10 +23,12 @@ from ips.llm import Client, read_env
 from ips.ranges import Sample, bootstrap
 from ips.score import rank, score
 from ips.severity import Labeler, LabelStore, Severity, digest, summarise
+from ips.telemetry import file_hash, output_hash, write_record
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "data" / "cache" / "llm.jsonl"
-CALL_LOG = ROOT / "data" / "runs" / "calls.jsonl"
+RUNS = ROOT / "data" / "runs"
+CALL_LOG = RUNS / "calls.jsonl"
 
 
 @dataclass(frozen=True)
@@ -50,6 +54,7 @@ class Run:
     scored: list[Scored]
     cfg: ScoringConfig
     run_id: str = field(default="", compare=False)
+    record: dict = field(default_factory=dict, compare=False)  # how this run was made
 
     def get(self, insight_id: str) -> Scored:
         return next(s for s in self.scored if s.insight.insight_id == insight_id)
@@ -104,11 +109,13 @@ def build_database(name: str, db: Path | None = None) -> Path:
     return target
 
 
-def default_labeler(fresh: bool = False) -> Labeler:
+def default_labeler(fresh: bool = False, offline: bool = False) -> Labeler:
+    """offline: never call a model; use saved answers, ratings or nothing."""
     cfg = load_llm_config()
-    env = read_env(ROOT / ".env")
-    env.update({p.key_env: os.environ[p.key_env]
-                for p in cfg.providers if os.environ.get(p.key_env)})
+    env = {} if offline else read_env(ROOT / ".env")
+    if not offline:
+        env.update({p.key_env: os.environ[p.key_env]
+                    for p in cfg.providers if os.environ.get(p.key_env)})
     client = Client(cfg, env, log_path=CALL_LOG)
     return Labeler(client, LabelStore(CACHE), load_rubric(), cfg, fresh=fresh)
 
@@ -120,19 +127,22 @@ def with_profile_weights(cfg: ScoringConfig, profile: IndustryProfile) -> Scorin
 def run(name: str, db: Path | None = None, as_of: date | None = None,
         labeler: Labeler | None = None, read_all: tuple[str, ...] = (),
         cfg: ScoringConfig | None = None, inputs: tuple | None = None,
-        fresh: bool = False, ranges: bool = True) -> Run:
+        fresh: bool = False, ranges: bool = True, offline: bool = False,
+        record: bool = False) -> Run:
     """Score every insight of a dataset.
 
     read_all names insights whose records should all be read, not just a sample. cfg and
     inputs let the live lab ask "what if" without touching the saved files.
     """
+    started = time.perf_counter()
     profile = load_profile(name)
     cfg = cfg or with_profile_weights(load_config(), profile)
     db = Path(db) if db else db_file(name)
     if not db.exists():
         build_database(name, db)
     insights, lineage = inputs or load_inputs(name)
-    labeler = labeler or default_labeler(fresh)
+    labeler = labeler or default_labeler(fresh, offline)
+    calls_before = len(getattr(labeler.client, "calls", []))
     source = Source(db, profile, as_of, cfg)
     extracted = extract_claims(insights, labeler)
 
@@ -172,8 +182,36 @@ def run(name: str, db: Path | None = None, as_of: date | None = None,
                actions.get(key), claims[key], groups.duplicate_of.get(key),
                tuple(groups.related.get(key, ())), spread.get(key), close_to.get(key))
         for i in insights for key in [i.insight_id]]
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%f")
-    return Run(source.as_of, profile, scored, cfg, f"{name}-{stamp}")
+    now = datetime.now(timezone.utc)
+    outcome = Run(source.as_of, profile, scored, cfg, f"{name}-{now:%Y%m%dT%H%M%S%f}")
+    if record:
+        _record(outcome, name, db, source, labeler, calls_before, now,
+                time.perf_counter() - started)
+    return outcome
+
+
+def _record(outcome: Run, name: str, db: Path, source: Source, labeler: Labeler,
+            calls_before: int, now: datetime, seconds: float) -> None:
+    lines = data_file(name, "data", "lineage", "{name}.yaml")
+    if not lines.exists():
+        lines = lines.with_suffix(".json")
+    sources: Counter = Counter()
+    for item in outcome.scored:
+        sources.update(item.severity.sources)
+    calls = getattr(labeler.client, "calls", [])[calls_before:]
+    outcome.record.update({
+        "run_id": outcome.run_id, "time": now.isoformat(timespec="seconds"), "dataset": name,
+        "as_of": outcome.as_of.isoformat(), "seconds": round(seconds, 2),
+        "scoring_version": outcome.cfg.version, "model": labeler.cfg.model,
+        "inputs": {"database": file_hash(db), "lineage": file_hash(lines),
+                   "insights": file_hash(data_file(name, "data", "insights", "{name}.json"))},
+        "output_hash": output_hash(outputs(outcome)),
+        "sql": source.timings, "llm_calls": calls,
+        "label_sources": dict(sources),
+        "tokens": sum(c.get("prompt_tokens", 0) + c.get("completion_tokens", 0) for c in calls),
+        "cost_usd_at_list_price": round(sum(c.get("cost_usd", 0) for c in calls), 6),
+    })
+    write_record(RUNS, outcome.record)
 
 
 def _sample(insight: Insight, evidence: Evidence, severity: Severity, source: Source) -> Sample:

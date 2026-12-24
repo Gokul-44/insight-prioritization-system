@@ -37,3 +37,25 @@ def test_drill_down_shows_query_and_records():
     next(b for b in screen.button if b.label.startswith("Read all")).click().run()
     assert not screen.exception
     assert len(screen.dataframe[0].value) > 25
+
+
+def test_live_lab_adds_complaints_and_shows_the_change(tmp_path, monkeypatch):
+    import shutil
+
+    from ips import pipeline
+
+    if not pipeline.db_file("telecom").exists():
+        pipeline.build_database("telecom")
+    copy = tmp_path / "telecom.db"
+    shutil.copy(pipeline.db_file("telecom"), copy)
+    monkeypatch.setattr(pipeline, "db_file", lambda name: copy)
+    screen = open_screen("pages/2_Live_lab.py", dataset="telecom")
+    next(b for b in screen.button if b.label == "Add complaints").click().run()
+    assert not screen.exception, screen.exception
+    assert any("Added 60" in s.value for s in screen.success)
+    assert len(screen.dataframe) >= 1
+
+
+def test_time_machine_and_run_records_open():
+    open_screen("pages/3_Time_machine.py", dataset="telecom")
+    open_screen("pages/4_Run_records.py", dataset="telecom")

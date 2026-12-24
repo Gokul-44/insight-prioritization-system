@@ -1,5 +1,6 @@
 [server]
 showEmailPrompt = false
+address = "localhost"
 
 [browser]
 gatherUsageStats = false

@@ -26,8 +26,9 @@ def offline(monkeypatch, tmp_path):
     from ips.llm import Client
     from ips.severity import Labeler, LabelStore
 
-    def labeler(fresh=False):
+    def labeler(fresh=False, offline=False):
         return Labeler(Client(load_llm_config(), {}), LabelStore(tmp_path / "answers.jsonl"),
                        load_rubric(), load_llm_config(), fresh=fresh)
 
     monkeypatch.setattr(pipeline, "default_labeler", labeler)
+    monkeypatch.setattr(pipeline, "RUNS", tmp_path / "runs")

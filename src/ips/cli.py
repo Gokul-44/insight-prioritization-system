@@ -17,6 +17,7 @@ import yaml
 
 from ips.config import CONFIG_DIR, load_config
 from ips.contracts import Facts, ScoreResult
+from ips.lab import add_feedback
 from ips.pipeline import (ROOT, Run, Scored, build_database, data_file, datasets, db_file,
                           outputs, run)
 from ips.score import rank, score
@@ -126,10 +127,29 @@ def demo(port: int) -> None:
                     "--server.port", str(port)], cwd=ROOT, check=False)
 
 
+def add(args) -> None:
+    """Change the database, then show what that did to the score."""
+    before = run(args.name, args.db, ranges=False, offline=True)
+    added = add_feedback(args.name, args.insight, args.count, db=args.db, text=args.text)
+    after = run(args.name, args.db, ranges=False, offline=True)
+    was, now = before.get(args.insight), after.get(args.insight)
+    print(f"Added {added} messages like those behind {args.insight}.")
+    print(f"{now.insight.title}: {was.evidence.facts.matched_entities} -> "
+          f"{now.evidence.facts.matched_entities} affected, score {was.result.score:.1f} "
+          f"({was.result.band}) -> {now.result.score:.1f} ({now.result.band}), "
+          f"rank {was.rank} -> {now.rank}")
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="ips", description="Insight Prioritization System")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("examples", help="score the illustrative cases")
+    adding = commands.add_parser("add", help="add complaints to a database, from outside the app")
+    adding.add_argument("name")
+    adding.add_argument("insight", help="copy the kind of record behind this insight")
+    adding.add_argument("--count", type=int, default=60)
+    adding.add_argument("--text", help="the words of the new messages")
+    adding.add_argument("--db", type=Path)
     opening = commands.add_parser("demo", help="open the app")
     opening.add_argument("--port", type=int, default=8501)
     make = commands.add_parser("data", help="create or recreate a demo database")
@@ -149,11 +169,17 @@ def main(argv: list[str] | None = None) -> None:
     if args.command == "demo":
         demo(args.port)
         return
+    if args.command == "add":
+        try:
+            add(args)
+        except (ValueError, OSError) as error:
+            parser.exit(1, f"ips: {error}\n")
+        return
     try:
         if args.command == "data":
             print(f"Wrote {build_database(args.name)}")
             return
-        outcome = run(args.name, args.db, args.as_of, fresh=args.fresh)
+        outcome = run(args.name, args.db, args.as_of, fresh=args.fresh, record=True)
         if args.json:
             items = [o.model_dump() for o in outputs(outcome)]
             args.json.write_text(json.dumps(items, indent=2), encoding="utf-8")

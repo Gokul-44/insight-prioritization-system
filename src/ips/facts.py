@@ -1,8 +1,11 @@
 """Facts: the numbers scoring needs, all read from the database with guarded SQL."""
+import hashlib
+import time
+from copy import copy
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
-from statistics import mean, quantiles
+from statistics import fmean, quantiles
 
 from ips.claims import Actuals
 from ips.config import ScoringConfig, load_config
@@ -37,6 +40,7 @@ class Source:
                  cfg: ScoringConfig | None = None):
         self.db_path, self.profile = Path(db_path), profile
         self.cfg = cfg or load_config()
+        self.timings: list[dict] = []  # one entry per query, for the run record
         table, record = profile.column("record_id")
         entity = profile.column("entity_id")[1]
         when = profile.column("event_time")[1]
@@ -49,10 +53,18 @@ class Source:
         self.records = {row[0]: Record(row[0], row[1], str(row[3] or ""), row[4])
                         for row in rows}
         self.dates = {row[0]: day(row[2]) for row in rows}
-        rows = [(record_id, who, self.dates[record_id]) for record_id, who, *_ in rows]
-        self.rows = rows
-        self.as_of = as_of or max(row[2] for row in rows)
-        rows = [row for row in rows if row[2] <= self.as_of]
+        self.rows = [(record_id, who, self.dates[record_id]) for record_id, who, *_ in rows]
+        self._look_from(as_of)
+
+    def at(self, as_of: date) -> "Source":
+        """The same database seen from another date, without reading the records again."""
+        other = copy(self)
+        other._look_from(as_of)
+        return other
+
+    def _look_from(self, as_of: date | None) -> None:
+        self.as_of = as_of or max(row[2] for row in self.rows)
+        rows = [row for row in self.rows if row[2] <= self.as_of]
         if not rows:
             raise ValueError(f"no feedback on or before {self.as_of}")
 
@@ -72,7 +84,12 @@ class Source:
         self.bad = self._bad_outcomes()
 
     def _rows(self, sql: str, params: dict | None = None) -> list[tuple]:
-        return run(self.db_path, sql, params, tables=self.profile.tables())
+        started = time.perf_counter()
+        rows = run(self.db_path, sql, params, tables=self.profile.tables())
+        self.timings.append({"query": hashlib.sha256(sql.encode()).hexdigest()[:12],
+                             "rows": len(rows),
+                             "ms": round((time.perf_counter() - started) * 1000, 1)})
+        return rows
 
     def _capped_values(self) -> dict:
         """Total value per entity, with the largest capped so one cannot dominate."""
@@ -189,9 +206,9 @@ class Source:
 
     def _value_ratio(self, matched: set) -> float | None:
         theirs = [self.values[who] for who in matched if who in self.values]
-        if not theirs or mean(self.values.values()) <= 0:
+        if not theirs or fmean(self.values.values()) <= 0:
             return None
-        return mean(theirs) / mean(self.values.values())
+        return fmean(theirs) / fmean(self.values.values())
 
     def _bad_rate(self, group: set) -> float | None:
         if self.bad is None or not group:
