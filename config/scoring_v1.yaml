@@ -34,7 +34,7 @@ value:
   cap_percentile: 99
 
 outcome_gap:
-  full_at_gap: 0.20
+  full_at_gap: 0.20   # 50 = no detectable difference; +/- this gap gives 100 / 0
   min_matched_entities: 30
 
 confidence:
@@ -47,7 +47,7 @@ confidence:
 claim_check:
   verified_within: 0.20
   small_count_within: 2
-  inaccurate_up_to_ratio: 2.0
+  inaccurate_up_to_ratio: 2.0   # overstated claims only; understated is never contradicted
 
 cap:
   max_score: 25

@@ -6,6 +6,10 @@ This is the written rule for the Insight Prioritization Score. The numbers live 
 
 Every input number comes from SQL or from labelled records. No language model produces a score.
 
+Revised on 24 December 2026, before any data existed: six changes after an independent review
+(outcome gap scale, equal outcome clocks, confirmed level-4 labels, claim understatement,
+missing severity, trend counted in entities).
+
 ## Words used here
 
 | Term | Meaning |
@@ -35,6 +39,7 @@ A share of 0.1% gives 0 and 20% gives 100.
 `S = 25 * mean(level)` over the labelled records.
 
 Up to 100 records per insight are labelled, chosen by a stable hash of the record ID.
+A level-4 label counts only after a second, separate model check confirms it.
 
 | Level | Problem | Positive insight |
 |---|---|---|
@@ -46,7 +51,8 @@ Up to 100 records per insight are labelled, chosen by a stable hash of the recor
 
 ### Trend (T): is it growing
 
-`k1` of `n1` feedback records match in the recent window, `k0` of `n0` in the baseline.
+`k1` of `n1` entities with feedback match in the recent window, `k0` of `n0` in the baseline.
+Entities are counted, not messages, so one person writing 200 times counts once.
 
 ```
 g  = ln( ((k1 + 0.5) / n1) / ((k0 + 0.5) / n0) )
@@ -73,14 +79,17 @@ V  = clip( 50 + 50 * ln(r') / ln 4 )
 matching and other entities.
 
 ```
-O = clip( 100 * max(0, pa - pu - se) / 0.20 )
+gap = pa - pu
+O   = clip( 50 + 50 * sign(gap) * max(0, |gap| - se) / 0.20 )
 ```
 
 `se` is the standard error of the difference. O is skipped if `k < 30`.
-For positive insights the gap is `pu - pa`.
+For positive insights the gap is `pu - pa`. O uses the same scale as V: **50 means no
+detectable difference**, so evidence of harm never pulls a score down.
 
-An outcome counts only if it is dated on or before `as_of` and, for matching entities,
-on or after their first matching record. Undated outcomes work in live mode only.
+Every entity has the same clock: an outcome counts only if it is dated on or before `as_of`
+and on or after that entity's first feedback record in the 84 days. Undated outcomes work
+in live mode only.
 
 O shows **association, not cause**.
 
@@ -90,9 +99,12 @@ O shows **association, not cause**.
 
 | Part | Rule |
 |---|---|
-| Claim check | verified 1.0 (within 20%, or within 2 for small counts); inaccurate 0.8 (up to 2x off); uncheckable or no claim 0.7; contradicted 0.2 (over 2x off, wrong direction, or zero records). The worst claim wins |
+| Claim check | verified 1.0 (within 20%, or within 2 for small counts); inaccurate 0.8 (overstated up to 2x, or understated by any amount); uncheckable or no claim 0.7; contradicted 0.2 (overstated over 2x, wrong direction, or zero records). The worst claim wins |
 | Lineage | Referenced records found / referenced. Untraceable = 0 |
 | Coverage | Sum of the weights of the factors that had data |
+
+A claim is checked over the insight's own lineage date range. For growth, that range's last
+28 days are compared with the 56 days before them.
 
 ## Final score
 
@@ -100,8 +112,10 @@ O shows **association, not cause**.
 Base  = weighted mean of available factors: S .30, I .30, F .20, T .20
 Score = Base * (0.6 + 0.4 * C)
 Cap   : at most 25 if contradicted or untraceable  -> lane "Verify first"
-Floor : at least 70 if 3+ distinct entities have level-4 records (problem insights only)
-Order : cap first, then floor. Real critical records always win.
+Floor : at least 70 if 3+ distinct entities have confirmed level-4 records
+        (problem insights only, never untraceable ones)
+Order : cap first, then floor. Real critical records beat a wrong claim.
+Lane  : an insight with no severity is scored as usual but shown under "Verify first"
 Bands : >=65 Act now | 45-64 Plan | 30-44 Monitor | <30 Park
 ```
 
@@ -127,7 +141,7 @@ They are not learned from data.
 |---|---|
 | `k = 0` | F = 0 |
 | `N = 0` | F is missing |
-| No labelled records | S is missing |
+| No labelled records | S is missing; the insight goes to "Verify first" |
 | Which records are labelled | Matching records inside the 84 days |
 | Mean value of all entities is 0 or less | V is missing, because `r` has no meaning |
 | History | Days from the earliest feedback record to `as_of`; needs at least 56 |
@@ -138,12 +152,15 @@ They are not learned from data.
 | Contradicted claim **and** 3+ level-4 entities | Score is at least 70 and the insight stays in its normal lane, with the claim flagged |
 | "Within 2 for small counts" | Applies to entity counts only, and never when the true count is 0 |
 | Missing severity in a rank tie | Sorts last |
+| Untraceable insight with level-4 records | Capped at 25, no floor |
 
 ## Known limits of this rule
 
 - Severity is a mean, so many mild reports lower it even when the severe ones remain.
 - Severity reads a sample of up to 100 records, so a very rare critical case can be missed.
-- The floor counts entities with level-4 labels, so wrong labels can trigger it.
+- The floor counts entities with confirmed level-4 labels. Both model checks can still be wrong.
+- Because clocks start at the first record, an outcome can be dated before the matching
+  complaint. O is association, not cause.
 
 ## Worked cases
 
@@ -151,12 +168,12 @@ Illustrative inputs, not measured results. `N = 4000`, `n1 = 1500`, `n0 = 2900`.
 
 | Case | k | S | k1 / k0 | r | pa / pu | F, T, I | Score |
 |---|---|---|---|---|---|---|---|
-| eSIM failures | 180 | 65 | 110 / 90 | 1.6 | .14 / .06 | 70.5, 82.6, 45.9 | 63.9 |
+| eSIM failures | 180 | 65 | 110 / 90 | 1.6 | .14 / .06 | 70.5, 82.6, 64.2 | 69.4 |
 | Overheating (3+ level-4) | 6 | 100 | 3 / 3 | 1.0 | skipped | 0, missing, 50 | 70.0 (51.7 without floor) |
-| Billing confusion | 480 | 50 | 165 / 325 | 1.0 | .09 / .06 | 89.5, 50, 29.1 | 51.6 |
-| App colour | 720 | 12.5 | 250 / 490 | 0.9 | .065 / .06 | 97.4, 50, 23.2 | 40.2 |
+| Billing confusion | 480 | 50 | 165 / 325 | 1.0 | .09 / .06 | 89.5, 50, 52.0 | 58.5 |
+| App colour | 720 | 12.5 | 250 / 490 | 0.9 | .065 / .06 | 97.4, 50, 48.2 | 47.7 |
 | Contradicted claim | 14 | 45 | 5 / 9 | 1.0 | skipped | 18.6, 50, 50 | 25.0 |
-| eSIM + 60 new (`N = 4060`, `n1 = 1560`) | 240 | 65 | 170 / 90 | 1.6 | .14 / .06 | 75.8, 100, 47.0 | 68.8 |
+| eSIM + 60 new (`N = 4060`, `n1 = 1560`) | 240 | 65 | 170 / 90 | 1.6 | .14 / .06 | 75.8, 100, 64.9 | 74.1 |
 
 ## Fair-test rule
 

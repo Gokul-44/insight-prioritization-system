@@ -83,8 +83,8 @@ class Facts(Strict):
     total_entities: int = Field(ge=0)          # N
     matched_entities: int = Field(ge=0)        # k
     mean_level: float | None = Field(None, ge=0, le=4)
-    critical_entities: int = Field(0, ge=0)    # entities with level-4 records
-    recent_matched: int = Field(ge=0)          # k1
+    critical_entities: int = Field(0, ge=0)    # entities with confirmed level-4 records
+    recent_matched: int = Field(ge=0)          # k1, entities (not records)
     recent_total: int = Field(ge=0)            # n1
     baseline_matched: int = Field(ge=0)        # k0
     baseline_total: int = Field(ge=0)          # n0
@@ -100,9 +100,15 @@ class Facts(Strict):
         for part, whole in (("matched_entities", "total_entities"),
                             ("critical_entities", "matched_entities"),
                             ("recent_matched", "recent_total"),
-                            ("baseline_matched", "baseline_total")):
+                            ("baseline_matched", "baseline_total"),
+                            ("recent_matched", "matched_entities"),
+                            ("baseline_matched", "matched_entities"),
+                            ("recent_total", "total_entities"),
+                            ("baseline_total", "total_entities")):
             if getattr(self, part) > getattr(self, whole):
                 raise ValueError(f"{part} is larger than {whole}")
+        if self.critical_entities and self.mean_level is None:
+            raise ValueError("critical_entities needs labelled records")
         return self
 
 

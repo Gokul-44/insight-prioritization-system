@@ -32,6 +32,11 @@ def test_insight_rejects_bad_input(bad):
 @pytest.mark.parametrize("bad", [
     {"matched_entities": 101},
     {"critical_entities": 11},
+    {"critical_entities": 1, "mean_level": None},   # no labels, so no level 4
+    {"recent_matched": 11},                         # more entities than matched at all
+    {"baseline_matched": 11},
+    {"recent_total": 101},                          # more entities than exist
+    {"baseline_total": 101},
     {"recent_matched": 51},
     {"baseline_matched": 91},
     {"mean_level": 4.5},

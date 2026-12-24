@@ -64,7 +64,8 @@ def outcome_score(facts: Facts, cfg: ScoringConfig) -> float | None:
         return None
     error = cfg.cautious_z * sqrt(pa * (1 - pa) / k + pu * (1 - pu) / others)
     gap = pa - pu if facts.polarity == "problem" else pu - pa
-    return clip(100 * max(0.0, gap - error) / cfg.outcome_gap.full_at_gap)
+    cautious = max(0.0, abs(gap) - error) * (1 if gap > 0 else -1)
+    return clip(50 + 50 * cautious / cfg.outcome_gap.full_at_gap)  # 50: no difference
 
 
 def band(value: float, cfg: ScoringConfig) -> Band:
@@ -104,16 +105,19 @@ def score(facts: Facts, cfg: ScoringConfig) -> ScoreResult:
     if distrusted:
         final = min(final, cfg.cap.max_score)
     floored = (facts.polarity == "problem"
+               and facts.lineage_found > 0  # untraceable records prove nothing
                and facts.critical_entities >= cfg.floor.min_critical_entities
                and final < cfg.floor.min_score)
     if floored:
         final = cfg.floor.min_score
     capped = distrusted and not floored
+    # Without severity the score is kept, but a person must check it before acting.
+    unchecked = capped or factors.severity is None
 
     return ScoreResult(
         factors=factors, value_score=value, outcome_score=outcome,
         base=base, confidence=confidence, score=final, band=band(final, cfg),
-        lane="verify_first" if capped else facts.polarity,
+        lane="verify_first" if unchecked else facts.polarity,
         claim_status=facts.claim_status, capped=capped, floored=floored,
     )
 
