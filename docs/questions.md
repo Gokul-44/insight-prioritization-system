@@ -34,6 +34,13 @@ Three or more customers with a confirmed safety-level message lift it to at leas
 **Are the severity labels right?**
 *Not measured* until a person has labelled the 100-message sheet.
 
+**Would another model give the same ranking?**
+No, not reliably. *Measured:* a second open-weight model shared only 1 or 2 of the top 3 on
+each data set. The difference comes from how bad each model thinks a message is, and from
+which messages it counts as safety cases. This is the weakest part of the system today. The
+fixes to try next are labelled examples for the model, checking levels against a person's
+labels, and a person confirming every safety case.
+
 **Does it give the same answer every time?**
 Saved model answers make a re-run identical. Without them, the same model may differ a
 little. The five-run repeat test is in the Trust report; if it says partial or not measured,

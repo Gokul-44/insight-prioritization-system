@@ -1,6 +1,6 @@
 {
- "made": "2026-12-24T19:46:02+00:00",
- "commit": "cccf3e1",
+ "made": "2026-12-24T20:05:01+00:00",
+ "commit": "bb662f1",
  "scoring_unchanged_since_tag": true,
  "claims": {
   "status": "measured",
@@ -76,8 +76,10 @@
     "why": "not run"
    },
    "second_model": {
-    "status": "not measured",
-    "why": "not run"
+    "status": "measured",
+    "model": "qwen/qwen3.8-27b",
+    "same_top3": false,
+    "shared_in_top3": 2
    }
   },
   "automotive": {
@@ -118,8 +120,10 @@
     "why": "not run"
    },
    "second_model": {
-    "status": "not measured",
-    "why": "not run"
+    "status": "measured",
+    "model": "qwen/qwen3.8-27b",
+    "same_top3": false,
+    "shared_in_top3": 1
    }
   },
   "retail": {
@@ -160,8 +164,10 @@
     "why": "not run"
    },
    "second_model": {
-    "status": "not measured",
-    "why": "not run"
+    "status": "measured",
+    "model": "qwen/qwen3.8-27b",
+    "same_top3": false,
+    "shared_in_top3": 1
    }
   },
   "realestate": {
@@ -203,8 +209,10 @@
     "why": "not run"
    },
    "second_model": {
-    "status": "not measured",
-    "why": "not run"
+    "status": "measured",
+    "model": "qwen/qwen3.8-27b",
+    "same_top3": false,
+    "shared_in_top3": 1
    }
   },
   "complaints": {

@@ -48,3 +48,14 @@ act. Data without ratings goes to "Check before acting".
   complaint text in its database. Older text is in its official Narratives Archive.
 - The official site refuses automated downloads, so a person downloads the files and
   `data/generators/complaints.py` loads them.
+
+## Severity and the safety minimum (measured, 25 December 2026)
+
+- A second open-weight model did not give the same top 3 on any of the four data sets. It
+  shared 2 of 3 on one and 1 of 3 on the other three.
+- The main model often rates one level higher than the second.
+- The safety minimum is fragile. It needs three confirmed level-4 cases, and similar safety
+  messages did not always get the same level. A rare real safety problem can miss it, and a
+  problem that is not about safety can receive it. Each case needs a person's check.
+- The second model ran with its "thinking" step off, to fit its free limit. The comparison
+  is therefore between two set-ups, not only two models.
