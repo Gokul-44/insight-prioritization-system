@@ -3,6 +3,7 @@
 The feedback table holds one row per message. The entity column has the same name in every
 table that describes entities.
 """
+import json
 from pathlib import Path
 
 import yaml
@@ -15,6 +16,19 @@ def load(path: Path) -> dict[str, Lineage]:
     """Read lineage from JSON or YAML (JSON is valid YAML)."""
     items = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     return {item["insight_id"]: Lineage(**item) for item in items}
+
+
+def graph(insight_id: str, lineage: Lineage | None, records: int) -> str:
+    """The path from an insight to its records, as a DOT graph."""
+    if lineage is None:
+        steps = [insight_id, "no lineage given"]
+    else:
+        tables = " + ".join([lineage.source_table] + [join.table for join in lineage.joins])
+        steps = [insight_id, f"filter: {lineage.filter}", f"tables: {tables}",
+                 f"{records} matching records"]
+    nodes = "".join(f"  n{i} [label={json.dumps(text)}];\n" for i, text in enumerate(steps))
+    edges = "".join(f"  n{i} -> n{i + 1};\n" for i in range(len(steps) - 1))
+    return f"digraph lineage {{\n  node [shape=box, style=rounded];\n{nodes}{edges}}}"
 
 
 def matching_query(lineage: Lineage, profile: IndustryProfile) -> str:

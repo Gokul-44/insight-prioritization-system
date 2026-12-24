@@ -3,8 +3,11 @@
 ips examples          score the illustrative cases
 ips data <name>       create or recreate a demo database
 ips score <name>      score a dataset from real SQL
+ips demo              create the databases if needed and open the app
 """
 import argparse
+import subprocess
+import sys
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -13,7 +16,8 @@ import yaml
 
 from ips.config import CONFIG_DIR, load_config
 from ips.contracts import Facts, ScoreResult
-from ips.pipeline import Run, Scored, build_database, run
+from ips.pipeline import (ROOT, Run, Scored, build_database, data_file, datasets, db_file,
+                          run)
 from ips.score import rank, score
 
 LANES = {"problem": "Problems", "positive": "Protect and grow", "verify_first": "Verify first"}
@@ -103,10 +107,20 @@ def show_sql(item: Scored) -> None:
           f"56 days before: {facts.baseline_matched} of {facts.baseline_total}.")
 
 
+def demo(port: int) -> None:
+    for name in datasets():
+        if not db_file(name).exists() and data_file(name, "data", "generators", "{name}.py").exists():
+            print(f"Wrote {build_database(name)}")
+    subprocess.run([sys.executable, "-m", "streamlit", "run", str(ROOT / "app" / "Home.py"),
+                    "--server.port", str(port)], cwd=ROOT, check=False)
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="ips", description="Insight Prioritization System")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("examples", help="score the illustrative cases")
+    opening = commands.add_parser("demo", help="open the app")
+    opening.add_argument("--port", type=int, default=8501)
     make = commands.add_parser("data", help="create or recreate a demo database")
     make.add_argument("name")
     scoring = commands.add_parser("score", help="score a dataset from real SQL")
@@ -118,6 +132,9 @@ def main(argv: list[str] | None = None) -> None:
 
     if args.command == "examples":
         show_examples()
+        return
+    if args.command == "demo":
+        demo(args.port)
         return
     try:
         if args.command == "data":
