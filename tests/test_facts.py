@@ -3,12 +3,14 @@
 As of 2026-12-20 the recent window starts 11-23 and the baseline window starts 09-28.
 """
 import sqlite3
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 
+from ips.config import load_config
 from ips.contracts import IndustryProfile, Insight, Lineage
 from ips.facts import Source
+from ips.score import score
 
 PROFILE = IndustryProfile(
     name="test", currency="XXX", bad_outcome="left",
@@ -152,3 +154,28 @@ def test_missing_concepts_leave_factors_empty(db):
         if name not in ("value", "outcome", "outcome_time")}})
     facts = Source(db, bare).facts_for(INSIGHT, lineage()).facts
     assert facts.value_ratio is None and facts.outcome_rate_matched is None
+
+
+def test_data_without_customers_money_or_ratings_is_still_scored(tmp_path):
+    """Each message is its own entity, as with public complaints."""
+    path = tmp_path / "bare.db"
+    db = sqlite3.connect(path)
+    db.execute("CREATE TABLE notes (note_id INTEGER PRIMARY KEY, written_on TEXT, "
+               "words TEXT, topic TEXT)")
+    start = date(2026, 9, 1)
+    db.executemany("INSERT INTO notes VALUES (?, ?, ?, ?)",
+                   [(i, (start + timedelta(days=i % 100)).isoformat(), f"message {i}",
+                     "fees" if i % 4 == 0 else "other") for i in range(1, 401)])
+    db.commit()
+    db.close()
+    profile = IndustryProfile(name="bare", currency="", concepts={
+        "record_id": "notes.note_id", "entity_id": "notes.note_id",
+        "event_time": "notes.written_on", "text": "notes.words"})
+    line = Lineage(insight_id="B1", source_table="notes", filter="topic = 'fees'",
+                   window={"start": "2026-09-01", "end": "2026-12-09"}, generated_by="test")
+    insight = Insight(insight_id="B1", title="Fees", summary="Fees.", polarity="problem")
+    found = Source(path, profile).facts_for(insight, line)
+    result = score(found.facts, load_config())
+    assert found.facts.matched_entities > 0
+    assert found.facts.value_ratio is None and found.facts.outcome_rate_matched is None
+    assert result.factors.impact is None and result.factors.frequency is not None

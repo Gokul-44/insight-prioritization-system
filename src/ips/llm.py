@@ -12,7 +12,8 @@ from pathlib import Path
 from ips.config import LLMConfig
 
 LOW_TOKENS = 2500  # pause before the next call when fewer than this remain in the minute
-LIMIT_HEADERS = ("limit_requests", "remaining_requests", "limit_tokens", "remaining_tokens")
+LIMIT_HEADERS = ("limit_requests", "remaining_requests", "reset_requests",
+                 "limit_tokens", "remaining_tokens")
 
 
 class LLMError(Exception):

@@ -1,0 +1,38 @@
+{"kind": "severity", "id": "005061935d0037d0a811b4d710ea3123f9ddb86944c94c42da65ae14eb8ff758", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "386205cbb3dcfe1d44e3b5b8023b385d90db2ff5850b9cd11c75ef472c7e2f76", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 4}
+{"kind": "severity", "id": "95e38073b815e71305d576407e87c796e048bc6cb2d181ca02a5014595fe6db2", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "dd2a59c84d8f162eb340cd6f3478715ca40d8908969a72da88e5fb37be633b45", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 4}
+{"kind": "severity", "id": "e8d63d3819d20fd32238852a8b563601f8f6b3332c8bff0a90dcc438bbdcc535", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 4}
+{"kind": "severity", "id": "f1c150d814719dfa55472f81694dfee71f4ac8a2b7e4770fc004c2e3bb32b506", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 4}
+{"kind": "confirm", "id": "386205cbb3dcfe1d44e3b5b8023b385d90db2ff5850b9cd11c75ef472c7e2f76", "model": "openai/gpt-oss-120b", "provider": "groq", "value": true}
+{"kind": "confirm", "id": "dd2a59c84d8f162eb340cd6f3478715ca40d8908969a72da88e5fb37be633b45", "model": "openai/gpt-oss-120b", "provider": "groq", "value": true}
+{"kind": "confirm", "id": "e8d63d3819d20fd32238852a8b563601f8f6b3332c8bff0a90dcc438bbdcc535", "model": "openai/gpt-oss-120b", "provider": "groq", "value": true}
+{"kind": "confirm", "id": "f1c150d814719dfa55472f81694dfee71f4ac8a2b7e4770fc004c2e3bb32b506", "model": "openai/gpt-oss-120b", "provider": "groq", "value": true}
+{"kind": "severity", "id": "03a00390b46d2e1a87584c4305f7cf6926afac37b94af6add54c6a7e516fdd42", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "089102a72a56f9b5d62c046268c6af397e940852f3782d1fc9070431ee2132d3", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "0bd25cb525055cf5424aece7be68e8387e5e6c46b88d76deeee4d6da597b04a4", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "17ee4e762a20ccd607efe33f8123e4b2c712b9b5dd39812a50d9cc9e2e1f57ae", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "1883438436b47a1317dfdae99098466a0b07c1bd9c3991335918ddd3caf33224", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "3c233ddd6ad3d09e29307b07c51fe5fc2bb16bf8c9ed2630007eb7a19d683859", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "5982c47995d8ba9df9f651af66e4ce3a7635c0589f8dbc1c942058959c923676", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "77f66ab4ea60a4ccd013e97f54806a1df6332ebcf2e20230c9de030c3a8aa6e6", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "7fe8f6839daa1c25dbe292a786b8f91ccbb07fc8d9489a32acca662a31c752f9", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "81f97b25cb917131b22db981d8ca2a47ff2dbc76a9fea18369be563ca2d22ecc", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "8911c044a35b1ec8e8430fe19b44235525e1b03bcdaae837d6c5aef0a7625224", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "8e7af262e94576bc4c9fa1fcddc6011d5ae1834b1ed4814f1518cc40f9eea26f", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "9de0b7ac95cd39a6b2d8f7d00dae7d49c84fe778b3e2f8c1ab875495b0fbe3a2", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "a1483aafadfa453a56a4dbede4a0dcc479bad634a25fb77634e69aca6eb20634", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "a9e072e4ca72b817b10de4e218279ffc62f71aa7755968288bdd441594c61698", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "c36f58e95e21367975c72e46bb5c1fb7252d08c160d7ac8fada5601b1359c91c", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "cf62a2e06ccac926b0cac216233cc38faa70358ceda908f5b93f490bad35188e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "d156d85202dd156b651bf4d9fd3b7a81e6e0f269b74136c4743121d4c7f029f5", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "d6b254df1ccd3800eb7e668a4fe9d8d8e98bbe5af690aff7cf075559dfa6eb2e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "d983ffc53943ea2fe11fb63749d2da1f5da348e5eebe9f24d7095d39388c11a3", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "dc551fdb8f2f86fbe10d5c815061220a1ce9aee3db236cc6ee5f1c93983b1af3", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "f8555892ae54438b3b2a5c7bd4e5f1160f82c68a133fb68b646426b5f46ae8b8", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "f8e91ad56ec148134278da7db475576511975af2aa67736b3e2d94dd25a3feaf", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "fe72e89c42f4d85650747d08742674c6e7e4a9c693fdd3c1e8dd47fbfde65122", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "claims", "id": "85879a6db1fed9dd15b557d09c704c193e9811637781ef6745ccd203a396dae7", "model": "openai/gpt-oss-120b", "provider": "groq", "value": [{"metric": "distinct_entities", "value": 240}]}
+{"kind": "action", "id": "85f96955e5f89da0beaaffffd1e4ceb950126f11cbb209ac7a67b9222911e9bd", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Design Team", "action": "Gather user feedback and prototype alternative color palettes for review."}}
+{"kind": "action", "id": "c2d5ca53870a392293aad6f9c9e60d0d107cdc24f1fbb5085ba56ce2b4e0a6ba", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Network Operations", "action": "Investigate activation logs and create a fix for failing eSIM provisioning."}}
+{"kind": "action", "id": "cfb4691c1bacba7c86b1f791a2250c6a796ddf1bda627017a10dd36e87caa1de", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Billing Team", "action": "Audit recent invoices and implement a process to correct duplicate charges."}}
