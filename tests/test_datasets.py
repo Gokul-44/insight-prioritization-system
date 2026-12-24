@@ -3,12 +3,15 @@
 This checks behaviours only. It says nothing about whether the overall order is right:
 that is for the evaluation, against priorities written by a person.
 """
+import json
 import runpy
+import sqlite3
 
 import pytest
 
 from fake_llm import FakeClient
 from ips.config import load_llm_config, load_rubric
+from ips import pipeline
 from ips.pipeline import ROOT, load_profile, run
 from ips.severity import Labeler, LabelStore
 
@@ -81,3 +84,24 @@ def test_no_dataset_needs_engine_changes(planted):
     name, _, _ = planted
     profile = load_profile(name)
     assert profile.notice.startswith("Synthetic") and profile.noun != "entities"
+
+
+def test_the_unseen_industry_matches_what_was_promised_before_the_freeze(tmp_path):
+    """eval/unseen_spec.md, committed before the tag: sizes, noise and claim errors."""
+    build = runpy.run_path(str(pipeline.ROOT / "data" / "generators" / "realestate.py"))
+    database, inputs = tmp_path / "realestate.db", tmp_path / "inputs"
+    build["build"](database, inputs_folder=inputs)
+    with sqlite3.connect(database) as db:
+        assert db.execute("SELECT COUNT(*) FROM bookings").fetchone()[0] == 2500
+        assert db.execute("SELECT COUNT(*) FROM call_notes").fetchone()[0] == 6000
+        columns = [row[1] for row in db.execute("PRAGMA table_info(call_notes)")]
+        notes = db.execute("SELECT topic, note FROM call_notes").fetchall()
+    assert "rating" not in columns
+    parking = [topic for topic, note in notes if "Visitor parking is always full" in note]
+    assert 0.02 < sum(topic != "parking" for topic in parking) / len(parking) < 0.2
+    insights = json.loads((inputs / "insights" / "realestate.json").read_text(encoding="utf-8"))
+    assert 8 <= len(insights) <= 12
+    again = tmp_path / "again.db"
+    build["build"](again)
+    with sqlite3.connect(again) as db:
+        assert db.execute("SELECT topic, note FROM call_notes").fetchall() == notes

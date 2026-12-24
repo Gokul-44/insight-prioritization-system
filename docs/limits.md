@@ -34,3 +34,17 @@ added as a stand-in when no model is available. No weight or anchor changed.
 
 Severity comes from star ratings, which can never say "safety", so the safety floor cannot
 act. Data without ratings goes to "Check before acting".
+
+## The unseen data
+
+- The real estate set was generated after the `scoring-v1` tag, to the list in
+  `eval/unseen_spec.md`. It is still invented, by the same author.
+- It has no star ratings, so without a model or saved answers every insight there goes to
+  "Check before acting".
+
+## Public complaints
+
+- On 14 August 2026 the US Consumer Financial Protection Bureau stopped publishing
+  complaint text in its database. Older text is in its official Narratives Archive.
+- The official site refuses automated downloads, so a person downloads the files and
+  `data/generators/complaints.py` loads them.

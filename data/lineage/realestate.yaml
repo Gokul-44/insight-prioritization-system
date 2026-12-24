@@ -1,0 +1,96 @@
+- insight_id: RE-01
+  source_table: call_notes
+  filter: topic = 'handover_delay'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RE-02
+  source_table: call_notes
+  filter: topic = 'parking'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RE-03
+  source_table: call_notes
+  filter: topic = 'snagging'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RE-04
+  source_table: call_notes
+  filter: topic = 'unsafe_fitting'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RE-05
+  source_table: call_notes
+  filter: topic = 'service_charge'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RE-06
+  source_table: call_notes
+  filter: topic = 'payment_reminder'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RE-07
+  source_table: call_notes
+  filter: topic = 'gym_hours'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RE-08
+  source_table: call_notes
+  filter: topic = 'staff_praise'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RE-09
+  source_table: call_notes
+  filter: topic = 'mortgage_papers'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RE-10
+  source_table: call_notes
+  filter: topic = 'handover_delay' AND channel <> 'email'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RE-11
+  source_table: call_notes
+  filter: topic = 'visit_cancelled'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RE-12
+  source_table: call_notes
+  filter: topic = 'lift_outage'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger

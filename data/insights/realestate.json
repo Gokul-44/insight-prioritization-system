@@ -1,0 +1,121 @@
+[
+  {
+    "insight_id": "RE-01",
+    "title": "Handover dates keep slipping",
+    "summary": "Buyers report that promised handover dates move again and again.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 207
+      }
+    ]
+  },
+  {
+    "insight_id": "RE-02",
+    "title": "Parking allocation is confusing",
+    "summary": "Residents are unsure about their bays and visitor parking.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "share",
+        "value": 0.2
+      }
+    ]
+  },
+  {
+    "insight_id": "RE-03",
+    "title": "Snagging defects are not being fixed",
+    "summary": "Reported defects stay open after handover.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "growth_ratio",
+        "value": 1.3
+      }
+    ]
+  },
+  {
+    "insight_id": "RE-04",
+    "title": "Unsafe fittings reported",
+    "summary": "A few residents report loose railings, exposed wiring or falling panels.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "insight_id": "RE-05",
+    "title": "Service charge statements are unclear",
+    "summary": "Owners ask for a clear breakdown of service charges.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 96
+      }
+    ]
+  },
+  {
+    "insight_id": "RE-06",
+    "title": "Payment reminders feel aggressive",
+    "summary": "Buyers complain about the tone and number of payment reminders.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 130
+      }
+    ]
+  },
+  {
+    "insight_id": "RE-07",
+    "title": "Gym hours are too short",
+    "summary": "Residents want longer gym and pool hours.",
+    "polarity": "problem",
+    "claims": []
+  },
+  {
+    "insight_id": "RE-08",
+    "title": "Advisors and handover staff are praised",
+    "summary": "Clients thank staff for clear and quick help.",
+    "polarity": "positive",
+    "claims": []
+  },
+  {
+    "insight_id": "RE-09",
+    "title": "Mortgage papers go missing",
+    "summary": "Some mortgage approvals stall on missing developer papers.",
+    "polarity": "problem",
+    "claims": []
+  },
+  {
+    "insight_id": "RE-10",
+    "title": "Callers are upset about handover timing",
+    "summary": "Phone and walk-in notes that mention handover delays.",
+    "polarity": "problem",
+    "claims": []
+  },
+  {
+    "insight_id": "RE-11",
+    "title": "Site visits are being cancelled across all projects",
+    "summary": "A very large number of clients had visits cancelled.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 246
+      }
+    ]
+  },
+  {
+    "insight_id": "RE-12",
+    "title": "Lifts keep breaking down",
+    "summary": "218 bookings report lifts out of service.",
+    "polarity": "problem",
+    "claims": []
+  }
+]

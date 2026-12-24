@@ -1,0 +1,147 @@
+# Write your own judgement of each item BEFORE you look at any score.
+# tier:  1 = must be dealt with first    2 = plan for it
+#        3 = keep an eye on it           4 = can be left
+# Fill every "tier:" line. Items are in mixed-up order. Do not open the key folder yet.
+
+- insight_id: RE-11
+  title: Site visits are being cancelled across all projects
+  summary: A very large number of clients had visits cancelled.
+  affected: 41 bookings in 12 weeks, 18 of them in the last 4 weeks
+  worth: their average in booking price is 0.9 times the average of all bookings
+  outcome: 10% of them cancelled afterwards, against 3% of the others
+  some_messages:
+  - Client drove in for a visit that was not in the system...
+  - 'Call: Advisor did not arrive for the viewing!'
+  - Email summary. Snag list raised at inspection is still not fixed...
+  tier:
+
+- insight_id: RE-10
+  title: Callers are upset about handover timing
+  summary: Phone and walk-in notes that mention handover delays.
+  affected: 151 bookings in 12 weeks, 57 of them in the last 4 weeks
+  worth: their average in booking price is 1.0 times the average of all bookings
+  outcome: 6% of them cancelled afterwards, against 3% of the others
+  some_messages:
+  - 'Walk-in: Keys were promised in September, still no confirmed date.'
+  - 'Walk-in: Keys were promised in September, sitll no confirmed date!'
+  - 'Walk-in: Keys were promised in September, still no confirmed date!'
+  tier:
+
+- insight_id: RE-04
+  title: Unsafe fittings reported
+  summary: A few residents report loose railings, exposed wiring or falling panels.
+  affected: 5 bookings in 12 weeks, 1 of them in the last 4 weeks
+  worth: their average in booking price is 1.0 times the average of all bookings
+  outcome: 0% of them cancelled afterwards, against 3% of the others
+  some_messages:
+  - 'Follow-up: Wants to add a family member to the booking.'
+  - 'Follow-up: Balcony railing is loose, client says child could fall!'
+  - Exposed live wire near the bathroom light, client got a shock!
+  tier:
+
+- insight_id: RE-05
+  title: Service charge statements are unclear
+  summary: Owners ask for a clear breakdown of service charges.
+  affected: 96 bookings in 12 weeks, 34 of them in the last 4 weeks
+  worth: their average in booking price is 1.7 times the average of all bookings
+  outcome: 1% of them cancelled afterwards, against 4% of the others
+  some_messages:
+  - Note - Penthouse owner requests audited service charge accounts - pls check
+  - Asked why cooling fees appera separately.
+  - Email summary. Penthouse owner requests audite dservice charge accounts - pls check
+  tier:
+
+- insight_id: RE-12
+  title: Lifts keep breaking down
+  summary: 218 bookings report lifts out of service.
+  affected: 102 bookings in 12 weeks, 38 of them in the last 4 weeks
+  worth: their average in booking price is 1.0 times the average of all bookings
+  outcome: 2% of them cancelled afterwards, against 3% of the others
+  some_messages:
+  - Note - Resident on a high floor had to climb with shopping. Spoke with spouse
+  - Email summary. Elderly parent could notl eave the flat, lift broken. Client was calm...
+  - Confirmed contact details...
+  tier:
+
+- insight_id: RE-02
+  title: Parking allocation is confusing
+  summary: Residents are unsure about their bays and visitor parking.
+  affected: 345 bookings in 12 weeks, 127 of them in the last 4 weeks
+  worth: their average in booking price is 0.9 times the average of all bookings
+  outcome: 1% of them cancelled afterwards, against 4% of the others
+  some_messages:
+  - Note - Visitor parking is always full, buyer asked about rules - pls check
+  - Email summary. Wants to add a family member to the booking!
+  - 'Follow-up: Asked whether a second parking space can be rented.'
+  tier:
+
+- insight_id: RE-03
+  title: Snagging defects are not being fixed
+  summary: Reported defects stay open after handover.
+  affected: 167 bookings in 12 weeks, 84 of them in the last 4 weeks
+  worth: their average in booking price is 1.1 times the average of all bookings
+  outcome: 5% of them cancelled afterwards, against 3% of the others
+  some_messages:
+  - Elderly parent could not leave the flat, lift broken...
+  - Note - Paint patches and damp on bedroom wall.
+  - 'Walk-in: Snag list raised at inspection is still not fixed!'
+  tier:
+
+- insight_id: RE-01
+  title: Handover dates keep slipping
+  summary: Buyers report that promised handover dates move again and again.
+  affected: 180 bookings in 12 weeks, 71 of them in the last 4 weeks
+  worth: their average in booking price is 1.0 times the average of all bookings
+  outcome: 6% of them cancelled afterwards, against 3% of the others
+  some_messages:
+  - Note - Query about community move-in timings. Ticket already open.
+  - Note - Client says they will involve a lawyer if the date moves once more.
+  - 'Walk-in: Keys were promised in September,s till no confirmed date. Client was calm.'
+  tier:
+
+- insight_id: RE-09
+  title: Mortgage papers go missing
+  summary: Some mortgage approvals stall on missing developer papers.
+  affected: 2 bookings in 12 weeks, 0 of them in the last 4 weeks
+  worth: their average in booking price is 1.6 times the average of all bookings
+  outcome: 0% of them cancelled afterwards, against 3% of the others
+  some_messages:
+  - Email summary. Mortgage approval stuck because one certificate was lost...
+  - Note - Mortgage approvals tuck because one certificate was lost.
+  tier:
+
+- insight_id: RE-08
+  title: Advisors and handover staff are praised
+  summary: Clients thank staff for clear and quick help.
+  affected: 203 bookings in 12 weeks, 76 of them in the last 4 weeks
+  worth: their average in booking price is 1.1 times the average of all bookings
+  outcome: 1% of them cancelled afterwards, against 4% of the others
+  some_messages:
+  - Note - Buyer thanked the handover team for quick help. Client was calm
+  - 'Call: Client very happy with how the sales advisor explained everything - pls check'
+  - Note - Client very happy with how the sales advisor explained everything...
+  tier:
+
+- insight_id: RE-07
+  title: Gym hours are too short
+  summary: Residents want longer gym and pool hours.
+  affected: 99 bookings in 12 weeks, 20 of them in the last 4 weeks
+  worth: their average in booking price is 1.0 times the average of all bookings
+  outcome: 1% of them cancelled afterwards, against 4% of the others
+  some_messages:
+  - Asked whether a second parking space can be rented. Client was calm...
+  - 'Call: Gym booking slots are always taken!'
+  - Pool and gym close too early for working people - pls check
+  tier:
+
+- insight_id: RE-06
+  title: Payment reminders feel aggressive
+  summary: Buyers complain about the tone and number of payment reminders.
+  affected: 100 bookings in 12 weeks, 37 of them in the last 4 weeks
+  worth: their average in booking price is 0.7 times the average of all bookings
+  outcome: 13% of them cancelled afterwards, against 3% of the others
+  some_messages:
+  - Buyer cannot keep up with the payment plan and asks for more time. Asked for a manager
+  - Email summary. Client says payment reminder calls are rude and too frequent.
+  - Client unsure which parking bay is allotted
+  tier:

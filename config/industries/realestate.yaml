@@ -1,0 +1,15 @@
+# Mapping confirmed by: test confirmation (written by the assistant; not yet checked by a person)
+name: realestate
+currency: AED
+concepts:
+  record_id: call_notes.note_id
+  event_time: call_notes.called_on
+  text: call_notes.note
+  entity_id: call_notes.booking_id
+  value: bookings.price
+  outcome: bookings.booking_status
+  outcome_time: bookings.cancelled_on
+bad_outcome: cancelled
+notice: Synthetic data made for this demo. Not real buyers or results.
+noun: bookings
+value_label: in booking price
