@@ -45,7 +45,7 @@ unseen data was made.
 ```powershell
 uv run ips score telecom                  # the ranking in the terminal
 uv run ips score telecom --sql TEL-01     # the query behind one insight
-uv run ips add telecom TEL-07 --count 60  # change the database from outside the app
+uv run ips add telecom TEL-06 --count 60  # change the database from outside the app
 uv run ips data telecom                   # put a demo database back to its start
 uv run ips api                            # the ranking as JSON, documented at /docs
 uv run pytest                             # the tests
