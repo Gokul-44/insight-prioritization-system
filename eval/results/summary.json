@@ -1,0 +1,216 @@
+{
+ "made": "2026-12-24T19:46:02+00:00",
+ "commit": "cccf3e1",
+ "scoring_unchanged_since_tag": true,
+ "claims": {
+  "status": "measured",
+  "datasets": [
+   "automotive",
+   "realestate",
+   "retail",
+   "telecom"
+  ],
+  "planted": 10,
+  "precision": 1.0,
+  "recall": 0.9,
+  "caught": [
+   "AUT-08",
+   "AUT-09",
+   "RE-06",
+   "RE-11",
+   "RE-12",
+   "RET-08",
+   "RET-09",
+   "TEL-08",
+   "TEL-09"
+  ],
+  "missed": [
+   "RE-01"
+  ],
+  "false_alarms": []
+ },
+ "severity_agreement": {
+  "status": "not measured",
+  "why": "no message has been labelled yet"
+ },
+ "people_agreement": {
+  "status": "not measured",
+  "why": "needs two or three people ranking cards blind"
+ },
+ "datasets": {
+  "telecom": {
+   "role": "build",
+   "status": "run",
+   "complete": true,
+   "label_sources": {
+    "live": 207,
+    "cached": 51
+   },
+   "insights": 12,
+   "ranking": {
+    "status": "not measured",
+    "why": "tiers not written yet"
+   },
+   "weights": {
+    "compared": 8,
+    "trials": 1000,
+    "top3_kept_share": 1.0,
+    "top3_same_without_factor": {
+     "severity": true,
+     "impact": true,
+     "frequency": true,
+     "trend": false
+    }
+   },
+   "early": {
+    "insight_id": "TEL-01",
+    "growth_starts": "2026-11-23",
+    "share_from_star_ratings": 0.57,
+    "share_without_a_level": 0.0,
+    "ips_top3_from": "2026-11-29",
+    "frequency_top3_from": null,
+    "status": "measured"
+   },
+   "repeat": {
+    "status": "not measured",
+    "why": "not run"
+   },
+   "second_model": {
+    "status": "not measured",
+    "why": "not run"
+   }
+  },
+  "automotive": {
+   "role": "build",
+   "status": "run",
+   "complete": true,
+   "label_sources": {
+    "live": 246,
+    "cached": 16
+   },
+   "insights": 12,
+   "ranking": {
+    "status": "not measured",
+    "why": "tiers not written yet"
+   },
+   "weights": {
+    "compared": 8,
+    "trials": 1000,
+    "top3_kept_share": 1.0,
+    "top3_same_without_factor": {
+     "severity": false,
+     "impact": true,
+     "frequency": true,
+     "trend": true
+    }
+   },
+   "early": {
+    "insight_id": "AUT-01",
+    "growth_starts": "2026-11-23",
+    "share_from_star_ratings": 0.53,
+    "share_without_a_level": 0.0,
+    "ips_top3_from": "already high",
+    "frequency_top3_from": "2026-12-06",
+    "status": "measured"
+   },
+   "repeat": {
+    "status": "not measured",
+    "why": "not run"
+   },
+   "second_model": {
+    "status": "not measured",
+    "why": "not run"
+   }
+  },
+  "retail": {
+   "role": "build",
+   "status": "run",
+   "complete": true,
+   "label_sources": {
+    "live": 246,
+    "cached": 18
+   },
+   "insights": 12,
+   "ranking": {
+    "status": "not measured",
+    "why": "tiers not written yet"
+   },
+   "weights": {
+    "compared": 8,
+    "trials": 1000,
+    "top3_kept_share": 1.0,
+    "top3_same_without_factor": {
+     "severity": false,
+     "impact": true,
+     "frequency": false,
+     "trend": true
+    }
+   },
+   "early": {
+    "insight_id": "RET-01",
+    "growth_starts": "2026-11-23",
+    "share_from_star_ratings": 0.55,
+    "share_without_a_level": 0.0,
+    "ips_top3_from": "already high",
+    "frequency_top3_from": null,
+    "status": "measured"
+   },
+   "repeat": {
+    "status": "not measured",
+    "why": "not run"
+   },
+   "second_model": {
+    "status": "not measured",
+    "why": "not run"
+   }
+  },
+  "realestate": {
+   "role": "unseen",
+   "status": "run",
+   "complete": true,
+   "label_sources": {
+    "live": 236,
+    "cached": 21
+   },
+   "insights": 12,
+   "ranking": {
+    "status": "not measured",
+    "why": "tiers not written yet"
+   },
+   "weights": {
+    "compared": 9,
+    "trials": 1000,
+    "top3_kept_share": 1.0,
+    "top3_same_without_factor": {
+     "severity": false,
+     "impact": true,
+     "frequency": true,
+     "trend": true
+    }
+   },
+   "early": {
+    "insight_id": "RE-03",
+    "growth_starts": "2026-10-12",
+    "share_from_star_ratings": 0.0,
+    "share_without_a_level": 0.53,
+    "ips_top3_from": null,
+    "frequency_top3_from": null,
+    "status": "not measured",
+    "why": "most past-week messages have no severity level"
+   },
+   "repeat": {
+    "status": "not measured",
+    "why": "not run"
+   },
+   "second_model": {
+    "status": "not measured",
+    "why": "not run"
+   }
+  },
+  "complaints": {
+   "role": "public",
+   "status": "not run"
+  }
+ },
+ "past_week_note": "Money values without their own date are today's values in past weeks. AUT-11 and RET-11 are left out of past-week results."
+}

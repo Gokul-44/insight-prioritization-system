@@ -1,0 +1,413 @@
+{
+ "made": "2026-12-24T19:44:54+00:00",
+ "commit": "cccf3e1",
+ "scoring_unchanged_since_tag": true,
+ "model": "openai/gpt-oss-120b",
+ "complete": true,
+ "calls": 6,
+ "failed_calls": 1,
+ "tokens": 6152,
+ "cost_usd_at_list_price": 0.003021,
+ "labels": {
+  "5dceb285": {
+   "level": 1,
+   "source": "live"
+  },
+  "3f27fbd4": {
+   "level": 4,
+   "source": "live"
+  },
+  "ed9bed1e": {
+   "level": 0,
+   "source": "live"
+  },
+  "da7a806c": {
+   "level": 2,
+   "source": "live"
+  },
+  "f8bbd3da": {
+   "level": 1,
+   "source": "live"
+  },
+  "67f140f7": {
+   "level": 1,
+   "source": "live"
+  },
+  "4193a13a": {
+   "level": 4,
+   "source": "live"
+  },
+  "cebd1589": {
+   "level": 3,
+   "source": "live"
+  },
+  "61cf1f4f": {
+   "level": 1,
+   "source": "live"
+  },
+  "4738f18b": {
+   "level": 1,
+   "source": "live"
+  },
+  "7ee847cd": {
+   "level": 1,
+   "source": "live"
+  },
+  "39f0b760": {
+   "level": 1,
+   "source": "live"
+  },
+  "fb01e70d": {
+   "level": 4,
+   "source": "live"
+  },
+  "43e5b135": {
+   "level": 1,
+   "source": "live"
+  },
+  "37dd9770": {
+   "level": 3,
+   "source": "live"
+  },
+  "a237fa3e": {
+   "level": 1,
+   "source": "cached"
+  },
+  "d4bbd1de": {
+   "level": 3,
+   "source": "live"
+  },
+  "4c6ee134": {
+   "level": 0,
+   "source": "live"
+  },
+  "4f6bd53a": {
+   "level": 4,
+   "source": "live"
+  },
+  "4db92dbc": {
+   "level": 0,
+   "source": "cached"
+  },
+  "6622946a": {
+   "level": 1,
+   "source": "live"
+  },
+  "bf2f626d": {
+   "level": 3,
+   "source": "live"
+  },
+  "0af6386f": {
+   "level": 4,
+   "source": "live"
+  },
+  "980d8ad4": {
+   "level": 4,
+   "source": "live"
+  },
+  "a7fd4f4d": {
+   "level": 1,
+   "source": "live"
+  },
+  "6adee233": {
+   "level": 0,
+   "source": "live"
+  },
+  "1dc98045": {
+   "level": 2,
+   "source": "cached"
+  },
+  "8b608767": {
+   "level": 4,
+   "source": "live"
+  },
+  "8afddb9a": {
+   "level": 1,
+   "source": "live"
+  },
+  "9336ecb5": {
+   "level": 2,
+   "source": "live"
+  },
+  "43c88948": {
+   "level": 1,
+   "source": "live"
+  },
+  "c949ba69": {
+   "level": 2,
+   "source": "live"
+  },
+  "9a47ebed": {
+   "level": 3,
+   "source": "cached"
+  },
+  "1091fba8": {
+   "level": 0,
+   "source": "live"
+  },
+  "d9f57e51": {
+   "level": 3,
+   "source": "cached"
+  },
+  "da88cf7a": {
+   "level": 3,
+   "source": "cached"
+  },
+  "1c58bda8": {
+   "level": 1,
+   "source": "live"
+  },
+  "53e73c1f": {
+   "level": 3,
+   "source": "cached"
+  },
+  "38b57937": {
+   "level": 1,
+   "source": "live"
+  },
+  "bb257543": {
+   "level": 4,
+   "source": "cached"
+  },
+  "44c601ca": {
+   "level": 1,
+   "source": "live"
+  },
+  "025c5ed7": {
+   "level": 1,
+   "source": "cached"
+  },
+  "f0f3dc86": {
+   "level": 1,
+   "source": "cached"
+  },
+  "3f01a372": {
+   "level": 3,
+   "source": "live"
+  },
+  "b5380db1": {
+   "level": 1,
+   "source": "live"
+  },
+  "1264fffb": {
+   "level": 1,
+   "source": "live"
+  },
+  "cbc830af": {
+   "level": 2,
+   "source": "live"
+  },
+  "8b053193": {
+   "level": 1,
+   "source": "live"
+  },
+  "a8a180a7": {
+   "level": 3,
+   "source": "live"
+  },
+  "549ff4a5": {
+   "level": 0,
+   "source": "live"
+  },
+  "590af99e": {
+   "level": 1,
+   "source": "live"
+  },
+  "e09e2345": {
+   "level": 2,
+   "source": "live"
+  },
+  "368a6b22": {
+   "level": 2,
+   "source": "cached"
+  },
+  "5a23e1b1": {
+   "level": 2,
+   "source": "live"
+  },
+  "d5969758": {
+   "level": 0,
+   "source": "live"
+  },
+  "88ce2860": {
+   "level": 1,
+   "source": "live"
+  },
+  "e33d286f": {
+   "level": 3,
+   "source": "cached"
+  },
+  "b4cb089c": {
+   "level": 0,
+   "source": "live"
+  },
+  "ddbbf22a": {
+   "level": 2,
+   "source": "live"
+  },
+  "74705241": {
+   "level": 2,
+   "source": "cached"
+  },
+  "098b4ee3": {
+   "level": 0,
+   "source": "live"
+  },
+  "fc092a6a": {
+   "level": 3,
+   "source": "live"
+  },
+  "a89fe0aa": {
+   "level": 3,
+   "source": "live"
+  },
+  "5cb885ea": {
+   "level": 3,
+   "source": "live"
+  },
+  "644f1012": {
+   "level": 1,
+   "source": "live"
+  },
+  "2ac52ae8": {
+   "level": 0,
+   "source": "live"
+  },
+  "06e56cf7": {
+   "level": 3,
+   "source": "live"
+  },
+  "d34b84db": {
+   "level": 3,
+   "source": "live"
+  },
+  "1809f551": {
+   "level": 4,
+   "source": "live"
+  },
+  "e9590cce": {
+   "level": 3,
+   "source": "live"
+  },
+  "efee4a4c": {
+   "level": 1,
+   "source": "live"
+  },
+  "0b7f5228": {
+   "level": 0,
+   "source": "live"
+  },
+  "6f223d3e": {
+   "level": 1,
+   "source": "live"
+  },
+  "c7e4edf1": {
+   "level": 3,
+   "source": "cached"
+  },
+  "74c1d810": {
+   "level": 3,
+   "source": "live"
+  },
+  "2130d430": {
+   "level": 2,
+   "source": "live"
+  },
+  "eae856c9": {
+   "level": 2,
+   "source": "live"
+  },
+  "b9da4dca": {
+   "level": 1,
+   "source": "live"
+  },
+  "65178e08": {
+   "level": 1,
+   "source": "live"
+  },
+  "11acc74c": {
+   "level": 0,
+   "source": "live"
+  },
+  "326f94a5": {
+   "level": 3,
+   "source": "live"
+  },
+  "b9578877": {
+   "level": 3,
+   "source": "cached"
+  },
+  "f08350d5": {
+   "level": 1,
+   "source": "live"
+  },
+  "9fbe03de": {
+   "level": 3,
+   "source": "cached"
+  },
+  "eee03a54": {
+   "level": 3,
+   "source": "live"
+  },
+  "d0692918": {
+   "level": 0,
+   "source": "live"
+  },
+  "770276e8": {
+   "level": 3,
+   "source": "live"
+  },
+  "a7cd4149": {
+   "level": 2,
+   "source": "live"
+  },
+  "68fb8a65": {
+   "level": 1,
+   "source": "cached"
+  },
+  "cc3e9ba0": {
+   "level": 1,
+   "source": "live"
+  },
+  "9e93deda": {
+   "level": 3,
+   "source": "live"
+  },
+  "0a8c1c6b": {
+   "level": 1,
+   "source": "live"
+  },
+  "98b19f3a": {
+   "level": 4,
+   "source": "live"
+  },
+  "53f6cabd": {
+   "level": 1,
+   "source": "live"
+  },
+  "f4d21dbb": {
+   "level": 3,
+   "source": "live"
+  },
+  "ed4ad1d9": {
+   "level": 1,
+   "source": "live"
+  },
+  "c4dd7cd3": {
+   "level": 1,
+   "source": "live"
+  },
+  "1e3bbc69": {
+   "level": 1,
+   "source": "live"
+  },
+  "89a3bebf": {
+   "level": 2,
+   "source": "live"
+  },
+  "dce2aef9": {
+   "level": 4,
+   "source": "live"
+  }
+ }
+}

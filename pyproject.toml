@@ -4,18 +4,23 @@ version = "0.1.0"
 description = "Insight Prioritization System"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "fastapi>=0.168.4",
     "numpy>=2",
     "pydantic>=2.7",
     "pyyaml>=6",
     "sqlglot>=25",
     "streamlit>=1.50",
+    "uvicorn>=0.58.0",
 ]
 
 [project.scripts]
 ips = "ips.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=8",
+]
 
 [build-system]
 requires = ["uv_build>=0.13,<0.14"]

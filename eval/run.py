@@ -167,10 +167,13 @@ def client(cfg=None) -> Client:
 
 
 def second_config():
+    """The free tier allows this model 1,000 output tokens a minute, so it does not "think"
+    first and asks for less room. Its short waits are retried more often."""
     cfg = load_llm_config()
-    groq = cfg.providers[0].model_copy(update={"extra": {"reasoning_format": "hidden"}})
-    return cfg.model_copy(update={"model": SECOND_MODEL, "providers": [groq],
-                                  "price_per_million_tokens": {"input": 0.80, "output": 4.00}})
+    return cfg.model_copy(update={
+        "model": SECOND_MODEL, "providers": [cfg.providers[0]], "reasoning_effort": "none",
+        "max_completion_tokens": 900, "max_retries": 8,
+        "price_per_million_tokens": {"input": 0.80, "output": 4.00}})
 
 
 # --- commands that may call the model -------------------------------------------------------

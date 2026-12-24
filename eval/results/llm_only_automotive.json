@@ -1,0 +1,24 @@
+{
+ "made": "2026-12-24T19:43:43+00:00",
+ "commit": "cccf3e1",
+ "scoring_unchanged_since_tag": true,
+ "model": "openai/gpt-oss-120b",
+ "calls": 1,
+ "failed_calls": 0,
+ "tokens": 897,
+ "cost_usd_at_list_price": 0.000424,
+ "priorities": {
+  "AUT-01": 75,
+  "AUT-02": 80,
+  "AUT-03": 30,
+  "AUT-04": 100,
+  "AUT-05": 20,
+  "AUT-06": 35,
+  "AUT-07": 40,
+  "AUT-08": 95,
+  "AUT-09": 90,
+  "AUT-10": 70,
+  "AUT-11": 85,
+  "AUT-12": 15
+ }
+}

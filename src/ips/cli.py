@@ -4,10 +4,12 @@ ips examples          score the illustrative cases
 ips data <name>       create or recreate a demo database
 ips score <name>      score a dataset from real SQL
 ips demo              create the databases if needed and open the app
+ips api               serve the ranking as JSON
+ips add <name> <id>   add complaints from outside the app and show what changed
 """
 import argparse
 import json
-import subprocess
+import os
 import sys
 from collections import Counter
 from datetime import date
@@ -123,8 +125,14 @@ def demo(port: int) -> None:
     for name in datasets():
         if not db_file(name).exists() and data_file(name, "data", "generators", "{name}.py").exists():
             print(f"Wrote {build_database(name)}")
-    subprocess.run([sys.executable, "-m", "streamlit", "run", str(ROOT / "app" / "Home.py"),
-                    "--server.port", str(port)], cwd=ROOT, check=False)
+    # load the slow libraries before the server starts, so the first page does not wait for them
+    print("Loading...")
+    import altair  # noqa: F401
+    import pandas  # noqa: F401
+    from streamlit.web import cli as streamlit_cli
+    os.chdir(ROOT)  # the app's settings file is read from here
+    sys.argv = ["streamlit", "run", str(ROOT / "app" / "Home.py"), "--server.port", str(port)]
+    streamlit_cli.main()
 
 
 def add(args) -> None:
@@ -144,6 +152,8 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="ips", description="Insight Prioritization System")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("examples", help="score the illustrative cases")
+    serving = commands.add_parser("api", help="serve the ranking as JSON")
+    serving.add_argument("--port", type=int, default=8000)
     adding = commands.add_parser("add", help="add complaints to a database, from outside the app")
     adding.add_argument("name")
     adding.add_argument("insight", help="copy the kind of record behind this insight")
@@ -168,6 +178,10 @@ def main(argv: list[str] | None = None) -> None:
         return
     if args.command == "demo":
         demo(args.port)
+        return
+    if args.command == "api":
+        import uvicorn
+        uvicorn.run("ips.api:app", host="localhost", port=args.port)
         return
     if args.command == "add":
         try:

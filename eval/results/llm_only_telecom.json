@@ -1,0 +1,24 @@
+{
+ "made": "2026-12-24T19:43:41+00:00",
+ "commit": "cccf3e1",
+ "scoring_unchanged_since_tag": true,
+ "model": "openai/gpt-oss-120b",
+ "calls": 1,
+ "failed_calls": 0,
+ "tokens": 883,
+ "cost_usd_at_list_price": 0.000407,
+ "priorities": {
+  "TEL-01": 90,
+  "TEL-02": 95,
+  "TEL-03": 30,
+  "TEL-04": 98,
+  "TEL-05": 20,
+  "TEL-06": 85,
+  "TEL-07": 92,
+  "TEL-08": 88,
+  "TEL-09": 50,
+  "TEL-10": 96,
+  "TEL-11": 80,
+  "TEL-12": 10
+ }
+}
