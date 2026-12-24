@@ -17,6 +17,42 @@ def _each(datasets: dict, part: str) -> dict:
             if d.get("status") == "run" and d[part].get("status") != NOT_MEASURED}
 
 
+def _joined(names: list[str]) -> str:
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def notes(summary: dict) -> list[str]:
+    """What was left out and who judged: read from the saved results, never assumed."""
+    datasets = summary["datasets"]
+    said = []
+    if any(d["role"] == "public" and d.get("status") != "run" for d in datasets.values()):
+        said.append("The real public complaints were not loaded, so nothing here was tested "
+                    "on real text.")
+
+    def split(role: str) -> tuple[list[str], list[str]]:
+        names = [n for n, d in datasets.items() if d["role"] == role and d.get("status") == "run"]
+        rated = [n for n in names if datasets[n]["ranking"].get("status") == "measured"]
+        return rated, [n for n in names if n not in rated]
+
+    _, blank = split("build")
+    if blank:
+        said.append(f"Priority sheets left blank on purpose: {_joined(blank)}.")
+    rated, waiting = split("unseen")
+    if rated:
+        said.append(f"One person rated the priorities for {_joined(rated)}. That is one opinion, "
+                    "not a proven correct answer.")
+    if waiting:
+        said.append(f"The priority sheet for {_joined(waiting)} is not filled in, so ranking "
+                    "quality is not measured there.")
+    labels = summary["severity_agreement"]
+    if labels["status"] == NOT_MEASURED:
+        said.append("The message sheet is not filled in, so the severity labels are not checked "
+                    "against a person.")
+    else:
+        said.append(f"One person labelled {labels['labelled']} messages.")
+    return said
+
+
 def headline(summary: dict) -> list[dict]:
     datasets = summary["datasets"]
     ran = {name: d for name, d in datasets.items() if d.get("status") == "run"}
@@ -75,7 +111,8 @@ def headline(summary: dict) -> list[dict]:
                          f" false alarms: {len(claims['false_alarms'])}",
                          "met" if claims["recall"] == 1 else "not met"))
 
-    repeats = {n: r for n, r in _each(datasets, "repeat").items() if "label_agreement" in r}
+    saved = _each(datasets, "repeat")  # every saved fresh run, even a single one
+    repeats = {n: r for n, r in saved.items() if "label_agreement" in r}
     target = "Labels 95%, score moves 2 points or less, same top 3"
     if repeats:
         text = "; ".join(
@@ -87,6 +124,10 @@ def headline(summary: dict) -> list[dict]:
         partial = any(r["runs"] < 5 for r in repeats.values()) or len(repeats) < len(ran)
         rows.append(_row("Consistent?", target, text,
                          "not met" if not met else "partial" if partial else "met"))
+    elif saved:
+        text = "; ".join(f"{n}: {r['runs']} of 5 runs saved, nothing to compare yet"
+                         for n, r in saved.items())
+        rows.append(_row("Consistent?", target, text, "partial"))
     else:
         rows.append(_missing("Consistent?", target, "no repeat runs"))
 
@@ -117,10 +158,14 @@ def headline(summary: dict) -> list[dict]:
     else:
         rows.append(_missing("Each part useful?", "Report only", "no saved runs"))
 
-    if repeats:
-        text = "; ".join(f"{n}: {min(r['seconds']):.0f} to {max(r['seconds']):.0f} s, "
-                         f"{max(r['calls'])} calls, USD {max(r['cost_usd_at_list_price']):.3f}"
-                         for n, r in repeats.items())
+    if saved:
+        def timed(r: dict) -> str:
+            low, high = min(r["seconds"]), max(r["seconds"])
+            seconds = f"{low:.0f} s" if r["runs"] == 1 else f"{low:.0f} to {high:.0f} s"
+            return (f"{r['runs']} fresh run{'' if r['runs'] == 1 else 's'}, {seconds}, up to "
+                    f"{max(r['calls'])} calls, USD {max(r['cost_usd_at_list_price']):.4f}")
+
+        text = "; ".join(f"{n}: {timed(r)}" for n, r in saved.items())
         rows.append(_row("Practical?", "Report only", text, "reported"))
     else:
         rows.append(_missing("Practical?", "Report only", "no fresh timed runs"))

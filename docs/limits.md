@@ -69,3 +69,14 @@ act. Data without ratings goes to "Check before acting".
   problem that is not about safety can receive it. Each case needs a person's check.
 - The second model ran with its "thinking" step off, to fit its free limit. The comparison
   is therefore between two set-ups, not only two models.
+
+## What was rated and what was not (25 December 2026)
+
+- At most one person rates items in this project. No second or third person has ranked
+  anything, so agreement between people is not measured.
+- The telecom, automotive and retail priority sheets were left blank on purpose.
+- The real estate priority sheet and the 100-message sheet are not filled in, so ranking
+  quality and severity agreement are not measured.
+- The public bank complaints were not loaded. Nothing has been tested on real text.
+- The repeat test has 1 of 5 fresh runs saved, on telecom only. One run has nothing to be
+  compared with, so consistency across fresh runs is not measured.

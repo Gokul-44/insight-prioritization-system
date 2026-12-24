@@ -1,6 +1,6 @@
 {
- "made": "2026-12-24T20:05:01+00:00",
- "commit": "bb662f1",
+ "made": "2026-12-24T21:26:55+00:00",
+ "commit": "2d3044f",
  "scoring_unchanged_since_tag": true,
  "claims": {
   "status": "measured",
@@ -72,8 +72,21 @@
     "status": "measured"
    },
    "repeat": {
-    "status": "not measured",
-    "why": "not run"
+    "runs": 1,
+    "planned": 5,
+    "status": "partial",
+    "seconds": [
+     58.4
+    ],
+    "calls": [
+     14
+    ],
+    "tokens": [
+     14406
+    ],
+    "cost_usd_at_list_price": [
+     0.006543
+    ]
    },
    "second_model": {
     "status": "measured",

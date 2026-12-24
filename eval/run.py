@@ -449,8 +449,11 @@ def repeat_measure(name: str) -> dict | None:
     if not runs:
         return None
     made = {"runs": len(runs), "planned": 5,
-            "status": "measured" if len(runs) >= 5 else "partial" if len(runs) > 1 else "not measured"}
-    if len(runs) < 2:
+            "status": "measured" if len(runs) >= 5 else "partial",
+            "seconds": [r["seconds"] for r in runs], "calls": [r["calls"] for r in runs],
+            "tokens": [r["tokens"] for r in runs],
+            "cost_usd_at_list_price": [r["cost_usd_at_list_price"] for r in runs]}
+    if len(runs) < 2:  # nothing to compare one run with
         return made
     labels = [{(i["insight_id"], k): v for i in r["insights"] for k, v in i["labels"].items()}
               for r in runs]
@@ -460,10 +463,7 @@ def repeat_measure(name: str) -> dict | None:
     made.update(label_agreement=sum(same) / len(same), labels_compared=len(same),
                 max_score_change=round(max(max(s[k] for s in scores) - min(s[k] for s in scores)
                                            for k in scores[0]), 2),
-                same_top3=len(tops) == 1,
-                seconds=[r["seconds"] for r in runs], calls=[r["calls"] for r in runs],
-                tokens=[r["tokens"] for r in runs],
-                cost_usd_at_list_price=[r["cost_usd_at_list_price"] for r in runs])
+                same_top3=len(tops) == 1)
     return made
 
 

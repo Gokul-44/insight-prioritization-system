@@ -38,7 +38,7 @@ or more customers have confirmed safety cases, it stays high, and the screen sti
 claim does not match.
 
 **Are the severity labels right?**
-*Not measured* until a person has labelled the 100-message sheet.
+*Not measured.* The sheet of 100 messages is not filled in.
 
 **Would another model give the same ranking?**
 No, not reliably. *Measured:* a second open-weight model shared only 1 or 2 of the top 3 on
@@ -49,8 +49,8 @@ labels, and a person confirming every safety case.
 
 **Does it give the same answer every time?**
 Saved model answers make a re-run identical. Without them, the same model may differ a
-little. The five-run repeat test is in the Trust report; if it says partial or not measured,
-it has not been completed.
+little. The test for that is five fresh runs. Only 1 of 5 is saved, so it is partial and
+there is nothing to compare yet.
 
 **What if the lineage filter is wrong?**
 If it matches nothing, or every listed record is missing, the insight is held back. If only
@@ -70,8 +70,9 @@ was scored with no change to the scoring code. How good its ranking is stays *no
 until its tiers are written.
 
 **Was it tested on real data?**
-The loader for public complaints is built and tested with invented rows. Real complaint text
-must be downloaded by hand, because the official site refuses automated downloads.
+No. The loader for public complaints is built and tested with invented rows, but no real
+complaints were loaded. They must be downloaded by hand, because the official site refuses
+automated downloads.
 
 **Data without money, ratings or outcomes?**
 Missing factors are left out and confidence is lowered. Nothing is filled in by guessing.
@@ -100,6 +101,21 @@ Nothing on the free tier. Each run's tokens and list-price cost are on the Run r
 **Which models?**
 `openai/gpt-oss-120b` (open weights, Apache 2.0). The second opinion in the Trust report is
 `qwen/qwen3.8-27b`, also open weights.
+
+## Poor or missing results: what to say
+
+| Result | A short, honest answer |
+|---|---|
+| 9 of 10 false claims caught | "It missed one claim that was 15% off. I had accepted up to 20% before freezing the rules, and I did not change that afterwards." |
+| A second model did not give the same top 3 | "Today the ranking depends on which model reads the messages. That is the weakest part." |
+| The safety minimum is fragile | "It needs three confirmed safety cases, and similar messages do not always get the same level. A person has to check safety cases." |
+| Ranking quality not measured | "I cannot say the ranking is right. The priority sheets are not filled in." |
+| Severity labels not measured | "Nobody has checked the model's labels against a person's." |
+| Repeat test partial | "Saved answers repeat exactly. Only one fresh run of five is saved, so I do not claim more." |
+| Real complaints not loaded | "It has not been tested on real text." |
+| Three priority sheets left blank | "I left telecom, automotive and retail blank on purpose. I built with those sets, so ratings on them would be weak evidence." |
+| Only one person rates | "At most it is one person's opinion, not a proven correct answer." |
+| Spots growth early | "In the three invented build sets it was earlier than counting, or already had the problem high. That shows behaviour, not accuracy, and about half of the past severity levels come from star ratings. Real estate: not measured." |
 
 ## What would you do next?
 

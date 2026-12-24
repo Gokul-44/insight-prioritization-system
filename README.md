@@ -77,6 +77,20 @@ saved in `eval/results/`, and the Trust report screen is built from those files 
 `uv run python eval/run.py --help` lists the steps; each one that calls the model checks the
 free daily limit first.
 
+Where it stands on 25 December 2026:
+
+| Test | Result |
+|---|---|
+| Weights changed by up to 25%, 1,000 times | Met: top 3 kept in 100% of trials on all four data sets |
+| Planted false claims | Not met: 9 of 10 caught, no false alarms |
+| Second open-weight model gives the same top 3 | Not met: 2 of 3 shared on one data set, 1 of 3 on the other three |
+| Five fresh runs give the same result | Partial: 1 of 5 saved, nothing to compare yet |
+| Ranking quality, severity agreement, agreement between people | Not measured |
+
+The telecom, automotive and retail priority sheets were left blank on purpose. The real estate
+and message sheets are not filled in. At most one person rates items. The public bank
+complaints were not loaded.
+
 ## Limits
 
 - Mostly invented data, written by the same person as the rules.

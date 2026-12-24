@@ -4,7 +4,7 @@ import json
 import streamlit as st
 
 from ips import pipeline
-from ips.trust import headline
+from ips.trust import headline, notes
 
 ROLES = {"build": "used while building", "unseen": "made after the rules were frozen",
          "public": "real public complaints"}
@@ -26,6 +26,8 @@ st.caption(f"Saved {summary['made'][:16].replace('T', ' ')} UTC at version {summ
            + ("Scoring rules are unchanged since they were frozen."
               if summary["scoring_unchanged_since_tag"]
               else "**Scoring rules changed after the freeze.**"))
+
+st.info("\n".join(f"- {note}" for note in notes(summary)))
 
 st.subheader("Targets and results")
 rows = headline(summary)

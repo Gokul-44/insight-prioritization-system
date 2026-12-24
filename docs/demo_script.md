@@ -1,7 +1,7 @@
 # 10-minute demo
 
-> Write your tier sheets (`eval/truth/how_to_label.md`) **before** reading this: it says
-> what the screens show.
+> If you still mean to fill in the real estate sheet (`eval/truth/how_to_label.md`), do it
+> **before** reading this or opening the app.
 
 ## The day before
 
@@ -13,7 +13,9 @@
    was not checked by a person.
 4. Run `uv run python eval/run.py estimate`. The last line shows how many model requests
    are available. Keep at least 20.
-5. Record the backup video (steps at the end).
+5. Run `uv run python eval/run.py report`, so the Trust report shows every saved run. Then
+   read its "Consistent?" row, because you will be asked about it.
+6. Record the backup video (steps at the end).
 
 ## Just before
 
@@ -33,7 +35,7 @@
 | 6:30 | Live lab | "What if: weights", move "How bad it is", press "Try these weights" | "The weights are a business judgement. You can see what changes if you disagree." |
 | 7:00 | Time machine | Pick "eSIM activation is failing" | "This re-scores past weeks from the messages dated up to each week, against simple counting. Older weeks lean on star ratings." |
 | 8:00 | Sidebar: `realestate` | Home, then "New data", choose `realestate`, "Propose a mapping" (uses one model request) | "A new industry: the columns are proposed and checked, and a person confirms them. The scoring code did not change." |
-| 9:00 | Trust report | Read the one "met" row, the two "not met" rows and one "not measured" row | "Here is what is proven, what failed and what is not measured yet." |
+| 9:00 | Trust report | Read the notes at the top, then the one "met" row, the two "not met" rows and the "Consistent?" row | "Here is what is proven, what failed and what is not measured yet." |
 
 Afterwards: `uv run ips data telecom`.
 
