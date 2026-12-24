@@ -87,8 +87,11 @@ def load_insights(path: Path) -> list[Insight]:
 
 
 def load_inputs(name: str) -> tuple[list[Insight], dict[str, Lineage]]:
+    lines = data_file(name, "data", "lineage", "{name}.yaml")
+    if not lines.exists():
+        lines = lines.with_suffix(".json")
     return (load_insights(data_file(name, "data", "insights", "{name}.json")),
-            load_lineage(data_file(name, "data", "lineage", "{name}.yaml")))
+            load_lineage(lines))
 
 
 def build_database(name: str, db: Path | None = None) -> Path:

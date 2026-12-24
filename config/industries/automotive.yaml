@@ -1,0 +1,16 @@
+name: automotive
+currency: USD
+noun: vehicles
+value_label: in vehicle sales
+notice: Synthetic data made for this demo. Not real owners or results.
+concepts:  # concept: table.column
+  record_id: feedback.feedback_id
+  event_time: feedback.created_on
+  text: feedback.comment
+  rating: feedback.rating
+  entity_id: vehicles.vehicle_id
+  value: vehicles.sale_price
+  outcome: vehicles.service_status
+  outcome_time: vehicles.lapsed_on
+bad_outcome: lapsed
+extra_tables: [warranty_claims]

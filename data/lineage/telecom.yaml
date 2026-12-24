@@ -1,38 +1,98 @@
-# Where each insight came from: table, filter and period. IPS checks these, it does not trust them.
 - insight_id: TEL-01
   source_table: interactions
   filter: category = 'esim_activation'
-  window: {start: 2026-09-28, end: 2026-12-20}
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
   generated_by: topic-tagger
 - insight_id: TEL-02
   source_table: interactions
   filter: category = 'double_charge'
-  window: {start: 2026-09-28, end: 2026-12-20}
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
   generated_by: topic-tagger
 - insight_id: TEL-03
   source_table: interactions
   filter: category = 'app_colour'
-  window: {start: 2026-09-28, end: 2026-12-20}
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
   generated_by: topic-tagger
 - insight_id: TEL-04
   source_table: interactions
   filter: category = 'router_overheating'
-  window: {start: 2026-09-28, end: 2026-12-20}
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
   generated_by: topic-tagger
 - insight_id: TEL-05
   source_table: interactions
-  joins:
-    - {table: customers, "on": "interactions.customer_id = customers.customer_id"}
   filter: interactions.category = 'speed_praise' AND customers.plan LIKE '5G%'
-  window: {start: 2026-09-28, end: 2026-12-20}
+  joins:
+  - table: customers
+    'on': interactions.customer_id = customers.customer_id
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
   generated_by: topic-tagger
 - insight_id: TEL-06
   source_table: interactions
   filter: category = 'roaming_pack'
-  window: {start: 2026-09-28, end: 2026-12-20}
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
   generated_by: topic-tagger
 - insight_id: TEL-07
   source_table: interactions
   filter: category = 'call_drops'
-  window: {start: 2026-09-28, end: 2026-12-20}
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: TEL-08
+  source_table: interactions
+  filter: category = 'recharge_failure'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: TEL-09
+  source_table: interactions
+  filter: category = 'store_wait'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: TEL-10
+  source_table: interactions
+  filter: category = 'double_charge' AND rating <= 2
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: TEL-11
+  source_table: interactions
+  filter: category = 'indoor_coverage'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: TEL-12
+  source_table: interactions
+  filter: category = 'staff_praise'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
   generated_by: topic-tagger

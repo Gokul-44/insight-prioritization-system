@@ -1,0 +1,134 @@
+[
+  {
+    "insight_id": "RET-01",
+    "title": "Checkout is failing in the app",
+    "summary": "Shoppers cannot complete payment in the app.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 320
+      },
+      {
+        "metric": "growth_ratio",
+        "value": 3.2
+      }
+    ]
+  },
+  {
+    "insight_id": "RET-02",
+    "title": "Deliveries are arriving late",
+    "summary": "Shoppers report late and rescheduled deliveries.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 500
+      },
+      {
+        "metric": "share",
+        "value": 0.16
+      }
+    ]
+  },
+  {
+    "insight_id": "RET-03",
+    "title": "The new packaging is seen as dull",
+    "summary": "Shoppers comment that packaging looks plain.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 590
+      }
+    ]
+  },
+  {
+    "insight_id": "RET-04",
+    "title": "Kettles are sparking",
+    "summary": "A few shoppers report sparks, smoke or shocks from a kettle.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 9
+      }
+    ]
+  },
+  {
+    "insight_id": "RET-05",
+    "title": "Product quality wins repeat buyers",
+    "summary": "Shoppers praise build quality.",
+    "polarity": "positive",
+    "claims": [
+      {
+        "metric": "share",
+        "value": 0.1
+      }
+    ]
+  },
+  {
+    "insight_id": "RET-06",
+    "title": "Gift card balances vanish",
+    "summary": "Some shoppers report missing gift card balances.",
+    "polarity": "problem",
+    "claims": []
+  },
+  {
+    "insight_id": "RET-07",
+    "title": "Size chart is misleading",
+    "summary": "Shoppers say clothes do not fit as the chart suggests.",
+    "polarity": "problem",
+    "claims": []
+  },
+  {
+    "insight_id": "RET-08",
+    "title": "Items arrive damaged",
+    "summary": "Shoppers receive cracked, dented or broken goods.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 291
+      }
+    ]
+  },
+  {
+    "insight_id": "RET-09",
+    "title": "Refund delays have tripled",
+    "summary": "Complaints about slow refunds have tripled in a month.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "growth_ratio",
+        "value": 3.0
+      }
+    ]
+  },
+  {
+    "insight_id": "RET-10",
+    "title": "Late deliveries are upsetting shoppers",
+    "summary": "Low ratings that mention delivery timing.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 380
+      }
+    ]
+  },
+  {
+    "insight_id": "RET-11",
+    "title": "Wrong items are being shipped",
+    "summary": "About 160 shoppers who returned a wrong item have complained.",
+    "polarity": "problem",
+    "claims": []
+  },
+  {
+    "insight_id": "RET-12",
+    "title": "Couriers are praised",
+    "summary": "Shoppers praise friendly, careful delivery.",
+    "polarity": "positive",
+    "claims": []
+  }
+]

@@ -1,0 +1,17 @@
+name: retail
+currency: EUR
+noun: shoppers
+value_label: in orders to date
+notice: Synthetic data made for this demo. Not real shoppers or results.
+concepts:  # concept: table.column
+  record_id: reviews.review_id
+  event_time: reviews.created_on
+  text: reviews.body
+  rating: reviews.rating
+  entity_id: customers.customer_id
+  value: orders.amount
+  value_time: orders.ordered_on
+  outcome: customers.status
+  outcome_time: customers.lapsed_on
+bad_outcome: lapsed
+extra_tables: [returns]

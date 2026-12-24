@@ -1,152 +1,196 @@
-"""Make the small synthetic telecom database. Same seed, same data, every time.
+"""The synthetic telecom dataset (INR). Invented data: no real customers or results.
 
-All of it is invented for the demo: no real customers, complaints or results.
-The planted patterns are listed in SCENARIOS.
+Planted on purpose: a rare safety problem, a frequent trivial one, a fast-growing one among
+high-value customers, a large steady one, a duplicate pair, a claim that is off, a claim the
+data contradicts, a tiny sample, praise, and a declining problem.
 """
-import math
-import random
-import sqlite3
-from datetime import date, timedelta
 from pathlib import Path
 
+from ips import synth
+from ips.synth import DECLINING, GROWING, Topic
+
+NAME = "telecom"
 SEED = 2026
-CUSTOMERS = 1500
-BACKGROUND_RECORDS = 900
-START = date(2026, 6, 22)  # a Monday; 26 weeks of data follow
-WEEKS = 26
-PLANS = ["4G Basic", "4G Plus", "5G Standard", "5G Premium", "Fibre Home"]
+CUSTOMERS = 5000
+RECORDS = 12000
 
-FLAT = [1.0] * WEEKS
-GROWING = [1.0] * 22 + [3.0] * 4
-DECLINING = [1.6] * 14 + [1.0] * 8 + [0.35] * 4
-
-# category: (records, customers, weekly shape, value factor, churn chance, ratings, texts)
-SCENARIOS = {
-    "router_overheating": (9, 6, FLAT, 1.0, 0.10, (1, 1), [
-        "The router got so hot it left a burn mark on the shelf",
-        "Smell of burning plastic from the router last night",
-        "Router was too hot to touch and the casing has melted a bit",
-        "My child nearly burnt a hand on your router",
-    ]),
-    "esim_activation": (230, 180, GROWING, 1.6, 0.14, (1, 2), [
+TOPICS = {
+    "esim_activation": Topic(700, 400, shape=GROWING, value=1.6, bad=0.15, ratings=(1, 2), texts=[
         "eSIM QR code fails every time, I have no network",
         "Activation of the eSIM stuck for two days, cannot make calls",
         "Switched to eSIM and now my phone says no service",
         "Great, the eSIM QR code expired before it ever worked",
         "Store could not activate my eSIM either, I am without a number",
+        "eSIM not activating",
+        "After moving to eSIM I cannot receive the bank codes I need to log in anywhere",
+        "The activation page just spins and spins, very impressive",
     ]),
-    "double_charge": (430, 300, FLAT, 1.0, 0.09, (1, 3), [
+    "double_charge": Topic(1300, 700, bad=0.09, ratings=(1, 1, 2, 3), texts=[
         "I was charged twice for this month",
         "My bill shows the same pack two times",
         "Double debit on my account, please refund",
         "Why is there an extra charge I never asked for?",
         "Billing amount does not match my plan",
+        "Money taken twice",
+        "Love paying for the same pack twice, truly generous of me",
+        "The refund for the duplicate payment has still not arrived",
     ]),
-    "app_colour": (540, 350, FLAT, 0.9, 0.05, (2, 4), [
+    "app_colour": Topic(2000, 900, value=0.9, ratings=(2, 3, 4), texts=[
         "I do not like the new colour of the app",
         "The purple theme looks odd, bring back blue",
         "New app colours are a bit much",
         "Lovely, now the app looks like a toffee wrapper",
+        "Icon colour is strange",
+        "Could you offer the old theme as an option",
+        "The new shade is not to my taste but the app works",
     ]),
-    "speed_praise": (210, 170, FLAT, 1.3, 0.02, (4, 5), [
-        "5G speed at home is excellent, I cancelled my old broadband",
+    "router_overheating": Topic(18, 14, bad=0.10, ratings=(1,), texts=[
+        "The router got so hot it left a burn mark on the shelf",
+        "Smell of burning plastic from the router last night",
+        "Router was too hot to touch and the casing has melted a bit",
+        "My child nearly burnt a hand on your router",
+        "Smoke came out of the router adapter and I pulled the plug",
+    ]),
+    "speed_praise": Topic(900, 500, value=1.3, bad=0.02, ratings=(4, 5), texts=[
+        "5G speed at home is excellent, I cancelled my old connection",
         "Downloads are so fast now, very happy",
         "Video calls are smooth even on the train",
         "Best network in my area, I told my friends to switch",
+        "Speed is great",
+        "I can finally work from my village without drops, thank you",
     ]),
-    "roaming_pack": (4, 3, FLAT, 2.5, 0.05, (1, 2), [
+    "roaming_pack": Topic(6, 4, value=2.5, ratings=(1, 2), texts=[
         "Roaming pack did not activate abroad and I paid full rates",
         "Landed overseas and the roaming pack was not working",
+        "No roaming service although I bought the pack",
     ]),
-    "call_drops": (160, 120, DECLINING, 1.0, 0.07, (1, 3), [
+    "call_drops": Topic(900, 400, shape=DECLINING, bad=0.07, texts=[
         "Calls drop in the middle of a sentence",
         "I have to redial three times to finish one call",
         "Call cuts off near the market every day",
+        "Voice breaks and then the call ends",
+        "Call drop again",
+        "Marvellous, my longest call this week was forty seconds",
+    ]),
+    "recharge_failure": Topic(600, 300, shape=DECLINING, texts=[
+        "Recharge failed but money was deducted",
+        "Prepaid recharge does not reflect on my number",
+        "Payment went through yet the pack is not active",
+        "Recharge stuck in pending",
+        "Had to recharge again because the first one vanished",
+    ]),
+    "store_wait": Topic(500, 250, texts=[
+        "Waited an hour at the store for a simple change",
+        "Long queue and only one counter open",
+        "The store token system is very slow",
+        "Stood in line so long my parking expired",
+        "Too much waiting at your outlet",
+    ]),
+    "indoor_coverage": Topic(700, 350, bad=0.08, texts=[
+        "No signal inside my flat",
+        "I have to stand on the balcony to get network",
+        "Coverage indoors is very weak since the new building came up",
+        "One bar in the bedroom, none in the kitchen",
+        "Signal vanishes as soon as I step inside",
+    ]),
+    "staff_praise": Topic(400, 250, value=1.1, bad=0.02, ratings=(4, 5), texts=[
+        "The store staff sorted everything out with a smile",
+        "Your helpline person was patient and clear",
+        "Very helpful technician, fixed it the same day",
+        "Good service at the counter",
     ]),
 }
 BACKGROUND = [
-    "How do I change my billing date?",
-    "Please tell me about your family plans",
-    "I want to update my address",
-    "When does my current pack expire?",
-    "Can I get a copy of last year's invoice?",
-    "Asked about upgrading the plan, waiting for a callback",
+    "How do I change my billing date", "Please tell me about your family plans",
+    "I want to update my address", "When does my current pack expire",
+    "Can I get a copy of last year's invoice", "Asked about upgrading the plan",
+    "Do you have an annual prepaid option", "How can I port a second number to you",
+    "What is the fair usage limit on my plan",
 ]
-OPENINGS = ["", "", "Hi, ", "Hello team, ", "Honestly, ", "Again: "]
-ENDINGS = ["", "", ".", ". Please help.", "!!", ". Not happy.", " pls check"]
 
 
-def message(rng: random.Random, texts: list[str]) -> str:
-    text = rng.choice(OPENINGS) + rng.choice(texts)
-    if rng.random() < 0.2:  # a typing slip
-        i = rng.randrange(1, len(text) - 2)
-        text = text[:i] + text[i + 1] + text[i] + text[i + 2:]
-    return text + rng.choice(ENDINGS)
+def contents(world: synth.World) -> tuple[list[dict], list[dict]]:
+    """The insights an upstream engine might have produced, with their lineage."""
+    def near(value: int) -> int:  # a claim rounded the way a report would round it
+        return max(1, round(value, -1) if value > 20 else value)
+
+    plain = {"TEL-01": "esim_activation", "TEL-02": "double_charge", "TEL-03": "app_colour",
+             "TEL-04": "router_overheating", "TEL-05": "speed_praise", "TEL-06": "roaming_pack",
+             "TEL-07": "call_drops", "TEL-08": "recharge_failure", "TEL-09": "store_wait",
+             "TEL-11": "indoor_coverage", "TEL-12": "staff_praise"}
+    covered = near(world.count("indoor_coverage"))
+    insights = [
+        synth.insight("TEL-01", "eSIM activation is failing",
+                      "Customers switching to eSIM report that activation fails.",
+                      claims=[("distinct_entities", near(world.count("esim_activation"))),
+                              ("growth_ratio", round(world.growth("esim_activation"), 1))]),
+        synth.insight("TEL-02", "Bills show double charges",
+                      "Customers report being charged twice or for things they did not ask for.",
+                      claims=[("distinct_entities", near(world.count("double_charge"))),
+                              ("share", round(world.share("double_charge"), 2))]),
+        synth.insight("TEL-03", "New app colours are disliked",
+                      "Customers comment unfavourably on the new colour theme of the app.",
+                      claims=[("distinct_entities", near(world.count("app_colour")))]),
+        synth.insight("TEL-04", "Routers are overheating",
+                      "Some customers report routers getting dangerously hot.",
+                      claims=[("distinct_entities", world.count("router_overheating"))]),
+        synth.insight("TEL-05", "5G speed is winning praise",
+                      "Customers on 5G plans praise speed and call quality.", polarity="positive",
+                      claims=[("share", round(world.share("speed_praise"), 2))]),
+        synth.insight("TEL-06", "Roaming packs fail abroad",
+                      "Roaming packs do not activate for some travellers."),
+        synth.insight("TEL-07", "Calls are dropping",
+                      "Customers report calls cutting off mid-conversation."),
+        synth.insight("TEL-08", "Recharge failures have doubled",
+                      "Prepaid recharges that fail have doubled in the last month.",
+                      claims=[("growth_ratio", 2.0)]),
+        synth.insight("TEL-09", "Store waiting times are long",
+                      "Customers complain about queues at stores.",
+                      claims=[("distinct_entities", round(world.count("store_wait") * 1.5))]),
+        synth.insight("TEL-10", "Customers demand refunds for wrong charges",
+                      "Angry customers ask for money back after incorrect billing.",
+                      claims=[("distinct_entities", near(world.count("double_charge", 2)))]),
+        synth.insight("TEL-11", "Indoor coverage is weak",
+                      f"About {covered} customers cannot get a usable signal indoors."),
+        synth.insight("TEL-12", "Store and helpline staff are praised",
+                      "Customers thank staff for quick, patient help.", polarity="positive"),
+    ]
+    lines = [synth.lineage(key, "interactions", f"category = '{category}'")
+             for key, category in plain.items() if key != "TEL-05"]
+    lines.append(synth.lineage(
+        "TEL-05", "interactions",
+        "interactions.category = 'speed_praise' AND customers.plan LIKE '5G%'",
+        joins=[("customers", "interactions.customer_id = customers.customer_id")]))
+    lines.append(synth.lineage("TEL-10", "interactions",
+                               "category = 'double_charge' AND rating <= 2"))
+    return insights, sorted(lines, key=lambda line: line["insight_id"])
 
 
-def a_day(rng: random.Random, shape: list[float]) -> date:
-    week = rng.choices(range(WEEKS), weights=shape)[0]
-    return START + timedelta(weeks=week, days=rng.randrange(7))
-
-
-def build(db_path: Path) -> None:
-    rng = random.Random(SEED)
-    everyone = list(range(1, CUSTOMERS + 1))
-    unused = everyone.copy()
-    rng.shuffle(unused)
-
-    records, factor, churn, plan = [], {}, {}, {}
-    for category, (count, size, shape, value, chance, ratings, texts) in SCENARIOS.items():
-        pool, unused = unused[:size], unused[size:]
-        for who in pool:
-            factor[who], churn[who] = value, chance
-            if category == "speed_praise":
-                plan[who] = rng.choice(["5G Standard", "5G Premium"])
-        for who in pool + rng.choices(pool, k=count - size):
-            records.append((a_day(rng, shape), who, category, rng.randint(*ratings),
-                            message(rng, texts)))
-    for _ in range(BACKGROUND_RECORDS):
-        records.append((a_day(rng, FLAT), rng.choice(everyone), "general",
-                        rng.randint(3, 5), message(rng, BACKGROUND)))
-    records.sort(key=lambda record: (record[0], record[1]))
-
-    first_contact = {}
-    for when, who, *_ in records:
-        first_contact.setdefault(who, when)
-
-    end = START + timedelta(weeks=WEEKS, days=-1)
+def build(db_path: Path, inputs_folder: Path | None = None) -> None:
+    listed = sum(topic.records for topic in TOPICS.values())
+    world = synth.simulate(seed=SEED, entities=CUSTOMERS, typical_value=450, topics=TOPICS,
+                           background=RECORDS - listed, background_texts=BACKGROUND)
+    five_g = set(world.pools["speed_praise"])
     customers = []
-    for who in everyone:
-        value = round(rng.lognormvariate(math.log(450), 0.35) * factor.get(who, 1.0))
-        left_on = None
-        if who in first_contact and rng.random() < churn.get(who, 0.05):
-            span = (end - first_contact[who]).days
-            left_on = first_contact[who] + timedelta(days=rng.randint(0, span))
-        customers.append((who, plan.get(who) or rng.choice(PLANS), value,
-                          "churned" if left_on else "active",
-                          left_on.isoformat() if left_on else None))
-
-    db_path = Path(db_path)
-    db_path.unlink(missing_ok=True)
-    connection = sqlite3.connect(db_path)
-    connection.executescript("""
-        CREATE TABLE customers (
-            customer_id INTEGER PRIMARY KEY, plan TEXT, monthly_value INTEGER,
-            status TEXT, churned_on TEXT);
-        CREATE TABLE interactions (
-            interaction_id INTEGER PRIMARY KEY, customer_id INTEGER, created_on TEXT,
-            category TEXT, rating INTEGER, text TEXT);
-    """)
-    connection.executemany("INSERT INTO customers VALUES (?, ?, ?, ?, ?)", customers)
-    connection.executemany(
-        "INSERT INTO interactions VALUES (?, ?, ?, ?, ?, ?)",
-        [(number, who, when.isoformat(), category, rating, text)
-         for number, (when, who, category, rating, text) in enumerate(records, 1)])
-    connection.commit()
-    connection.close()
+    for who in range(1, CUSTOMERS + 1):
+        plan = world.rng.choice(["5G Standard", "5G Premium"] if who in five_g else
+                                ["4G Basic", "4G Plus", "5G Standard", "Fibre Home"])
+        left = world.bad_on.get(who)
+        customers.append((who, plan, world.values[who], "churned" if left else "active",
+                          left.isoformat() if left else None))
+    synth.write_db(db_path, {
+        "customers": ("customer_id INTEGER PRIMARY KEY, plan TEXT, monthly_value INTEGER, "
+                      "status TEXT, churned_on TEXT", customers),
+        "interactions": ("interaction_id INTEGER PRIMARY KEY, customer_id INTEGER, "
+                         "created_on TEXT, category TEXT, rating INTEGER, text TEXT",
+                         [(r.id, r.entity, r.day.isoformat(), r.category, r.rating, r.text)
+                          for r in world.records]),
+    })
+    if inputs_folder:
+        synth.write_inputs(inputs_folder, NAME, *contents(world))
 
 
 if __name__ == "__main__":
-    target = Path(__file__).resolve().parents[1] / "telecom.db"
-    build(target)
-    print(f"Wrote {target}")
+    data = Path(__file__).resolve().parents[1]
+    build(data / f"{NAME}.db", inputs_folder=data)
+    print(f"Wrote {data / f'{NAME}.db'} and its insights and lineage")

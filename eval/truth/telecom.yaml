@@ -1,0 +1,62 @@
+# Your judgement of the correct priority, written BEFORE looking at any score.
+# tier: 1 = act now, 2 = plan, 3 = monitor, 4 = park. Fill every tier yourself.
+
+- insight_id: TEL-01
+  title: "eSIM activation is failing"
+  planted_as: "growing fast among high-value entities"
+  tier:
+
+- insight_id: TEL-02
+  title: "Bills show double charges"
+  planted_as: "large and steady"
+  tier:
+
+- insight_id: TEL-03
+  title: "New app colours are disliked"
+  planted_as: "very frequent but trivial"
+  tier:
+
+- insight_id: TEL-04
+  title: "Routers are overheating"
+  planted_as: "rare but safety-critical"
+  tier:
+
+- insight_id: TEL-05
+  title: "5G speed is winning praise"
+  planted_as: "praise (positive)"
+  tier:
+
+- insight_id: TEL-06
+  title: "Roaming packs fail abroad"
+  planted_as: "tiny sample"
+  tier:
+
+- insight_id: TEL-07
+  title: "Calls are dropping"
+  planted_as: "declining"
+  tier:
+
+- insight_id: TEL-08
+  title: "Recharge failures have doubled"
+  planted_as: "states a doubling the data contradicts"
+  tier:
+
+- insight_id: TEL-09
+  title: "Store waiting times are long"
+  planted_as: "states a count that is about 1.5x too high"
+  tier:
+
+- insight_id: TEL-10
+  title: "Customers demand refunds for wrong charges"
+  planted_as: "duplicate of insight 02"
+  tier:
+
+- insight_id: TEL-11
+  title: "Indoor coverage is weak"
+  planted_as: "medium problem, claim only in prose"
+  tier:
+
+- insight_id: TEL-12
+  title: "Store and helpline staff are praised"
+  planted_as: "praise (positive)"
+  tier:

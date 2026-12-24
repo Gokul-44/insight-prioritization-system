@@ -1,0 +1,62 @@
+# Your judgement of the correct priority, written BEFORE looking at any score.
+# tier: 1 = act now, 2 = plan, 3 = monitor, 4 = park. Fill every tier yourself.
+
+- insight_id: RET-01
+  title: "Checkout is failing in the app"
+  planted_as: "growing fast among high-value entities"
+  tier:
+
+- insight_id: RET-02
+  title: "Deliveries are arriving late"
+  planted_as: "large and steady"
+  tier:
+
+- insight_id: RET-03
+  title: "The new packaging is seen as dull"
+  planted_as: "very frequent but trivial"
+  tier:
+
+- insight_id: RET-04
+  title: "Kettles are sparking"
+  planted_as: "rare but safety-critical"
+  tier:
+
+- insight_id: RET-05
+  title: "Product quality wins repeat buyers"
+  planted_as: "praise (positive)"
+  tier:
+
+- insight_id: RET-06
+  title: "Gift card balances vanish"
+  planted_as: "tiny sample"
+  tier:
+
+- insight_id: RET-07
+  title: "Size chart is misleading"
+  planted_as: "declining"
+  tier:
+
+- insight_id: RET-08
+  title: "Items arrive damaged"
+  planted_as: "states a count that is about 1.5x too high"
+  tier:
+
+- insight_id: RET-09
+  title: "Refund delays have tripled"
+  planted_as: "states a tripling the data contradicts"
+  tier:
+
+- insight_id: RET-10
+  title: "Late deliveries are upsetting shoppers"
+  planted_as: "duplicate of insight 02"
+  tier:
+
+- insight_id: RET-11
+  title: "Wrong items are being shipped"
+  planted_as: "medium problem, claim only in prose"
+  tier:
+
+- insight_id: RET-12
+  title: "Couriers are praised"
+  planted_as: "praise (positive)"
+  tier:

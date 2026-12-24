@@ -1,0 +1,96 @@
+- insight_id: RET-01
+  source_table: reviews
+  filter: category = 'checkout_failure'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RET-02
+  source_table: reviews
+  filter: category = 'late_delivery'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RET-03
+  source_table: reviews
+  filter: category = 'plain_packaging'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RET-04
+  source_table: reviews
+  filter: category = 'kettle_sparks'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RET-05
+  source_table: reviews
+  filter: category = 'quality_praise'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RET-06
+  source_table: reviews
+  filter: category = 'gift_card'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RET-07
+  source_table: reviews
+  filter: category = 'size_chart'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RET-08
+  source_table: reviews
+  filter: category = 'damaged_item'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RET-09
+  source_table: reviews
+  filter: category = 'slow_refund'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RET-10
+  source_table: reviews
+  filter: category = 'late_delivery' AND rating <= 2
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RET-11
+  source_table: reviews
+  filter: category = 'wrong_item' AND customer_id IN (SELECT customer_id FROM returns WHERE reason = 'wrong_item')
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger
+- insight_id: RET-12
+  source_table: reviews
+  filter: category = 'courier_praise'
+  joins: []
+  window:
+    start: '2026-09-28'
+    end: '2026-12-20'
+  generated_by: topic-tagger

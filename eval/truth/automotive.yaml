@@ -1,0 +1,62 @@
+# Your judgement of the correct priority, written BEFORE looking at any score.
+# tier: 1 = act now, 2 = plan, 3 = monitor, 4 = park. Fill every tier yourself.
+
+- insight_id: AUT-01
+  title: "The centre screen keeps freezing"
+  planted_as: "growing fast among high-value entities"
+  tier:
+
+- insight_id: AUT-02
+  title: "Service appointments take too long"
+  planted_as: "large and steady (service waiting)"
+  tier:
+
+- insight_id: AUT-03
+  title: "Cup holders are too small"
+  planted_as: "very frequent but trivial"
+  tier:
+
+- insight_id: AUT-04
+  title: "Brakes losing pressure"
+  planted_as: "rare but safety-critical"
+  tier:
+
+- insight_id: AUT-05
+  title: "Fuel economy delights owners"
+  planted_as: "praise (positive)"
+  tier:
+
+- insight_id: AUT-06
+  title: "Sunroof rattles"
+  planted_as: "tiny sample"
+  tier:
+
+- insight_id: AUT-07
+  title: "Paint chips easily"
+  planted_as: "declining"
+  tier:
+
+- insight_id: AUT-08
+  title: "Batteries drain overnight"
+  planted_as: "states a count that is about 1.5x too high"
+  tier:
+
+- insight_id: AUT-09
+  title: "Air conditioning fails across the range"
+  planted_as: "states a count the data contradicts"
+  tier:
+
+- insight_id: AUT-10
+  title: "Owners are angry about the display"
+  planted_as: "duplicate of insight 01"
+  tier:
+
+- insight_id: AUT-11
+  title: "Warranty parts are delayed"
+  planted_as: "medium problem, claim only in prose"
+  tier:
+
+- insight_id: AUT-12
+  title: "Seats are praised for comfort"
+  planted_as: "praise (positive)"
+  tier:

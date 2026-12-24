@@ -27,7 +27,7 @@ class Evidence:
 
 
 def day(value) -> date:
-    return date.fromisoformat(str(value)[:10])
+    return value if type(value) is date else date.fromisoformat(str(value)[:10])
 
 
 class Source:

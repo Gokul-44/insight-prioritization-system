@@ -32,8 +32,8 @@ def test_generator_gives_the_same_data_every_time(db, tmp_path):
 
 
 def test_every_insight_is_traced_and_scored(db):
-    scored = run(NAME, db=db).scored
-    assert len(scored) == 7
+    scored = run(NAME, db=db, ranges=False).scored
+    assert len(scored) == 12
     for item in scored:
         assert item.evidence.problem is None, item.evidence.problem
         assert item.evidence.facts.matched_entities > 0
@@ -45,14 +45,15 @@ def test_two_runs_give_the_same_result(db):
 
 
 def test_without_a_model_severity_comes_from_ratings(db):
-    for item in run(NAME, db=db).scored:
+    for item in run(NAME, db=db, ranges=False).scored:
         assert set(item.severity.sources) == {"rating"}
         assert item.severity.read == min(25, item.severity.total)
-        assert item.result.lane == item.insight.polarity
+        if item.claims.status != "contradicted":
+            assert item.result.lane == item.insight.polarity
 
 
 def test_read_all_reads_every_record(db):
-    item = run(NAME, db=db, read_all=("TEL-02",)).get("TEL-02")
+    item = run(NAME, db=db, read_all=("TEL-02",), ranges=False).get("TEL-02")
     assert item.severity.read == item.severity.total > 25
 
 
@@ -70,13 +71,13 @@ def test_model_labels_drive_the_safety_floor(db, tmp_path):
 
     labeler = Labeler(BurnsAreSerious(), LabelStore(tmp_path / "l.jsonl"), load_rubric(),
                       load_llm_config())
-    routers = run(NAME, db=db, labeler=labeler).get("TEL-04")
+    routers = run(NAME, db=db, labeler=labeler, ranges=False).get("TEL-04")
     assert routers.result.floored and routers.result.score >= 70
     assert "safety" in routers.reason
 
 
 def test_each_insight_has_a_plain_reason(db):
-    for item in run(NAME, db=db).scored:
+    for item in run(NAME, db=db, ranges=False).scored:
         assert item.reason.endswith(".") and "customers affected" in item.reason
 
 
@@ -108,7 +109,7 @@ def test_output_follows_the_contract(db, tmp_path):
 
     main(["score", NAME, "--db", str(db), "--json", str(tmp_path / "out.json")])
     items = json.loads((tmp_path / "out.json").read_text(encoding="utf-8"))
-    assert len(items) == 7
+    assert len(items) == 12
     for item in items:
         Output(**item)
         assert item["score_low"] <= item["score_high"]

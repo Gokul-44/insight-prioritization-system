@@ -1,16 +1,134 @@
 [
-  {"insight_id": "TEL-01", "title": "eSIM activation is failing", "polarity": "problem",
-   "summary": "Customers switching to eSIM report that activation fails and they lose service."},
-  {"insight_id": "TEL-02", "title": "Bills show double charges", "polarity": "problem",
-   "summary": "Customers report being charged twice or for things they did not ask for."},
-  {"insight_id": "TEL-03", "title": "New app colours are disliked", "polarity": "problem",
-   "summary": "Customers comment unfavourably on the new colour theme of the app."},
-  {"insight_id": "TEL-04", "title": "Routers are overheating", "polarity": "problem",
-   "summary": "Some customers report routers getting dangerously hot."},
-  {"insight_id": "TEL-05", "title": "5G speed is winning praise", "polarity": "positive",
-   "summary": "Customers on 5G plans praise speed and call quality."},
-  {"insight_id": "TEL-06", "title": "Roaming packs fail abroad", "polarity": "problem",
-   "summary": "Roaming packs do not activate for some travellers."},
-  {"insight_id": "TEL-07", "title": "Calls are dropping", "polarity": "problem",
-   "summary": "Customers report calls cutting off mid-conversation."}
+  {
+    "insight_id": "TEL-01",
+    "title": "eSIM activation is failing",
+    "summary": "Customers switching to eSIM report that activation fails.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 290
+      },
+      {
+        "metric": "growth_ratio",
+        "value": 2.8
+      }
+    ]
+  },
+  {
+    "insight_id": "TEL-02",
+    "title": "Bills show double charges",
+    "summary": "Customers report being charged twice or for things they did not ask for.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 430
+      },
+      {
+        "metric": "share",
+        "value": 0.13
+      }
+    ]
+  },
+  {
+    "insight_id": "TEL-03",
+    "title": "New app colours are disliked",
+    "summary": "Customers comment unfavourably on the new colour theme of the app.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 620
+      }
+    ]
+  },
+  {
+    "insight_id": "TEL-04",
+    "title": "Routers are overheating",
+    "summary": "Some customers report routers getting dangerously hot.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "insight_id": "TEL-05",
+    "title": "5G speed is winning praise",
+    "summary": "Customers on 5G plans praise speed and call quality.",
+    "polarity": "positive",
+    "claims": [
+      {
+        "metric": "share",
+        "value": 0.1
+      }
+    ]
+  },
+  {
+    "insight_id": "TEL-06",
+    "title": "Roaming packs fail abroad",
+    "summary": "Roaming packs do not activate for some travellers.",
+    "polarity": "problem",
+    "claims": []
+  },
+  {
+    "insight_id": "TEL-07",
+    "title": "Calls are dropping",
+    "summary": "Customers report calls cutting off mid-conversation.",
+    "polarity": "problem",
+    "claims": []
+  },
+  {
+    "insight_id": "TEL-08",
+    "title": "Recharge failures have doubled",
+    "summary": "Prepaid recharges that fail have doubled in the last month.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "growth_ratio",
+        "value": 2.0
+      }
+    ]
+  },
+  {
+    "insight_id": "TEL-09",
+    "title": "Store waiting times are long",
+    "summary": "Customers complain about queues at stores.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 254
+      }
+    ]
+  },
+  {
+    "insight_id": "TEL-10",
+    "title": "Customers demand refunds for wrong charges",
+    "summary": "Angry customers ask for money back after incorrect billing.",
+    "polarity": "problem",
+    "claims": [
+      {
+        "metric": "distinct_entities",
+        "value": 360
+      }
+    ]
+  },
+  {
+    "insight_id": "TEL-11",
+    "title": "Indoor coverage is weak",
+    "summary": "About 240 customers cannot get a usable signal indoors.",
+    "polarity": "problem",
+    "claims": []
+  },
+  {
+    "insight_id": "TEL-12",
+    "title": "Store and helpline staff are praised",
+    "summary": "Customers thank staff for quick, patient help.",
+    "polarity": "positive",
+    "claims": []
+  }
 ]

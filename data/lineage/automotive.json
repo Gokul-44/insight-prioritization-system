@@ -1,0 +1,134 @@
+[
+  {
+    "insight_id": "AUT-01",
+    "source_table": "feedback",
+    "filter": "category = 'screen_freeze'",
+    "joins": [],
+    "window": {
+      "start": "2026-09-28",
+      "end": "2026-12-20"
+    },
+    "generated_by": "topic-tagger"
+  },
+  {
+    "insight_id": "AUT-02",
+    "source_table": "feedback",
+    "filter": "category = 'service_wait'",
+    "joins": [],
+    "window": {
+      "start": "2026-09-28",
+      "end": "2026-12-20"
+    },
+    "generated_by": "topic-tagger"
+  },
+  {
+    "insight_id": "AUT-03",
+    "source_table": "feedback",
+    "filter": "category = 'cup_holder'",
+    "joins": [],
+    "window": {
+      "start": "2026-09-28",
+      "end": "2026-12-20"
+    },
+    "generated_by": "topic-tagger"
+  },
+  {
+    "insight_id": "AUT-04",
+    "source_table": "feedback",
+    "filter": "category = 'brake_fault'",
+    "joins": [],
+    "window": {
+      "start": "2026-09-28",
+      "end": "2026-12-20"
+    },
+    "generated_by": "topic-tagger"
+  },
+  {
+    "insight_id": "AUT-05",
+    "source_table": "feedback",
+    "filter": "category = 'mileage_praise'",
+    "joins": [],
+    "window": {
+      "start": "2026-09-28",
+      "end": "2026-12-20"
+    },
+    "generated_by": "topic-tagger"
+  },
+  {
+    "insight_id": "AUT-06",
+    "source_table": "feedback",
+    "filter": "category = 'sunroof_rattle'",
+    "joins": [],
+    "window": {
+      "start": "2026-09-28",
+      "end": "2026-12-20"
+    },
+    "generated_by": "topic-tagger"
+  },
+  {
+    "insight_id": "AUT-07",
+    "source_table": "feedback",
+    "filter": "category = 'paint_chip'",
+    "joins": [],
+    "window": {
+      "start": "2026-09-28",
+      "end": "2026-12-20"
+    },
+    "generated_by": "topic-tagger"
+  },
+  {
+    "insight_id": "AUT-08",
+    "source_table": "feedback",
+    "filter": "category = 'battery_drain'",
+    "joins": [],
+    "window": {
+      "start": "2026-09-28",
+      "end": "2026-12-20"
+    },
+    "generated_by": "topic-tagger"
+  },
+  {
+    "insight_id": "AUT-09",
+    "source_table": "feedback",
+    "filter": "category = 'ac_weak'",
+    "joins": [],
+    "window": {
+      "start": "2026-09-28",
+      "end": "2026-12-20"
+    },
+    "generated_by": "topic-tagger"
+  },
+  {
+    "insight_id": "AUT-10",
+    "source_table": "feedback",
+    "filter": "category = 'screen_freeze' AND rating <= 2",
+    "joins": [],
+    "window": {
+      "start": "2026-09-28",
+      "end": "2026-12-20"
+    },
+    "generated_by": "topic-tagger"
+  },
+  {
+    "insight_id": "AUT-11",
+    "source_table": "feedback",
+    "filter": "category = 'parts_delay' AND vehicle_id IN (SELECT vehicle_id FROM warranty_claims)",
+    "joins": [],
+    "window": {
+      "start": "2026-09-28",
+      "end": "2026-12-20"
+    },
+    "generated_by": "topic-tagger"
+  },
+  {
+    "insight_id": "AUT-12",
+    "source_table": "feedback",
+    "filter": "category = 'seat_praise'",
+    "joins": [],
+    "window": {
+      "start": "2026-09-28",
+      "end": "2026-12-20"
+    },
+    "generated_by": "topic-tagger"
+  }
+]

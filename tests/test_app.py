@@ -24,14 +24,14 @@ def screen_imports(monkeypatch):
 
 
 def test_executive_view_lists_every_insight():
-    screen = open_screen("Home.py")
+    screen = open_screen("Home.py", dataset="telecom")
     text = " ".join(m.value for m in screen.markdown)
     assert "eSIM activation is failing" in text and "Routers are overheating" in text
     assert any("estimated from star ratings" in c.value for c in screen.caption)
 
 
 def test_drill_down_shows_query_and_records():
-    screen = open_screen("pages/1_Why_this_score.py", insight="TEL-02")
+    screen = open_screen("pages/1_Why_this_score.py", dataset="telecom", insight="TEL-02")
     assert "SELECT" in screen.code[0].value
     assert len(screen.dataframe[0].value) == 25
     next(b for b in screen.button if b.label.startswith("Read all")).click().run()

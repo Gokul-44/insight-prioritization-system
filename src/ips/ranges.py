@@ -1,8 +1,8 @@
 """How much could chance move a score? Resample the entities and score again, many times."""
-import random
-from collections import Counter
 from dataclasses import dataclass, field
 from statistics import quantiles
+
+import numpy as np
 
 from ips.config import ScoringConfig
 from ips.contracts import ClaimStatus, Facts, Polarity
@@ -32,44 +32,60 @@ def bootstrap(*, entities: set, recent: set, baseline: set, history_days: int, v
               bad: set | None, samples: dict[str, Sample], cfg: ScoringConfig,
               duplicate_of: dict[str, str] | None = None) -> Ranges:
     people = sorted(entities)
-    rng = random.Random(cfg.ranges.seed)
+    size = len(people)
+    place = {who: i for i, who in enumerate(people)}
 
-    def scored(weight: Counter) -> dict:
-        def count(group) -> int:
-            return sum(weight[who] for who in group)
+    def mask(group) -> np.ndarray:
+        """1 for the entities in the group, 0 for the rest, in the order of `people`."""
+        out = np.zeros(size, dtype=np.int64)
+        out[[place[who] for who in group if who in place]] = 1
+        return out
 
-        total = count(people)
-        valued = count(values)
-        mean_value = sum(weight[w] * v for w, v in values.items()) / valued if valued else 0
-        bad_total = count(bad) if bad is not None else 0
+    everyone_recent, everyone_baseline = mask(recent), mask(baseline)
+    valued, bad_mask = mask(values), mask(bad or ())
+    worth = np.array([values.get(who, 0) for who in people], dtype=float)
+    prepared = {}
+    for key, s in samples.items():
+        level_sum = np.array([sum(s.levels.get(who, ())) for who in people], dtype=float)
+        level_count = np.array([len(s.levels.get(who, ())) for who in people])
+        prepared[key] = (s, mask(s.matched), mask(s.recent), mask(s.baseline),
+                         mask(s.critical), level_sum, level_count)
+
+    def scored(weight: np.ndarray) -> dict:
+        """Score every insight with each entity counted `weight` times."""
+        def count(chosen: np.ndarray) -> int:
+            return int(weight @ chosen)
+
+        their_total = count(valued)
+        mean_value = weight @ worth / their_total if their_total else 0
+        bad_total = count(bad_mask)
         out = {}
-        for key, s in samples.items():
-            k = count(s.matched)
-            labelled = sum(weight[w] * len(levels) for w, levels in s.levels.items())
-            theirs = [w for w in s.matched if w in values]
-            their_count = count(theirs)
+        for key, (s, matched, s_recent, s_base, critical, level_sum, level_count) in \
+                prepared.items():
+            k = count(matched)
+            labelled = count(level_count)
+            with_value = count(matched * valued)
             ratio = None
-            if their_count and mean_value > 0:
-                ratio = sum(weight[w] * values[w] for w in theirs) / their_count / mean_value
+            if with_value and mean_value > 0:
+                ratio = float(weight @ (worth * matched) / with_value / mean_value)
             pa = pu = None
             if bad is not None:
-                bad_matched = count(s.matched & bad)
+                bad_matched = count(matched * bad_mask)
                 pa = bad_matched / k if k else None
-                pu = (bad_total - bad_matched) / (total - k) if total > k else None
+                pu = (bad_total - bad_matched) / (size - k) if size > k else None
             facts = Facts(
-                polarity=s.polarity, total_entities=total, matched_entities=k,
-                mean_level=(sum(weight[w] * sum(levels) for w, levels in s.levels.items())
-                            / labelled if labelled else None),
-                critical_entities=count(s.critical) if labelled else 0,
-                recent_matched=count(s.recent), recent_total=count(recent),
-                baseline_matched=count(s.baseline), baseline_total=count(baseline),
+                polarity=s.polarity, total_entities=size, matched_entities=k,
+                mean_level=float(weight @ level_sum) / labelled if labelled else None,
+                critical_entities=count(critical) if labelled else 0,
+                recent_matched=count(s_recent), recent_total=count(everyone_recent),
+                baseline_matched=count(s_base), baseline_total=count(everyone_baseline),
                 history_days=history_days, value_ratio=ratio,
                 outcome_rate_matched=pa, outcome_rate_other=pu,
                 claim_status=s.claim_status, lineage_found=s.lineage_found)
             out[key] = score(facts, cfg)
         return out
 
-    exact = scored(Counter(people))
+    exact = scored(np.ones(size, dtype=np.int64))
     places = rank(exact, duplicate_of)
     pairs = []
     for lane in {r.lane for r in exact.values()}:
@@ -78,9 +94,11 @@ def bootstrap(*, entities: set, recent: set, baseline: set, history_days: int, v
         leads.sort(key=places.get)
         pairs += list(zip(leads, leads[1:]))
 
+    rng = np.random.default_rng(cfg.ranges.seed)
     draws: dict[str, list[float]] = {key: [] for key in samples}
     for _ in range(cfg.ranges.resamples):
-        for key, result in scored(Counter(rng.choices(people, k=len(people)))).items():
+        picked = rng.integers(0, size, size)  # draw as many entities as there are, with repeats
+        for key, result in scored(np.bincount(picked, minlength=size)).items():
             draws[key].append(result.score)
 
     low, high = int(cfg.ranges.low_percentile), int(cfg.ranges.high_percentile)
