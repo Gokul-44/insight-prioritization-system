@@ -8,9 +8,9 @@
 1. `uv run ips data telecom`, then `uv run ips demo`.
 2. Open every screen once for `telecom` and `realestate`, so nothing loads for the first
    time while people watch.
-3. Confirm each column mapping yourself: "New data", choose the database, check every line,
-   tick the box, type your name, "Confirm and save". Until then the screen says the mapping
-   was not checked by a person.
+3. The four column mappings are already confirmed. The first line of each file in
+   `config/industries/` names who confirmed it. If you press "Confirm and save" again,
+   commit the changed file.
 4. Run `uv run python eval/run.py estimate`. The last line shows how many model requests
    are available. Keep at least 20.
 5. Run `uv run python eval/run.py report`, so the Trust report shows every saved run. Then
