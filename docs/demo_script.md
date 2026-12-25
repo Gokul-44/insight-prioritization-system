@@ -35,7 +35,7 @@
 | 6:30 | Live lab | "What if: weights", move "How bad it is", press "Try these weights" | "The weights are a business judgement. You can see what changes if you disagree." |
 | 7:00 | Time machine | Pick "eSIM activation is failing" | "This re-scores past weeks from the messages dated up to each week, against simple counting. Older weeks lean on star ratings." |
 | 8:00 | Sidebar: `realestate` | Home, then "New data", choose `realestate`, "Propose a mapping" (uses one model request) | "A new industry: the columns are proposed and checked, and a person confirms them. The scoring code did not change." |
-| 9:00 | Trust report | Read the notes at the top, then the one "met" row, the two "not met" rows and the "Consistent?" row | "Here is what is proven, what failed and what is not measured yet." |
+| 9:00 | Trust report | Read the notes at the top, then the one "met" row and the three "not met" rows | "One test passed: changing the weights did not change the top three. Three failed: a second model gave a different top three, one false claim got through, and fresh AI answers are not consistent enough. Ranking quality is not measured yet." |
 
 Afterwards: `uv run ips data telecom`.
 

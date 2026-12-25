@@ -1,0 +1,290 @@
+{"kind": "action", "id": "85f96955e5f89da0beaaffffd1e4ceb950126f11cbb209ac7a67b9222911e9bd", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Design Team", "action": "Gather user feedback and prototype alternative color palettes for review."}}
+{"kind": "action", "id": "c2d5ca53870a392293aad6f9c9e60d0d107cdc24f1fbb5085ba56ce2b4e0a6ba", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Network Operations", "action": "Investigate activation logs and create a fix for failing eSIM provisioning."}}
+{"kind": "action", "id": "cfb4691c1bacba7c86b1f791a2250c6a796ddf1bda627017a10dd36e87caa1de", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Billing Team", "action": "Audit recent invoices and implement a process to correct duplicate charges."}}
+{"kind": "action", "id": "0fe323c1ad5b5e23f605ddca2efd28162940930b6cd5f3be449b8ad26ff40876", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Network Performance Team", "action": "Gather testimonials and publish success stories on 5G speed and call quality."}}
+{"kind": "action", "id": "34d2b76acff2b705518b837381d96739517bbfe0e8169724ef7d14e41349b019", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Customer Experience Team", "action": "Create a thank‑you campaign highlighting staff responsiveness and patience."}}
+{"kind": "action", "id": "37c29c5f0028f1c79045c64f8d2b8fc29bf4d9ce40d380cb026c3c5b6dbedeb2", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Prepaid Billing Team", "action": "Investigate recharge gateway logs and fix failure points within 48 hours."}}
+{"kind": "action", "id": "5498f43fb30699a92caa145190ea7c1884ad3fc3cff0c5f70cbf50130aead1ec", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Billing Dispute Team", "action": "Set up a fast‑track refund process for incorrectly billed accounts."}}
+{"kind": "action", "id": "58887b15b0d3c24e5368694553230bdfcde64cca019185f072832579969f1638", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Roaming Services Team", "action": "Audit activation workflow and resolve roaming pack failures for affected travelers."}}
+{"kind": "action", "id": "7e12595f6837d08d0e1221aa3833a9c7e0986c7720e7f8eabb963b70bc1e8166", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Store Operations Team", "action": "Implement queue‑management system and add staff during peak hours."}}
+{"kind": "action", "id": "8370a572ba04c21a6265f5f61142f6e8b3720bfc2f549f0d2d756ae05b88b2c8", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Indoor Coverage Team", "action": "Conduct signal surveys in affected buildings and plan small‑cell deployments."}}
+{"kind": "action", "id": "90e3a0bc43e3bc7b345709ca9694662e3d501186985d97812649d891fbdac75e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Hardware Engineering Team", "action": "Test router thermal performance and release firmware or design fix to reduce overheating."}}
+{"kind": "action", "id": "e74cbec680eb8115cc8977c90b7748005502f1acef4fb28cb537cc64a780ed19", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Call Quality Team", "action": "Analyze drop call logs and optimize network handover parameters."}}
+{"kind": "action", "id": "19406fa2d6952f2f8d87d395bc9f4cffda890b3463e2faffd72095ff9d11bbd7", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Safety Compliance Team", "action": "Schedule immediate inspections of reported fittings and issue repair orders."}}
+{"kind": "action", "id": "1c8521b5e42629641f735d774bc0396339903f2acdb319c064410186e88987cb", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Client Services Team", "action": "Communicate cancellations and propose alternative virtual walkthroughs."}}
+{"kind": "action", "id": "245b5be958d8ee60c692700097e6821e0f7ff33683637da54a4739c0351a2dce", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Handover Coordination Team", "action": "Review handover schedule and send updated timelines to callers."}}
+{"kind": "action", "id": "2b45dd349624da3c4add1ec347c20c699ec5f4c831cd44a60515ece3d2639b42", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Resident Services Team", "action": "Publish clear parking allocation guide and update signage."}}
+{"kind": "action", "id": "38091f46c948c94f2faa9d6c38625dd027e48593aeccd3e55c6f7c5f1a3b027a", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Documentation Team", "action": "Audit missing mortgage papers and expedite delivery to lenders."}}
+{"kind": "action", "id": "3b1b85e5bf93d7edc2472b3f4bf4acdc15acba0a9fcc5eda18b36451a4a8bf75", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Project Management Team", "action": "Identify delay causes and provide revised handover dates to buyers."}}
+{"kind": "action", "id": "a0cc7b41efba59e099a875f6ae8f5c41e187b42d31f543107d21000e73c57017", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Facilities Maintenance Team", "action": "Prioritize lift repairs and schedule regular preventive maintenance."}}
+{"kind": "action", "id": "d748199987a5bed89ea7780408101b39b7ccb7598d3eab88f3edd824b04902a1", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Customer Experience Team", "action": "Share positive feedback with staff and reinforce best practices."}}
+{"kind": "action", "id": "e193a7dd7e78822bced06b867e5342a5cd19fe6617f162587ed2e0b64e14e2d0", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Finance Communications Team", "action": "Adjust reminder tone and frequency; send revised payment notices."}}
+{"kind": "action", "id": "e2c0b10571dcff738ebd25940eb106ce748fe6ffdce8d8313e079d9b9e869c50", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Snagging Resolution Team", "action": "Create a tracking system to close defects promptly after handover."}}
+{"kind": "action", "id": "e3c99e66d35de1557dbe8aab0c18ceb7c7003029494fc4d26c1a115cb5bff805", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Finance Team", "action": "Redesign service charge statements with itemized breakdowns."}}
+{"kind": "action", "id": "f6ebd742607b1014864ac310c11ebf77d98f89fa8225072a27670fc7abb195b7", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Amenities Management Team", "action": "Extend gym and pool operating hours based on resident demand."}}
+{"kind": "action", "id": "17fdf260e26dba32144b98df14a0f4c5453a29ea79dfdeeefc8eed12b3b33fc3", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Exterior Engineering", "action": "Inspect sunroof seals and mounting; schedule a design review for rattling mitigation."}}
+{"kind": "action", "id": "2d34224cf6c4585e30858c1b1cbfd6043e41e128b2735521d9d37740fb8d6cf0", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Service Operations", "action": "Analyze appointment backlog and add extra service bays to reduce wait times."}}
+{"kind": "action", "id": "3225c473eb23405b5cd12dcc1970187606dd53a5fb7decf69b76893ac2bbfca7", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "User Interface Team", "action": "Gather screen usability data and prioritize firmware update to improve display clarity."}}
+{"kind": "action", "id": "543177e7bedbc8c584aed468fc9fc2eb51faebc8a810a3fae3cb09e4e16d2589", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Interior Design", "action": "Redesign cup holder dimensions based on ergonomic standards and prototype new molds."}}
+{"kind": "action", "id": "59d96b4d5b83243d37da12188dd11656ac7e3cc567f4cc23c06b5a03604f275f", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Battery Engineering", "action": "Investigate overnight drain; issue software patch to manage sleep mode power draw."}}
+{"kind": "action", "id": "69cfc2f703b2cb3291125feca3c131cc356e6f73befdfde15700aabeadcd41a2", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Powertrain Marketing", "action": "Create case studies highlighting fuel economy to amplify positive owner sentiment."}}
+{"kind": "action", "id": "89746692fb142b3155069db9c61c61b41c8a67e432605853f4f1e0f0202897e5", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Brake Systems", "action": "Conduct field failure analysis and issue service bulletin for brake pressure loss."}}
+{"kind": "action", "id": "8d2049b9a97ae3249230638b397fe0f0bc42f811556f0b3e62d1e5f771ed535b", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Warranty Logistics", "action": "Prioritize pending warranty parts and coordinate expedited shipping with suppliers."}}
+{"kind": "action", "id": "9fa7574eb47f1a494bf9f3aac9937781efa32d4176e6eef96a6de6d2af8e33ff", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Seat Comfort Team", "action": "Leverage positive feedback in marketing materials and continue current seat design."}}
+{"kind": "action", "id": "a85a0d9ed50c7419816b128e0e93c45f22e3b7453dfaa6baeeb0303b26b35fd8", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Paint & Coatings", "action": "Review paint formulation and introduce protective clear coat to reduce chips."}}
+{"kind": "action", "id": "ba415cd6a9f9766867a22d974d55b998773497609e25f666ab4e797456572bc7", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Infotainment Software", "action": "Release firmware update fixing screen freeze and black-out bugs."}}
+{"kind": "action", "id": "c66acfbbab8e45380468f979ea57c3f747c1fbb6878e772acf417c3206f11b41", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "HVAC Engineering", "action": "Audit cooling system components and issue service recall for weak AC units."}}
+{"kind": "action", "id": "078ea7663bdb52e286eb7ecc8278e2dad255500565c96cfa03a09b0cd27da6f3", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Product Team", "action": "Review and update size chart measurements based on customer feedback."}}
+{"kind": "action", "id": "0b9ae4b1f207e4e215313d729ed9a0eb6e0f33df07cedc58593b43d7cb7beecb", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Product Team", "action": "Gather detailed product quality metrics for continuous improvement."}}
+{"kind": "action", "id": "143fe41bcb1c7f24363a860dce181d99cd1a9657c3ea16fff3aba44b5c62fb0e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Logistics Team", "action": "Analyze delivery timestamps and adjust routing to meet promised windows."}}
+{"kind": "action", "id": "14ea5d10c84f9550c13a37ad1b172ac754c5698adb800ae1aa4db3edd4a188af", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Design Team", "action": "Create new packaging concepts and test visual appeal with focus groups."}}
+{"kind": "action", "id": "26824a858c0ce1172cbd37b657ced4a3c822dc707cf605c59816ac62c1b85970", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Safety QA Team", "action": "Initiate immediate safety inspection of kettle batch and issue recall if needed."}}
+{"kind": "action", "id": "4a02dce010c14c966c5f72c7a386885d3cff227018035283bda1ac4ae1d39537", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Payments Team", "action": "Debug checkout flow in the app and deploy a hotfix for payment failures."}}
+{"kind": "action", "id": "4ec3c1ee5948e572f31f0c55b0205b73059e0f7dca3e6cb1c801e82aefba862c", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Finance Team", "action": "Audit gift‑card ledger and restore missing balances to affected accounts."}}
+{"kind": "action", "id": "545a5c910e915b6e56642ed2cf15fbc122a15f8099a8441198b228f6d007d0e4", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Finance Team", "action": "Identify bottlenecks in refund processing and streamline to meet SLA."}}
+{"kind": "action", "id": "875a78c188fca28f53a1fa25532d6e435a5199eee6869d909579c0476f391a7d", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Fulfillment Team", "action": "Implement verification step before shipping returns to prevent wrong items."}}
+{"kind": "action", "id": "9c399fff031f1cf14e3921ef8bedd889ba50090b353839c0df28de379f5a739b", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Customer Service Team", "action": "Collect courier praise testimonials for marketing use."}}
+{"kind": "action", "id": "b1c64b495a23156999a59c360c44b4bd9c030abaf05e96d53f266bd71985d53c", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Logistics Team", "action": "Introduce stricter handling guidelines and packaging reinforcement for fragile items."}}
+{"kind": "action", "id": "ed9896c59ff31eef32ffd4df61003ebb22924ec4619c30c415f211b180725a60", "model": "openai/gpt-oss-120b", "provider": "groq", "value": {"owner": "Logistics Team", "action": "Communicate realistic delivery windows and improve on‑time performance metrics."}}
+{"kind": "claims", "id": "85879a6db1fed9dd15b557d09c704c193e9811637781ef6745ccd203a396dae7", "model": "openai/gpt-oss-120b", "provider": "groq", "value": [{"metric": "distinct_entities", "value": 240}]}
+{"kind": "severity", "id": "02f88d6d7b81d1786c2083707bea8b7d757e329418a8fe49df93a776c7986bae", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "0c55dc9f8b1ab11b0320d34378d45b004c8150d816318b539ef29a29ca344654", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "144f49e06c65e72d29363075b831f37a3cf714fb09ad15d46c17a4f6068a5fa4", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "1ff6cf5bdda1c7fe5de7656dbf3cc6e81cbb24bcbe324e1602a699a21a4ce432", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "22e5ef12638cc35246bc15ca5520491782b79cd22d3e7770184b60aae2dc2ee6", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "2b5859280418d6279603941635ed107c2e4a9d717e5d4067bb9377c5ac0c3c56", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "2b9397a9afae639a4cc34f7a2b06b001daec8f307001cf82a88f6e7b67574d18", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "4df70a7d19a04cc39bac33ce125697935ceb719692c22f2ecea07c98e25b2e8a", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "4f4f6b403ccc1496fee07d6a9f02aadc825b5759143cc23e9561733baa87c95d", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "549fc6e489fa0b33b0d07a4cd05724c0add029c16936eec94f6989362d43caa3", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "5558601bdc9721d6ac39a42761fa83aceec6e9593486b3ba658754f4def00f0c", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "61f25707c10a40739f6798bbd895600551f89a23dbd77d8bd1069c7c0734927b", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "64503b27e3a7b9225bd079b892e43fb68edc8bec2f3c1f927e2a6bcddc47cfff", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "688eb60490278cd6ee04b190a5ebdd887e0d6972586fce28bd76b3decb2a5c2a", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "691b865752ca139df8a2cce32cc8beb067a14e68852dc2874f6b668226daba0a", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "6ea8fbfcbfd140d07ac22ffd03fdfda046eab0d4c784895ebfc6e61540354d1f", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "77e7d21bbe229f0c078852673a919ff159a3efd3a866e20acde1d389ff6c640c", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "7bef82146eeb11caf042d7b59701a54e84b50e1557e61b15a29ebb5a26499539", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "8cc918e4346434ebb005e4b212d71eef3e3056829b733c930ec8cad622b81e6f", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "8daa3f1cbf7f01e9944c4222b68cd253d6ace2c32c786e0720b0135b12da3da6", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "a873783e7436fdf76a2ffa21c998e6dda9f8568e4820314626e4fde878633caf", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "b674dc365330c2034d4b5948ae56da7104ee3f0594e7f66861b978f79466486b", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "e596fb895b53ace241ab9cdc4f9a44534834938ba73b0c46542ee02821efe62e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "ef0e3fc48ab999b7a559e3530c2b45096e523d2d543fb1c6a7989eee05300caa", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "ef8896bf1b2979d05c8c5a6c88bcafd3bd6e92384128f36713206700743c9710", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "071587e84c117d6c69ba49b0f4550403af2403359cde2a6389705633973f326a", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "166a33ba0ad6de160aae7aa2f46c6d29a975a3a516f00f873c9ca9f3bbcce903", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "1849bc3b1c68a81debdd4135ad882923b21588839c2b2c15f6cbd9e73eb6c743", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "24f1eb1db31a1b758af8d63a7891709ec3c227ed82cd35a588c397e55ea2372e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "25594e248f506516f0c5952b4ae501e4a3b880a955a4b6a4e02b55521ab1c612", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "258658cb3d05d2d7e8cc768bde5a9a6e86cc9c7ef9c87b04193eedd9a6533b44", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "271f0d733d091511d2ef9d24b3ad8d97716c19f7869bb635f84d567adc94d7f6", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "323a11c58075d6f47e5ce13cab645810ac880615a64a27a2178cc545739b049a", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "398745e7fb178465f43a039f0a4029ccfe827b8353f70735e5cc464d5c9273de", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "48c6cba606ae1489edba310b4ae9c60049adaa367abdde264d50c36385a9ed0b", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "561b36bb7865e0a24bf943ed338c67a1f0e547dd35264927b4726db824a4b792", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "72298999b273edd75966a7970819d974619167f8e95b755ee0ec17c58f96f811", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "752b3e4bedd9071067132f294a343e022e1c2ac71dbfa5fb36796c8e448c01e6", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "865fccb310d2e27a113dd944af56c222696d1768d790ba835a58de5a4e2167b9", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "8ea2b3ca42861bcc6f974c9c2af00ae597be63ca29118fd40e359ec689d21325", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "9b02c36c00b3a47196d4cd5a8d0e78624673cfb7dd4a6554c437f435a51b15ca", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "9bfc5ab2239770f0d8592b366c45b9f697d5717035b1d0d386e58160ef1e7b0e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "aa05c3509f86de7e577acd6228564c2143939d044d8b78b11f04804e3a840cdd", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "b28c7e5f1f9080da815fb808e14a57ee63bd9a1750df0ef2b815e4cf30b62df7", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "cb9c3971e0857c9e3b108e88c91c8fc24ddffa804813576d3b9345a95e98a02a", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "d0320b1a9a21f80deb4f40482607966da0f6f8156c378b77bd18a1c47c42d5fc", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "db2dd7941de061228cecdb8457397d6d1e5829d25542c8a7f96ee405b8a529af", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "e062c93ae1f06d162408956f66a81dd856801563ee2c00eca437b9db680b2958", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "f5eabf7e38b86b87968ae1d9c904d75f48948a8b726228f5b26805b7fe77cd39", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "faac0447f53fb80e99dd6b11522836a5233ae57f3f4c022a2ca3e9fc78e9b1b7", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "04492184de5447faa935549281b9643f2e817eca569d688f12ef046baf352d79", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "04c54a3bdef9197af1d4fa92369670587999f325860fa465bda17fa15cb60a09", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "04f52c27d37cc458ec623c0796b27272a9bf21f80eb6316c9797ca596960c87d", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "0888a2d51e9cf0140b4326407c1986fae77891d6e7699be42768d43e08af0d5b", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "15dbe22e5a429ca13ce17f2b8e0134b313f00a28f44f57dbca61c8cb13b41885", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "2149f4bd236c60e3439bcb1c497e60e211676bd0af657caf765d2fd95a23128c", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "22a8124e27acbcc5b9fc72ac9e37c9a84c6caf2695abd24b671b69918c57f007", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "2443ee0bdffa7a95951a815e4efce640349d18967522ad5f9042a239f1396a7b", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "2a9e3da0ff1a33f4d5a9f6f02a0659fbff4b5b17563a477c70960616b151da30", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "2eaaf49c5534b370ba4d8e8b55482da48944462cfdc59ddf06e79c4975e255a2", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "3987e5819df9e1ff2a4af7119404ea362ad436594bf02e8a099f5043f0a5e6da", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "3cc7050da65a623020ceb4898d5721818db8dbf09e400ca884b0b9728320c729", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "3ddb48cb2e4327fb12f969a1538c682bbf3967925cd7601694e2f30641b46be3", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "47710b5940d28b8ffafdd1db67f8a2565e53387b48ce1de0b2b118900a5a4f85", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "5139be7981ad169812f638c5f9159742cbd7a2eaa0f695efe304f3a4e9c02831", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "58a7318c3b1004ec0bdd01f1455288775cad4c5fe6dfb8405ea84708098109b3", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "59df0c021cea0193bf460bb78d1ed7324bd6fbbaf692dd8d92e9ca165c30adcf", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "75e56106e10ca9f956820115acec5cbc57e67d2af6535194f6f214e47d10750c", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "784559701bba87a84cc7fa962492bf79f6f0822d375c4188f6254ffad0a9e820", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "788d95a74bded4d5e2389dba481faa5663319e2bce0524c812f96c015aaf77a6", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "a9bbfbb0bbcc71b0897686736de571f6e00cc4584386a9bd6bd219e7409c5b3a", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "ce0f30b4ce111dfb324e60e6dbe8399d2081ba8f2f6ddb615b410bb32ceb0d52", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "ce876933cd69953c3fac531bba27f3db051226126166132d887bcda00c75d167", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "f298d4354a87d193cb9aa3ee76c6e2e94842f9475c55295168f32ba01b7b40b9", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "ffa0d6597c78b0e4c4cb4578201c88526b140f633dffe26f50e9a001d90092f7", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "005061935d0037d0a811b4d710ea3123f9ddb86944c94c42da65ae14eb8ff758", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 4}
+{"kind": "severity", "id": "386205cbb3dcfe1d44e3b5b8023b385d90db2ff5850b9cd11c75ef472c7e2f76", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 4}
+{"kind": "severity", "id": "95e38073b815e71305d576407e87c796e048bc6cb2d181ca02a5014595fe6db2", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 4}
+{"kind": "severity", "id": "dd2a59c84d8f162eb340cd6f3478715ca40d8908969a72da88e5fb37be633b45", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 4}
+{"kind": "severity", "id": "e8d63d3819d20fd32238852a8b563601f8f6b3332c8bff0a90dcc438bbdcc535", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 4}
+{"kind": "severity", "id": "f1c150d814719dfa55472f81694dfee71f4ac8a2b7e4770fc004c2e3bb32b506", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 4}
+{"kind": "confirm", "id": "005061935d0037d0a811b4d710ea3123f9ddb86944c94c42da65ae14eb8ff758", "model": "openai/gpt-oss-120b", "provider": "groq", "value": true}
+{"kind": "confirm", "id": "386205cbb3dcfe1d44e3b5b8023b385d90db2ff5850b9cd11c75ef472c7e2f76", "model": "openai/gpt-oss-120b", "provider": "groq", "value": true}
+{"kind": "confirm", "id": "95e38073b815e71305d576407e87c796e048bc6cb2d181ca02a5014595fe6db2", "model": "openai/gpt-oss-120b", "provider": "groq", "value": true}
+{"kind": "confirm", "id": "dd2a59c84d8f162eb340cd6f3478715ca40d8908969a72da88e5fb37be633b45", "model": "openai/gpt-oss-120b", "provider": "groq", "value": true}
+{"kind": "confirm", "id": "e8d63d3819d20fd32238852a8b563601f8f6b3332c8bff0a90dcc438bbdcc535", "model": "openai/gpt-oss-120b", "provider": "groq", "value": true}
+{"kind": "confirm", "id": "f1c150d814719dfa55472f81694dfee71f4ac8a2b7e4770fc004c2e3bb32b506", "model": "openai/gpt-oss-120b", "provider": "groq", "value": true}
+{"kind": "severity", "id": "03a00390b46d2e1a87584c4305f7cf6926afac37b94af6add54c6a7e516fdd42", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "089102a72a56f9b5d62c046268c6af397e940852f3782d1fc9070431ee2132d3", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "0bd25cb525055cf5424aece7be68e8387e5e6c46b88d76deeee4d6da597b04a4", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "17ee4e762a20ccd607efe33f8123e4b2c712b9b5dd39812a50d9cc9e2e1f57ae", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "1883438436b47a1317dfdae99098466a0b07c1bd9c3991335918ddd3caf33224", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "3c233ddd6ad3d09e29307b07c51fe5fc2bb16bf8c9ed2630007eb7a19d683859", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "5982c47995d8ba9df9f651af66e4ce3a7635c0589f8dbc1c942058959c923676", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "77f66ab4ea60a4ccd013e97f54806a1df6332ebcf2e20230c9de030c3a8aa6e6", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "7fe8f6839daa1c25dbe292a786b8f91ccbb07fc8d9489a32acca662a31c752f9", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "81f97b25cb917131b22db981d8ca2a47ff2dbc76a9fea18369be563ca2d22ecc", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "8911c044a35b1ec8e8430fe19b44235525e1b03bcdaae837d6c5aef0a7625224", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "8e7af262e94576bc4c9fa1fcddc6011d5ae1834b1ed4814f1518cc40f9eea26f", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "9de0b7ac95cd39a6b2d8f7d00dae7d49c84fe778b3e2f8c1ab875495b0fbe3a2", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "a1483aafadfa453a56a4dbede4a0dcc479bad634a25fb77634e69aca6eb20634", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "a9e072e4ca72b817b10de4e218279ffc62f71aa7755968288bdd441594c61698", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "c36f58e95e21367975c72e46bb5c1fb7252d08c160d7ac8fada5601b1359c91c", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "cf62a2e06ccac926b0cac216233cc38faa70358ceda908f5b93f490bad35188e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "d156d85202dd156b651bf4d9fd3b7a81e6e0f269b74136c4743121d4c7f029f5", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "d6b254df1ccd3800eb7e668a4fe9d8d8e98bbe5af690aff7cf075559dfa6eb2e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "d983ffc53943ea2fe11fb63749d2da1f5da348e5eebe9f24d7095d39388c11a3", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "dc551fdb8f2f86fbe10d5c815061220a1ce9aee3db236cc6ee5f1c93983b1af3", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "f8555892ae54438b3b2a5c7bd4e5f1160f82c68a133fb68b646426b5f46ae8b8", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "f8e91ad56ec148134278da7db475576511975af2aa67736b3e2d94dd25a3feaf", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "fe72e89c42f4d85650747d08742674c6e7e4a9c693fdd3c1e8dd47fbfde65122", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "0979aa438bed801adcee88b3adf58e2c2655c14276211b670f2bf161485425ad", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "8017c720a84be2f2d6c7e4bda244b0565a91aac760a022ada4f4b2b731052e85", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "2c998f28094a285435c50edf0419847a0c3847b32ea536de3c02dd656471761d", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "2d799e2b4e2c5b4da2ed3fecac83fb19257f5d09b5ba2137f3a4a0dc84218d8f", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "2d86907f38184800aa5d412bada5f6348ce6233882c03d25c378abf515bc314c", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "2e89b959ed0dfb184967ded06b7d23b2be88c9558e91869fa91d5a05f91e8de6", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "2f74cf509ef24e023df3a8803b5ee87610f20345d9c0541c15e02146ee14f859", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "3709e12d5829c40ba13f26ea425c1fce7bf2ba99d4c39ced65bed7e265f894e0", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "52ce9910b529d66abe149a8c4ada399c5cb394ccb4b8c4a5687d43f83aad338e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "55191bd1e5d20d7735bb7aac752ae85951b81c96bdce949d64e0dbbd8a0e19ff", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "5c6914ced47991f1594dd598e3bc1f8c05d7b0f21b2176241852b74c9c177a3e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "60eeaf630974bb2cb3131be0d9ab66bfce982c3de347ce7e514401247e7c3acd", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "703e39cccf2ac858aae122b2d174abf50ea1c7d25b683ec3ed6b4b48b200516f", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "7b530445bc66ed140c1e3e43899131efb980d90596e9a9e5afa3535845d1967a", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "8bf1dfe9911f4b7ed13dbdc78c50e4c55d3de97e8982b8200b1fdfb543f8a5ac", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "8c901295c6f6eff532ff682536f36421f060495c22f05bf7470934cc0b686cf0", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "8e6afa23c4f3d94e113bc4690aec18312fe2dc1f13ead43943f27cc88afcadbc", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "94bca1e102d2b778417f25430c3030eb9c99fda8583c8030c9e4c6d3d11071e2", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "a133ade0de5e5a6efe1a4d942e928c5c7cecc1538a0fb972a20b42bf66fba353", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "b0ef5013d91861c38654ed87b99a4d241267246e48888025917aca3d67b9ad84", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "b27aa1c6a09a4d04319a3951870a223cc6f49c784ab21489e89383eb30940701", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "bb555182da658dff7392b37d99f5968db4e7ee76990e927ac4e57dc052496886", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "bdbf2fc266000e0cd74118c86ab42bea03efa07e7470f40d4d4e976b291f0440", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 0}
+{"kind": "severity", "id": "d55b63ebcf5e77e10f766a5c91d0a6d10285a0ed7183e23981bdbc14a4c3c044", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "db5a1a3534b2e5b69ed784ae590066d5fe0404631719db3c774252c5094db7be", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "e3a8a7b3d29e6df4c1d2f573973c600e7dfad016b338da47bf5b83f87d7ecfe0", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "10588a662e7fafb4ba6a6324bd58e45c7ef4053e9e075cb34593bb2c5ef82287", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "15e88eb8c611ff3558c9ff953835b695dfbcc1038be26ce9c0df75834294b952", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "1cb907264d026cae10a04e82fd33811a019d8df954db8fca0f3ebe9549f99592", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "355bda0b45ec5f7e1c5403f97988a1d3479247676b935399d0bc12b4dffcfc34", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "407e7415b700075f34af5c1a46ac742c449f04835eeaefe5fe34614dd3ab49ea", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "43e7ff448c6a97b21d61351303cb56c3d0a16dc90f1f625884dbc33501bd2260", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "448792ffb9a037ef23d91e603374d2eb7abf0e04884a66b5fa87d500cf22291a", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "48caac150d40ad632be9a5fb7475189e19eed464fd7a1f72fbb379b257a480e7", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "4f0daf1e55e4d5ed5ab1cce073ededac5f6a26cc16078283e367eee504234f51", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "5d34d0a70fb50cfb04277d41ffbe391e67fd33d719877ec1e83d938151c3f6f6", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "632e7f9edb96814bac070d1743a7b6e89e22a821aa07507df1c4ba70f1d38df7", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "6392f712a2f8f83e3fd4fc1e3d928cef2b321b5dd4f2227755a97f2c24edef21", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "6522c783e58bcc0098ed99b7285743998d2724b12cc68467af6806819d4b8e6c", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "68dbb437ace5872d3555934b8dcdfe89192d4cc69c4a575266d2b4c5a82b3d97", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "6bebc8e0e26dc7b873f33f7937e2529d98208676fc032cca3d97492da9d7a0df", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "7b29fb565ba5a0cdaf088ac2d959d1b7e1a0a2e0fd6e69e27c7cf09166f2fe04", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "87c7cdaad6f2ab8d9fd1474a0a6d00e13ce3cd96285af17205fdd3935196bcc7", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "8bbe0fbe57c4c7fc1a2f04b28717995c3ad4a29bc06ce9e90fc2372f79a4eb1b", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "933843cd926bc70d5d4d88b7557815577b54bd9c67bc96210f0ac48131033246", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "93a733a5fddc15306e80aaa66baf88f794259078a697222b32ca3c253be7b6a2", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "a983bc9a1056a63de219938d378e5f65265ec5efb27714398e82a5bc86c11580", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "ce37356fdfb16543fc9d1cb4ee011e5e6164d7f73f7a714fad846a2a1b0631c2", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "d2bb08dccf4e2a2aea1eb61a492cfc9ea245a60ca5bf94eb7bb6745b13240929", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "e747cc8d5d3ab71b20f4204b6b8b3a4f4b4a68fcc932bc5af3ab1738bdeb61a2", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "f124b5902a3b6fb29894d07f67e34d3cc7a589733d2ef780dddd912a3e2153d2", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "04fc9b7765ab851dffda916709543694bb6f99ab7c472d15ef9d3afa55711bea", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "17c17a1cef5aea57c15aac0c924981dcecfff16fbdd815e1790dfed858d73ec1", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "3210ed83b9e65159f2040c0b753c0f7e24a26e1c1d80349c2873806a8335ce3e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "39f514b9158ed336bf8bad9aa937676e37483f3c64b959094a180c61664141e7", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "3be97bb004af19a3d2919e0754d0b665bd78b21e8395c1e3746c7db6a18f2e90", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "54ac024479cd56bbb52dcd723aa65b2876b9f0c84538a6ed9125f857344c7470", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "65a57f73704c7fe30e28360a0085f1fe388d8566cde7256320e96e0aa4db1836", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "6646d4294c9dd25c1c46509ae31cf919414818676d45449f5a8f7eb56aa73f1f", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "6e1124f1c0919dde241280a92f8dec4524347380eaf77768bbddd412d747f07e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "7b4723fcc877d4f9de2af9a6688cc07f8167c5ce4f1a9e0514f180036cd78c9b", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "929b79afa0c9a08cb6fbfd83f77bebd05dfd31a05233f59b4296112518d49aab", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "96580f1857c58c80061ced84fce2ad6fe7fc37120f0d56866f01358f2814ad79", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "976ec932c9154e35bd97822a1c98d45ce8446b814cbad9f91679816e12af6e0e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "97fb3fc966c7b8cfcea812058a63ef951a8320d9d0b51795a2a956de41195e1a", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "994fd4144a70a059db609f675307cdcbc67e38bd777c2dad1dcc1ff4d57d608b", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "99964b90666c1799daf6fe174776f509ac22ba0550085f351d6ec89245115c3a", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "9f05295b192d7cedba34b2c3f569de198d3689e076ca5b8a3f6c1d6b2cdd1aae", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "a57a25a282c4bd99714e48a5cf4e625770d2fe24ec0f68f89135924bb79debbb", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "bdee55302692295c2db0671818a3a64047ad6044e00cd3d761edf13c2b3f0be6", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "bfc79d7c43c7b8af54bcbc52d6d671cc0115d14e16e676aab06e2979f940dfc7", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "c60cf07816a0bfccea94c31be3cd8d1c4a2fa77525605965611c95904c067359", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "cf4ef9d1dbfaa3d115c01e99626f8dcb35799980d8e36ae903f08492f1af898a", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "d69a7987ecb0d6d19e82dc178c42d140832ea2d187de3a23f233aa3e7c234da1", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "e45951de394c9e5c8b3d55ab4fcbc90a45136672ede939e3238770e86d9d38b3", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "f0d153f3d9a0822343c06a074afb9588b7a8068790b322227f68c31cc2ae215f", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "1acd9dcd9edcaa74e1c9b1ecef0b6835d6c350adb13ebbafbb5b1088bdb405bc", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "43e2181bc4a1329b3cab352e3e6e0729a924f530c7715d1c07b9145a7df0665f", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "5c6d94ab76e466450938a7181ff2b99845b7786d527a75a7a053e649616b6ae2", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "7970bf74b7b19b290b1f6063647ceaf85b311096c421a5cd1043506ea174b549", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "bb5fa8145796eec9441dfdf6092dfa006a3ac8441d50c3077c6aa68acfd57a5f", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "0a3ff6a7912396fa116b096dc29f763d5971c46eb19efe8215cf727ffe42a421", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "17d99bf7f1556353d274d9cc8d3c2e19328c8a21ef27ffbb2e80a8eb9608ca2f", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "1f0d6481effae133f73127fc2554681b820d48c40c3adb8e08ab277f2483b442", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "2177df96615e804dc1e04ed62ea9794ec7e75637fcfd650661f0a33d1388ec51", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "40b5b81935f2bf28db2c95c6577ac35c9edf6ac14a078a4aa49ded645f4c9933", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "44bcb23965e5e99ebf301bd11672e05e10ed562e9c0a61244960f7c5ade4ec27", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "472d3f7cb0cd8cc7d317f614936c2b64b82098b30c05b06c3f819073730f7b5b", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "58c7bcef6941e5a253272f1a300f313f4c9efc3de01f5eb0ee11d371f1728029", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "622532821f4f92a3d184b276352c922feb56530896bea10915a6a2be46015258", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "6f669279c1563e2a7660052afb667b880699ca14968c290f7f393979284c1d91", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "70442246d7460c8c82c9ebb670639a6934bd1b186ee3301c8829029d56338cc1", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "76981da3d68163f771c2507a8e60f5ff99cc16537625a6e5594c1c9de056e901", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "7e99a401ca5303863089e3c533d9e9af754fd09a2aec09bacc4f5cf9194f990e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "82b81080dd7002a0d964bfdd8f635ecde23e3caed2be0bd140b528e9a71d2b8b", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "8c5c4c08cfed361b19a49231cd8449edfbb77e99feca2f73d6a073fb8839b275", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "a26cd83f2c6a2378796d9b01101c46f194063660768530170d47411022cd0648", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "b5f9ad28dd235a88ce8703286cd9047094aaa17f098b76bfdf59f9d2b451d18e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "bcdaedada9c1227fbea44c9710e98e0bd72e0c26d38432b695a618a612d376e6", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "ca31422324fe7233c023bb5557943496c44f83ca6f82458068268e95e151e805", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "cb1392217894fe56d985c8d351f27fd359bcf0541e9c4c98cdfbf66d246906e0", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "ce13ab93a6eeeca63d81216bf48f5cab0013900ad97b1c0bc8904e2430b7280a", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "d18690c096560f2865785c7971e5ce5987cf5493778f1551bf8601e8e6dbf440", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "d41757e71bb9d159cbe37c57df919bbe2a2824b9bc340141ba1a804a06ee9f7d", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "e2224649d6e9f721a00bb803b8c092f6202246682103efafc5a937ce2fb82fba", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "fe0439c581cd4fc448a355b6dd854bf8e1121ce173a51967e7a5d652029083c4", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 3}
+{"kind": "severity", "id": "099a7600c2fcd4ad330869bebfe793c1d0ea730511f7e9e0ce78b2153bd3737c", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "31f3da58622a5e5cf5303c7fca8b94c2a7c0a335498a437e95dd74bda2ba9210", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "4b475018c36cdaa1e768a404dece831df87ecf24fb8da8a6596e3f6beec68c2d", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "6040f5d147f00bc7b32ac0a997b658b4763fe5dc20343c8b03534e98086dc541", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "6331542dca1fcc6363160773b48941fbbff1dd671ef01865f8f3dce74a88842e", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "64238da0ff5cc1fbdd201fba579b59e98e882d2fe91173a22b8216f8a343c0e1", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "77cbe1cc0cc1178e2f043a61cf53842a98ddd83789469602913b487137852b2b", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "95c002ec4a0fd35ba8613731ef337b9a6c42c2832fb1370ebcd1a36cbbe9cece", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "a3fcc7c144801dfecdf4d6cb0b7c62478d9c4b6f06fb4a9f5ea16b3a4932c9ba", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "a72f890a62632c4056e63d8d54e1a8081b01b296f85fe822a917f941a72a0941", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "b0335edb83e9c90bbb526c622560fefccff587a91830a39e93df750d3fc6333a", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "ba626dbb145cedbb9c5bf536a8c6a3ed3bcc7d1bac1e992a1ff03bd59ec4d0a7", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "bc4f57324030d2e5405b605bae99e5393198dc321ba8eda498f21c3abd53c115", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "beecf3ba0a3d3e185e179732badb6b87cc758d88dda55157ffc4cbfb3039e45f", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "c0b9fc88b1a982a40c6553e7a70433fcb19650701e8c11859135dc20592cd8ef", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "d3e388d2eb663bc30cc74d101428ee71c36bf7469cb1db9c391c70c8f7d928e9", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "d41a5c99fc66d8220ead5edb8283d04ceea735b7a24e8dd0f102f89a9fef538b", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "e015b41058ac8ed21de498451296cc737267b1cc30222eac419c455c04f4189b", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "f0bcc049ee39cb0d987935fd09b3cb412ac1b5042d60a4f39a6cbb0198ec3495", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "f60e4998e6d5040feaa3299fc24245b437f897fc724dfa9809b1dace13e7e2f6", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "f6794684bb9c1d56340a66389d694514c68a6fd0159e0d63aa5ee3563815af35", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 2}
+{"kind": "severity", "id": "f82bbd3bdd975683b0b442938d97b9e48a064560512d26e7d00ac6f5c93d3b75", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "f86605229d9bcc79117df4bad935504d287841166c32dcec92017fbddbcf1689", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}
+{"kind": "severity", "id": "fddfbf1def70d96ebe04ead9cdffd46329d84b206cfebe1035e1ecacfdf424c2", "model": "openai/gpt-oss-120b", "provider": "groq", "value": 1}

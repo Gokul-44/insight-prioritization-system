@@ -118,6 +118,8 @@ def headline(summary: dict) -> list[dict]:
         text = "; ".join(
             f"{n}, {r['runs']} of 5 runs: labels {r['label_agreement']:.1%}, score moves "
             f"{r['max_score_change']:.1f}, top 3 {'same' if r['same_top3'] else 'changed'}"
+            + (f", {r['insights_changed_band']} of {r['insights_compared']} changed band"
+               if "insights_changed_band" in r else "")
             for n, r in repeats.items())
         met = all(r["label_agreement"] >= 0.95 and r["max_score_change"] <= 2 and r["same_top3"]
                   for r in repeats.values())

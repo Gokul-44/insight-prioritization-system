@@ -48,9 +48,11 @@ fixes to try next are labelled examples for the model, checking levels against a
 labels, and a person confirming every safety case.
 
 **Does it give the same answer every time?**
-Saved model answers make a re-run identical. Without them, the same model may differ a
-little. The test for that is five fresh runs. Only 1 of 5 is saved, so it is partial and
-there is nothing to compare yet.
+With saved model answers, yes: a re-run is identical. With fresh answers, no. *Measured* on
+one data set, 3 of 5 planned runs: only 62% of 258 messages got the same level every time
+(the target was 95%), and one score moved by 7.5 points (the target was 2). 4 of 12 insights
+moved by more than 2 points and 1 changed its action band. The top 3 stayed the same. Most
+differences were one level (91 messages), and 7 were two levels or more.
 
 **What if the lineage filter is wrong?**
 If it matches nothing, or every listed record is missing, the insight is held back. If only
@@ -111,7 +113,8 @@ Nothing on the free tier. Each run's tokens and list-price cost are on the Run r
 | The safety minimum is fragile | "It needs three confirmed safety cases, and similar messages do not always get the same level. A person has to check safety cases." |
 | Ranking quality not measured | "I cannot say the ranking is right. The priority sheets are not filled in." |
 | Severity labels not measured | "Nobody has checked the model's labels against a person's." |
-| Repeat test partial | "Saved answers repeat exactly. Only one fresh run of five is saved, so I do not claim more." |
+| Fresh runs: labels 62% the same (target 95%) | "I missed this. Asked again, the model often gives a message a level one step higher or lower." |
+| Fresh runs: a score moved 7.5 points (target 2) | "I missed this too. The top 3 held, but one insight changed its action band. So I save the model's answers." |
 | Real complaints not loaded | "It has not been tested on real text." |
 | Three priority sheets left blank | "I left telecom, automotive and retail blank on purpose. I built with those sets, so ratings on them would be weak evidence." |
 | Only one person rates | "At most it is one person's opinion, not a proven correct answer." |

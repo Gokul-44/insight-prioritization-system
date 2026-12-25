@@ -1,4 +1,5 @@
 """The evaluation measures, checked against values worked by hand."""
+import json
 import runpy
 from pathlib import Path
 
@@ -41,3 +42,26 @@ def test_precision_and_recall_of_flagged_claims():
     found = M["precision_recall"](flagged={"a", "b"}, planted={"b", "c", "d"})
     assert found == {"precision": 0.5, "recall": pytest.approx(1 / 3),
                      "caught": ["b"], "missed": ["c", "d"], "false_alarms": ["a"]}
+
+
+def test_repeat_runs_report_how_far_apart_they_are(tmp_path, monkeypatch):
+    """Two made-up fresh runs: one label and one score move, and one insight changes band."""
+    def run(level, score, band):
+        first = {"insight_id": "a", "lane": "problem", "duplicate_of": None, "score": score,
+                 "band": band, "labels": {"m1": level, "m2": 1}}
+        second = {**first, "insight_id": "b", "score": 20.0, "band": "Monitor", "labels": {"m1": 0}}
+        return {"seconds": 1, "calls": 1, "tokens": 1, "cost_usd_at_list_price": 0,
+                "insights": [first, second]}
+
+    (tmp_path / "repeat").mkdir()
+    for number, made in enumerate((run(2, 46.0, "Plan"), run(3, 42.0, "Monitor")), start=1):
+        (tmp_path / "repeat" / f"x-{number}.json").write_text(json.dumps(made), encoding="utf-8")
+    folder = Path(__file__).resolve().parents[1] / "eval"
+    monkeypatch.syspath_prepend(str(folder))  # run.py imports metrics.py beside it
+    measure = runpy.run_path(str(folder / "run.py"))["repeat_measure"]
+    measure.__globals__["RESULTS"] = tmp_path
+    found = measure("x")
+    assert (found["labels_compared"], found["labels_differ_by_one_level"],
+            found["labels_differ_by_more"]) == (3, 1, 0)
+    assert (found["max_score_change"], found["insights_moved_over_2"],
+            found["insights_changed_band"], found["insights_compared"]) == (4.0, 1, 1, 2)

@@ -457,12 +457,17 @@ def repeat_measure(name: str) -> dict | None:
         return made
     labels = [{(i["insight_id"], k): v for i in r["insights"] for k, v in i["labels"].items()}
               for r in runs]
-    same = [len({one[key] for one in labels}) == 1 for key in labels[0]]
+    spreads = [max(one[k] for one in labels) - min(one[k] for one in labels) for k in labels[0]]
     scores = [{i["insight_id"]: i["score"] for i in r["insights"]} for r in runs]
+    bands = [{i["insight_id"]: i["band"] for i in r["insights"]} for r in runs]
+    moves = [max(s[k] for s in scores) - min(s[k] for s in scores) for k in scores[0]]
     tops = {tuple(sorted(order_by(fix_first(r), lambda i: i["score"])[:3])) for r in runs}
-    made.update(label_agreement=sum(same) / len(same), labels_compared=len(same),
-                max_score_change=round(max(max(s[k] for s in scores) - min(s[k] for s in scores)
-                                           for k in scores[0]), 2),
+    made.update(label_agreement=spreads.count(0) / len(spreads), labels_compared=len(spreads),
+                labels_differ_by_one_level=spreads.count(1),
+                labels_differ_by_more=sum(s > 1 for s in spreads),
+                max_score_change=round(max(moves), 2), insights_compared=len(moves),
+                insights_moved_over_2=sum(round(m, 2) > 2 for m in moves),
+                insights_changed_band=sum(len({b[k] for b in bands}) > 1 for k in bands[0]),
                 same_top3=len(tops) == 1)
     return made
 
