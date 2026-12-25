@@ -78,7 +78,8 @@ def test_model_labels_drive_the_safety_floor(db, tmp_path):
 
 def test_each_insight_has_a_plain_reason(db):
     for item in run(NAME, db=db, ranges=False).scored:
-        assert item.reason.endswith(".") and "customers affected" in item.reason
+        assert item.reason.endswith(".")
+        assert "customers affected" in item.reason or item.reason.startswith("1 customer affected")
 
 
 def test_score_command_prints_table_and_sql(db, capsys):
