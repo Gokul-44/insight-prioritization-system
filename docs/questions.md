@@ -49,10 +49,15 @@ labels, and a person confirming every safety case.
 
 **Does it give the same answer every time?**
 With saved model answers, yes: a re-run is identical. With fresh answers, no. *Measured* on
-one data set, 3 of 5 planned runs: only 62% of 258 messages got the same level every time
-(the target was 95%), and one score moved by 7.5 points (the target was 2). 4 of 12 insights
-moved by more than 2 points and 1 changed its action band. The top 3 stayed the same. Most
-differences were one level (91 messages), and 7 were two levels or more.
+one data set, 5 runs: only 60% of 258 messages got the same level every time (the target was
+95%), and one score moved by 29.1 points (the target was 2). 5 of 12 insights moved by more
+than 2 points and 2 changed their action band. The top 3 changed in one run. Most differences
+were one level (93 messages), and 9 were two levels or more.
+
+**Can a safety problem be missed?**
+Yes. *Measured:* in one of 5 fresh runs the model marked no message as danger, not even a
+child nearly burning a hand on a router. That insight fell from 2nd to 8th. The safety minimum
+depends on the model's reading, so a person has to check safety cases.
 
 **Why does the time machine show other scores than Home?**
 It does not check claims, because an insight written today cannot be checked against an
@@ -118,8 +123,8 @@ Nothing on the free tier. Each run's tokens and list-price cost are on the Run r
 | The safety minimum is fragile | "It needs three confirmed safety cases, and similar messages do not always get the same level. A person has to check safety cases." |
 | Ranking quality not measured | "I cannot say the ranking is right. The priority sheets are not filled in." |
 | Severity labels not measured | "Nobody has checked the model's labels against a person's." |
-| Fresh runs: labels 62% the same (target 95%) | "I missed this. Asked again, the model often gives a message a level one step higher or lower." |
-| Fresh runs: a score moved 7.5 points (target 2) | "I missed this too. The top 3 held, but one insight changed its action band. So I save the model's answers." |
+| Fresh runs: labels 60% the same (target 95%) | "I missed this. Asked again, the model often gives a message a level one step higher or lower." |
+| Fresh runs: a score moved 29.1 points (target 2) | "I missed this badly. In one run of five the model did not treat the router burns as danger, so that insight dropped out of the top 3. Saved answers keep the screen steady, but the real fix is a person checking safety cases." |
 | Real complaints not loaded | "It has not been tested on real text." |
 | Three priority sheets left blank | "I left telecom, automotive and retail blank on purpose. I built with those sets, so ratings on them would be weak evidence." |
 | Only one person rates | "At most it is one person's opinion, not a proven correct answer." |

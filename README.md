@@ -84,9 +84,9 @@ Where it stands on 25 December 2026:
 | Weights changed by up to 25%, 1,000 times | Met: top 3 kept in 100% of trials on all four data sets |
 | Planted false claims | Not met: 9 of 10 caught, no false alarms |
 | Second open-weight model gives the same top 3 | Not met: 2 of 3 shared on one data set, 1 of 3 on the other three |
-| Fresh AI runs label at least 95% of messages the same | Missed: 62% the same across 3 runs |
-| Fresh AI runs move no score by more than 2 points | Missed: up to 7.5 points |
-| Fresh AI runs keep the same top 3 | So far yes, in 3 of the 5 planned runs (one data set) |
+| Fresh AI runs label at least 95% of messages the same | Missed: 60% the same across 5 runs |
+| Fresh AI runs move no score by more than 2 points | Missed: up to 29.1 points |
+| Fresh AI runs keep the same top 3 | Missed: it changed in 1 of 5 runs (one data set) |
 | Ranking quality, severity agreement, agreement between people | Not measured |
 
 The telecom, automotive and retail priority sheets were left blank on purpose. The real estate

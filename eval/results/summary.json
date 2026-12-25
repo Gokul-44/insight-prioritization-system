@@ -1,6 +1,6 @@
 {
- "made": "2026-12-25T06:39:30+00:00",
- "commit": "21051c1",
+ "made": "2026-12-25T12:52:30+00:00",
+ "commit": "cde4e2a",
  "scoring_unchanged_since_tag": true,
  "claims": {
   "status": "measured",
@@ -72,38 +72,46 @@
     "status": "measured"
    },
    "repeat": {
-    "runs": 3,
+    "runs": 5,
     "planned": 5,
-    "status": "partial",
+    "status": "measured",
     "seconds": [
      58.4,
      101.6,
-     58.0
+     58.0,
+     107.2,
+     58.1
     ],
     "calls": [
      14,
      14,
-     14
+     14,
+     14,
+     13
     ],
     "tokens": [
      14406,
      14547,
-     14835
+     14835,
+     15133,
+     14296
     ],
     "cost_usd_at_list_price": [
      0.006543,
      0.006624,
-     0.006847
+     0.006847,
+     0.007059,
+     0.006596
     ],
-    "label_agreement": 0.6201550387596899,
+    "label_agreement": 0.6046511627906976,
     "labels_compared": 258,
-    "labels_differ_by_one_level": 91,
-    "labels_differ_by_more": 7,
-    "max_score_change": 7.5,
+    "labels_differ_by_one_level": 93,
+    "labels_differ_by_more": 9,
+    "max_score_change": 29.14,
     "insights_compared": 12,
-    "insights_moved_over_2": 4,
-    "insights_changed_band": 1,
-    "same_top3": true
+    "insights_moved_over_2": 5,
+    "insights_changed_band": 2,
+    "same_top3": false
    },
    "second_model": {
     "status": "measured",

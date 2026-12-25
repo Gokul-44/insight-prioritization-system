@@ -78,17 +78,19 @@ act. Data without ratings goes to "Check before acting".
 - The real estate priority sheet and the 100-message sheet are not filled in, so ranking
   quality and severity agreement are not measured.
 - The public bank complaints were not loaded. Nothing has been tested on real text.
-- The repeat test has 3 of 5 fresh runs saved, on telecom only. See the next section.
+- The repeat test ran 5 times, on telecom only. See the next section.
 
 ## Fresh answers are not consistent (measured, 25 December 2026)
 
-Telecom, 3 of 5 planned runs, each starting with no saved severity answers.
+Telecom, all 5 planned runs, each starting with no saved severity answers.
 
-- **Missed:** 160 of 258 messages (62%) got the same level in every run. The target was 95%.
-- **Missed:** the largest score change was 7.5 points. The target was 2 or less.
-- 4 of 12 insights moved by more than 2 points, and 1 changed its action band.
-- 91 messages differed by one level and 7 by two or more.
-- The top 3 stayed the same in all three runs.
-- More runs cannot undo these two misses, because the test counts differences across all runs.
+- **Missed:** 156 of 258 messages (60%) got the same level in every run. The target was 95%.
+- **Missed:** the largest score change was 29.1 points. The target was 2 or less.
+- **Missed:** the top 3 was the same in 4 runs and changed in the fifth.
+- 5 of 12 insights moved by more than 2 points, and 2 changed their action band.
+- 93 messages differed by one level and 9 by two or more.
+- **The worst case is a safety case.** In the fifth run the model gave no message level 4, not
+  even "My child nearly burnt a hand on your router". The safety minimum did not apply, so the
+  router insight fell from 70 to 40.9, from 2nd to 8th, and from Act now to Monitor.
 - The product saves model answers, so showing the same data again gives the same result. That
   hides the variation and does not remove it.
