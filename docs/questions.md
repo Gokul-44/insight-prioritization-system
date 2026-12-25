@@ -54,6 +54,11 @@ one data set, 3 of 5 planned runs: only 62% of 258 messages got the same level e
 moved by more than 2 points and 1 changed its action band. The top 3 stayed the same. Most
 differences were one level (91 messages), and 7 were two levels or more.
 
+**Why does the time machine show other scores than Home?**
+It does not check claims, because an insight written today cannot be checked against an
+earlier date. Without that check there is less trust, so eSIM shows 62 there and 71 on Home.
+Places can differ too, even for the latest week.
+
 **What if the lineage filter is wrong?**
 If it matches nothing, or every listed record is missing, the insight is held back. If only
 some are missing, confidence is lowered. A filter that is wrong but consistent still needs a

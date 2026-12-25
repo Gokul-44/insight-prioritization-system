@@ -23,7 +23,8 @@ rows = past(name, common.stamp(pipeline.db_file(name)))
 st.title("Time machine")
 st.caption("Each week uses the messages dated up to that week. Money values are today's, and "
            "many past severity levels are estimates from star ratings. Problems only. Place 1 "
-           "is the top of the list. Claims are not checked for past weeks.")
+           "is the top of the list. Claims are not checked here, so scores and places can differ "
+           "from Home, even for the latest week.")
 if not rows:
     st.info("There is not enough history yet.")
     st.stop()

@@ -127,6 +127,7 @@ def demo(port: int) -> None:
             print(f"Wrote {build_database(name)}")
     # load the slow libraries before the server starts, so the first page does not wait for them
     print("Loading...")
+    print(f"The app opens at http://localhost:{port} - press Ctrl+C to stop it.", flush=True)
     import altair  # noqa: F401
     import pandas  # noqa: F401
     from streamlit.web import cli as streamlit_cli
