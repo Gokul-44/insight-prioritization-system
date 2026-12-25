@@ -17,7 +17,8 @@ def reason(result: ScoreResult, matched: int, noun: str, *, untraceable: bool = 
     if untraceable:
         return "Cannot be traced to any data, so check it before acting."
     f = result.factors
-    parts = [f"{matched:,} {noun} affected"]
+    one = noun[:-1] if matched == 1 and noun.endswith("s") else noun  # "1 customer"
+    parts = [f"{matched:,} {one} affected"]
     if f.trend is not None and f.trend >= 60:
         parts.append("rising fast" if f.trend >= 80 else "rising")
     elif f.trend is not None and f.trend <= 40:
